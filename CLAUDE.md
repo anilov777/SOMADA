@@ -23,9 +23,19 @@ Services include `drive`, `docs`, `sheets`, `slides`, `gmail`, `calendar`, `task
 gws auth status          # credential_source should not be "none"
 ```
 
-If it reports `"auth_method": "none"`, the `GWS_CREDENTIALS_JSON` environment variable
-is missing from the environment settings. Do not attempt `gws auth login` — the
-container is headless and the browser flow cannot complete.
+If it reports `"auth_method": "none"`, the `GWS_CREDENTIALS_B64` environment variable
+is missing from the cloud environment settings (set it at claude.ai/code via the cloud
+icon above the message box). Do not attempt `gws auth login` — the container is
+headless and the browser flow cannot complete.
+
+To regenerate the value, on a machine where `gws` is already authenticated:
+
+```bash
+gws auth export --unmasked | base64 -w0        # Linux/macOS
+```
+```powershell
+[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes((gws auth export --unmasked | Out-String)))
+```
 
 ### Reading
 
