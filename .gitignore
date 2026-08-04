@@ -1,0 +1,20 @@
+# Google Workspace CLI credentials — never commit these
+client_secret*.json
+credentials.json
+credentials.enc
+token.json
+.gws/
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
