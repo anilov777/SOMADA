@@ -8,7 +8,7 @@ flowchart TD
         n_a_info["Enter requester information: student ID, subject,<br/>year and section, and assigned professor"]
         n_a_select["Select room, date and time; state request basis,<br/>request type and usage type"]
         n_a_items["Select the required items and quantities"]
-        n_a_group["Record the group members taking the session"]
+        n_a_group["Declare the group members<br/>taking the session"]
         n_a_submit["Submit the request"]
         n_a_conduct["Conduct the laboratory session"]
     end
@@ -20,6 +20,7 @@ flowchart TD
     subgraph lane2["Laboratory Head"]
     direction TB
         n_a_open_req["Open the approved request<br/>for the next session"]
+        n_a_confirm_group["Record the confirmed group member<br/>ID numbers against the borrowing record"]
         n_a_issue["Confirm the items and record<br/>the quantity issued for each"]
         n_a_reduce["Record a reduced quantity or a<br/>substitute coordinated with the professor"]
         n_a_release["Release the items;<br/>both parties sign the slip"]
@@ -106,7 +107,8 @@ flowchart TD
     n_s_notify_app --> n_a_open_req
     n_a_open_req --> n_d_facility
     n_d_facility -->|"yes"| n_a_conduct
-    n_d_facility -->|"no"| n_a_issue
+    n_d_facility -->|"no"| n_a_confirm_group
+    n_a_confirm_group --> n_a_issue
     n_a_issue --> n_d_onhand
     n_d_onhand -->|"no"| n_a_reduce
     n_a_reduce --> n_a_issue

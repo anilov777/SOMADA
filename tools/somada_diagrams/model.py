@@ -50,34 +50,42 @@ class Relationship:
 ENTITIES: list[Entity] = [
     # --- Master / reference data ------------------------------------------
     Entity("STUDENT", None, "master", [
-        Attribute("student_id", "VARCHAR(12)", "PK"),
+        Attribute("student_id", "VARCHAR(11)", "PK", note="NU format, e.g. 2025-1033414"),
         Attribute("last_name", "VARCHAR(60)"),
         Attribute("first_name", "VARCHAR(60)"),
         Attribute("middle_initial", "CHAR(1)"),
         Attribute("program", "VARCHAR(40)"),
         Attribute("year_section", "VARCHAR(20)"),
         Attribute("nu_email", "VARCHAR(80)"),
-        Attribute("enrolment_status", "ENUM"),
-    ], note="No login. Data subject only; satisfies Backlog 02/03 and Gap 02."),
+        Attribute("first_recorded_at", "DATETIME"),
+    ], note="No login and no registrar integration. The row is created the first time the "
+            "student enters a valid NU student number; the number is the natural key."),
 
     Entity("FACULTY", None, "master", [
-        Attribute("faculty_id", "VARCHAR(12)", "PK"),
+        Attribute("faculty_id", "VARCHAR(11)", "PK", note="NU faculty ID number"),
         Attribute("last_name", "VARCHAR(60)"),
         Attribute("first_name", "VARCHAR(60)"),
         Attribute("nu_email", "VARCHAR(80)"),
         Attribute("school_department", "VARCHAR(60)"),
-        Attribute("faculty_role", "ENUM"),
-    ], note="faculty_role = Professor | Dean. Approver in both cases; no login."),
+        Attribute("faculty_role", "ENUM", note="Professor | Dean"),
+        Attribute("first_recorded_at", "DATETIME"),
+    ], note="Self-populating on first valid faculty ID, as for STUDENT. No login. "
+            "faculty_role carries the Dean actor rather than a separate entity."),
 
     Entity("SYSTEM_ACCOUNT", "D15", "master", [
         Attribute("account_id", "INT", "PK"),
         Attribute("username", "VARCHAR(40)"),
+        Attribute("nu_email", "VARCHAR(80)"),
         Attribute("password_hash", "VARCHAR(255)"),
         Attribute("full_name", "VARCHAR(120)"),
         Attribute("account_role", "ENUM"),
+        Attribute("reset_token", "VARCHAR(64)"),
+        Attribute("reset_token_expires_at", "DATETIME"),
+        Attribute("remember_token", "VARCHAR(64)"),
         Attribute("is_active", "BOOLEAN"),
         Attribute("last_login_at", "DATETIME"),
-    ], note="Sole credentialed account: the Laboratory Head (Section 1.5.4)."),
+    ], note="Exactly one row: the Physics and Circuits Laboratory Head (Section 1.5.4, "
+            "Table 30). Reset and remember fields carry Figures 15 and 16."),
 
     Entity("LABORATORY_ROOM", None, "master", [
         Attribute("room_id", "INT", "PK"),
@@ -124,14 +132,16 @@ ENTITIES: list[Entity] = [
         Attribute("condition_status", "ENUM"),
         Attribute("updated_by_account_id", "INT", "FK"),
         Attribute("updated_at", "DATETIME"),
-    ], note="item_type bars Consumed on equipment (Backlog 12, Table 17)."),
+    ], note="Quantity-based, not per-unit: Section IV records that per-unit item identifiers "
+            "were replaced with quantity tracking, so there is no ITEM_UNIT entity. "
+            "item_type bars Consumed on equipment (Backlog 12, Table 17)."),
 
     Entity("SCHEDULE_BLOCK", "D6", "schedule", [
         Attribute("block_id", "INT", "PK"),
         Attribute("room_id", "INT", "FK"),
         Attribute("term_id", "INT", "FK"),
         Attribute("subject_code", "VARCHAR(15)", "FK"),
-        Attribute("faculty_id", "VARCHAR(12)", "FK"),
+        Attribute("faculty_id", "VARCHAR(11)", "FK"),
         Attribute("day_of_week", "ENUM"),
         Attribute("start_time", "TIME"),
         Attribute("end_time", "TIME"),
@@ -146,9 +156,9 @@ ENTITIES: list[Entity] = [
         Attribute("room_id", "INT", "FK"),
         Attribute("subject_code", "VARCHAR(15)", "FK"),
         Attribute("requester_type", "ENUM", note="Student | Faculty"),
-        Attribute("requester_student_id", "VARCHAR(12)", "FK"),
-        Attribute("requester_faculty_id", "VARCHAR(12)", "FK"),
-        Attribute("approver_faculty_id", "VARCHAR(12)", "FK"),
+        Attribute("requester_student_id", "VARCHAR(11)", "FK"),
+        Attribute("requester_faculty_id", "VARCHAR(11)", "FK"),
+        Attribute("approver_faculty_id", "VARCHAR(11)", "FK"),
         Attribute("year_section", "VARCHAR(20)"),
         Attribute("school_department", "VARCHAR(60)"),
         Attribute("request_basis", "ENUM", note="On-Schedule | Out-of-Schedule"),
@@ -161,9 +171,10 @@ ENTITIES: list[Entity] = [
 
     Entity("REQUEST_GROUP_MEMBER", None, "request", [
         Attribute("request_id", "VARCHAR(15)", "PK,FK"),
-        Attribute("student_id", "VARCHAR(12)", "PK,FK"),
+        Attribute("student_id", "VARCHAR(11)", "PK,FK"),
         Attribute("member_role", "ENUM", note="Leader | Member"),
-    ], note="Resolves SERVICE_REQUEST : STUDENT M:N. The accountability chain."),
+    ], note="The group DECLARED at filing (Section 1.5.1, Table 14 step 5). "
+            "Resolves SERVICE_REQUEST : STUDENT M:N."),
 
     Entity("REQUEST_ITEM", None, "request", [
         Attribute("request_item_id", "INT", "PK"),
@@ -185,7 +196,7 @@ ENTITIES: list[Entity] = [
     Entity("APPROVAL", "D3", "request", [
         Attribute("approval_id", "INT", "PK"),
         Attribute("request_id", "VARCHAR(15)", "FK"),
-        Attribute("approver_faculty_id", "VARCHAR(12)", "FK"),
+        Attribute("approver_faculty_id", "VARCHAR(11)", "FK"),
         Attribute("approver_email", "VARCHAR(80)"),
         Attribute("confirmation_token", "VARCHAR(64)"),
         Attribute("token_issued_at", "DATETIME"),
@@ -196,23 +207,25 @@ ENTITIES: list[Entity] = [
         Attribute("escalated_to_dean", "BOOLEAN"),
     ], note="1..N per request: expired or reissued tokens each write a row (Table 15)."),
 
-    Entity("SESSION", None, "request", [
-        Attribute("session_id", "INT", "PK"),
+    Entity("LAB_SESSION", None, "request", [
+        Attribute("lab_session_id", "INT", "PK"),
         Attribute("request_id", "VARCHAR(15)", "FK"),
         Attribute("room_id", "INT", "FK"),
-        Attribute("block_id", "INT", "FK"),
+        Attribute("block_id", "INT", "FK", note="NULL for out-of-schedule"),
         Attribute("session_date", "DATE"),
         Attribute("start_time", "TIME"),
         Attribute("end_time", "TIME"),
         Attribute("session_status", "ENUM"),
-    ], note="One row per dated occurrence. Whole-term request -> N sessions."),
+    ], note="One row per dated occurrence of a request. Whole-term request -> N rows. "
+            "Named LAB_SESSION, not SESSION, to avoid collision with the login session "
+            "established by Process 10.3 and shown on the context diagram."),
 
     # --- Issuance and return ------------------------------------------------
     Entity("BORROWING_RECORD", "D2", "issuance", [
-        Attribute("borrowing_id", "VARCHAR(15)", "PK"),
-        Attribute("session_id", "INT", "FK"),
+        Attribute("borrowing_id", "VARCHAR(15)", "PK", note="e.g. BR-2026-0001"),
+        Attribute("lab_session_id", "INT", "FK"),
         Attribute("request_id", "VARCHAR(15)", "FK"),
-        Attribute("supervising_faculty_id", "VARCHAR(12)", "FK"),
+        Attribute("supervising_faculty_id", "VARCHAR(11)", "FK"),
         Attribute("issued_by_account_id", "INT", "FK"),
         Attribute("date_issued", "DATETIME"),
         Attribute("date_returned", "DATETIME"),
@@ -220,6 +233,15 @@ ENTITIES: list[Entity] = [
         Attribute("slip_printed", "BOOLEAN"),
         Attribute("remarks", "VARCHAR(255)"),
     ]),
+
+    Entity("BORROWING_GROUP_MEMBER", None, "issuance", [
+        Attribute("borrowing_id", "VARCHAR(15)", "PK,FK"),
+        Attribute("student_id", "VARCHAR(11)", "PK,FK"),
+        Attribute("member_role", "ENUM", note="Leader | Member"),
+        Attribute("recorded_at", "DATETIME"),
+    ], note="The group CONFIRMED at issuance. Process 3.3 receives Group Member ID from the "
+            "laboratory head, and Table 18 makes the borrowing record the source of the "
+            "accountable member. Clearance is raised along this entity, not the declared one."),
 
     Entity("BORROWING_ITEM", None, "issuance", [
         Attribute("borrowing_item_id", "INT", "PK"),
@@ -238,9 +260,9 @@ ENTITIES: list[Entity] = [
         Attribute("blc_id", "INT", "PK"),
         Attribute("borrowing_item_id", "INT", "FK"),
         Attribute("item_id", "INT", "FK"),
-        Attribute("session_id", "INT", "FK"),
-        Attribute("accountable_student_id", "VARCHAR(12)", "FK"),
-        Attribute("supervising_faculty_id", "VARCHAR(12)", "FK"),
+        Attribute("lab_session_id", "INT", "FK"),
+        Attribute("accountable_student_id", "VARCHAR(11)", "FK"),
+        Attribute("supervising_faculty_id", "VARCHAR(11)", "FK"),
         Attribute("log_type", "ENUM", note="Broken | Loss | Consumed"),
         Attribute("quantity", "INT"),
         Attribute("unit", "VARCHAR(20)"),
@@ -253,9 +275,9 @@ ENTITIES: list[Entity] = [
     Entity("CLEARANCE", "D4", "clearance", [
         Attribute("clearance_id", "VARCHAR(15)", "PK"),
         Attribute("borrowing_id", "VARCHAR(15)", "FK"),
-        Attribute("student_id", "VARCHAR(12)", "FK"),
+        Attribute("student_id", "VARCHAR(11)", "FK"),
         Attribute("subject_code", "VARCHAR(15)", "FK"),
-        Attribute("supervising_faculty_id", "VARCHAR(12)", "FK"),
+        Attribute("supervising_faculty_id", "VARCHAR(11)", "FK"),
         Attribute("year_section", "VARCHAR(20)"),
         Attribute("form_no", "VARCHAR(30)"),
         Attribute("date_issued", "DATE"),
@@ -279,28 +301,35 @@ ENTITIES: list[Entity] = [
     # --- Disposal and logs --------------------------------------------------
     Entity("WASTE_DISPOSAL", "D11", "logs", [
         Attribute("disposal_id", "INT", "PK"),
+        Attribute("disposal_no", "VARCHAR(20)", note="searchable reference, Figure 37"),
         Attribute("item_id", "INT", "FK"),
         Attribute("blc_id", "INT", "FK"),
         Attribute("quantity", "INT"),
         Attribute("unit", "VARCHAR(20)"),
         Attribute("reason", "VARCHAR(200)"),
         Attribute("waste_class", "ENUM", note="General | Hazardous"),
+        Attribute("waste_type", "VARCHAR(60)"),
+        Attribute("disposal_method", "VARCHAR(60)"),
+        Attribute("disposal_status", "ENUM"),
         Attribute("disposal_date", "DATE"),
         Attribute("disposed_by_account_id", "INT", "FK"),
-    ]),
+    ], note="disposal_no, waste_type, disposal_method and disposal_status are taken from "
+            "the Figure 37 screen description."),
 
     Entity("LAB_USAGE_LOG", "D8/D9", "logs", [
         Attribute("usage_log_id", "INT", "PK"),
         Attribute("room_id", "INT", "FK"),
-        Attribute("session_id", "INT", "FK"),
+        Attribute("lab_session_id", "INT", "FK", note="NULL where entered by hand"),
         Attribute("subject_code", "VARCHAR(15)", "FK"),
-        Attribute("faculty_id", "VARCHAR(12)", "FK"),
+        Attribute("faculty_id", "VARCHAR(11)", "FK"),
         Attribute("log_date", "DATE"),
         Attribute("particulars", "VARCHAR(200)"),
         Attribute("quantity", "INT"),
         Attribute("unit", "VARCHAR(20)"),
         Attribute("recorded_by_account_id", "INT", "FK"),
-    ], note="One entity for D8 and D9; room_id discriminates Physics from Circuits."),
+    ], note="One entity for D8 and D9; room_id discriminates Physics from Circuits. "
+            "lab_session_id is optional because Processes 6.3 and 6.4 record log entries "
+            "by hand while Figures 21 and 22 present the same store as a derived view."),
 
     Entity("DAILY_TASK_LOG", "D10", "logs", [
         Attribute("task_log_id", "INT", "PK"),
@@ -339,8 +368,8 @@ ENTITIES: list[Entity] = [
     Entity("CHATBOT_CONVERSATION_LOG", "D13", "ai", [
         Attribute("conversation_log_id", "INT", "PK"),
         Attribute("kb_id", "INT", "FK"),
-        Attribute("student_id", "VARCHAR(12)", "FK"),
-        Attribute("faculty_id", "VARCHAR(12)", "FK"),
+        Attribute("student_id", "VARCHAR(11)", "FK"),
+        Attribute("faculty_id", "VARCHAR(11)", "FK"),
         Attribute("verified_user_type", "ENUM"),
         Attribute("question_text", "TEXT"),
         Attribute("answer_text", "TEXT"),
@@ -381,20 +410,22 @@ RELATIONSHIPS: list[Relationship] = [
     Relationship("SERVICE_REQUEST", "APPROVAL", "is decided by", "1", "1..N", True),
     Relationship("FACULTY", "APPROVAL", "issues", "1", "0..N"),
 
-    Relationship("SERVICE_REQUEST", "SESSION", "schedules", "1", "1..N", True),
-    Relationship("SCHEDULE_BLOCK", "SESSION", "is occupied by", "0..1", "0..N"),
-    Relationship("LABORATORY_ROOM", "SESSION", "hosts", "1", "0..N"),
+    Relationship("SERVICE_REQUEST", "LAB_SESSION", "schedules", "1", "1..N", True),
+    Relationship("SCHEDULE_BLOCK", "LAB_SESSION", "is occupied by", "0..1", "0..N"),
+    Relationship("LABORATORY_ROOM", "LAB_SESSION", "hosts", "1", "0..N"),
 
-    Relationship("SESSION", "BORROWING_RECORD", "issues", "1", "0..1", True),
+    Relationship("LAB_SESSION", "BORROWING_RECORD", "issues", "1", "0..1", True),
     Relationship("FACULTY", "BORROWING_RECORD", "supervises", "1", "0..N"),
     Relationship("SYSTEM_ACCOUNT", "BORROWING_RECORD", "records", "1", "0..N"),
     Relationship("BORROWING_RECORD", "BORROWING_ITEM", "itemises", "1", "1..N", True),
     Relationship("ITEM", "BORROWING_ITEM", "is issued as", "1", "0..N"),
+    Relationship("BORROWING_RECORD", "BORROWING_GROUP_MEMBER", "confirms", "1", "0..N", True),
+    Relationship("STUDENT", "BORROWING_GROUP_MEMBER", "is accountable in", "1", "0..N", True),
 
     Relationship("BORROWING_ITEM", "BLC_LOG", "results in", "0..1", "0..N"),
     Relationship("ITEM", "BLC_LOG", "is logged as", "1", "0..N"),
     Relationship("STUDENT", "BLC_LOG", "is accountable for", "0..1", "0..N"),
-    Relationship("SESSION", "BLC_LOG", "occurs in", "1", "0..N"),
+    Relationship("LAB_SESSION", "BLC_LOG", "occurs in", "1", "0..N"),
 
     Relationship("BORROWING_RECORD", "CLEARANCE", "raises", "1", "0..N"),
     Relationship("STUDENT", "CLEARANCE", "is issued", "1", "0..N"),
@@ -406,7 +437,7 @@ RELATIONSHIPS: list[Relationship] = [
     Relationship("BLC_LOG", "WASTE_DISPOSAL", "sources", "0..1", "0..N"),
     Relationship("SYSTEM_ACCOUNT", "WASTE_DISPOSAL", "logs", "1", "0..N"),
 
-    Relationship("SESSION", "LAB_USAGE_LOG", "generates", "1", "0..N"),
+    Relationship("LAB_SESSION", "LAB_USAGE_LOG", "generates", "1", "0..N"),
     Relationship("LABORATORY_ROOM", "LAB_USAGE_LOG", "partitions", "1", "0..N"),
     Relationship("SYSTEM_ACCOUNT", "DAILY_TASK_LOG", "submits", "1", "0..N"),
 
@@ -426,10 +457,14 @@ JUSTIFICATION = {
     "SUBJECT": "Master data. Appears on the request form, clearance form and schedule grid.",
     "TERM": "Master data. Supplies the horizon required by Table 21 (sessions remaining) and Table 25.",
     "ITEM_CATEGORY": "Master data. Separates category from item_type so the equipment/consumable rule is enforceable.",
-    "REQUEST_GROUP_MEMBER": "Associative entity resolving SERVICE_REQUEST : STUDENT M:N.",
+    "REQUEST_GROUP_MEMBER": "Associative entity resolving SERVICE_REQUEST : STUDENT M:N. "
+                            "Holds the group declared at filing (Section 1.5.1, Table 14).",
+    "BORROWING_GROUP_MEMBER": "Associative entity resolving BORROWING_RECORD : STUDENT M:N. "
+                              "Holds the group confirmed at issuance, which Process 3.3 and "
+                              "Table 18 make the source of the accountable member.",
     "REQUEST_ITEM": "Line items of the composite D1 record.",
     "REQUEST_CHEMICAL": "Line items of the composite D1 record; models SR Form 3 Chemicals/Reagents.",
-    "SESSION": "Occurrence entity. Without it a whole-term request cannot be conflict-checked, "
+    "LAB_SESSION": "Occurrence entity. Without it a whole-term request cannot be conflict-checked, "
                "counted, or completed per session (Section 1.5.2, Tables 17 and 21).",
     "BORROWING_ITEM": "Line items of the composite D2 record; holds the Table 17 reconciliation.",
     "CLEARANCE_ITEM": "Line items of the composite D4 record; the Clearance screen shows Items(n).",

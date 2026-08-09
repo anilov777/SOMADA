@@ -2,7 +2,7 @@
 
 Generated from `tools/somada_diagrams/model.py`. Do not edit by hand.
 
-**26 entities, 49 relationships.** All 15 Level 1 data stores are accounted for.
+**27 entities, 51 relationships.** All 15 Level 1 data stores are accounted for.
 
 ## Data store reconciliation
 
@@ -38,10 +38,11 @@ so their absence from Figure 3 is expected rather than an omission.
 | `SUBJECT` | Master data. Appears on the request form, clearance form and schedule grid. |
 | `TERM` | Master data. Supplies the horizon required by Table 21 (sessions remaining) and Table 25. |
 | `ITEM_CATEGORY` | Master data. Separates category from item_type so the equipment/consumable rule is enforceable. |
-| `REQUEST_GROUP_MEMBER` | Associative entity resolving SERVICE_REQUEST : STUDENT M:N. |
+| `REQUEST_GROUP_MEMBER` | Associative entity resolving SERVICE_REQUEST : STUDENT M:N. Holds the group declared at filing (Section 1.5.1, Table 14). |
+| `BORROWING_GROUP_MEMBER` | Associative entity resolving BORROWING_RECORD : STUDENT M:N. Holds the group confirmed at issuance, which Process 3.3 and Table 18 make the source of the accountable member. |
 | `REQUEST_ITEM` | Line items of the composite D1 record. |
 | `REQUEST_CHEMICAL` | Line items of the composite D1 record; models SR Form 3 Chemicals/Reagents. |
-| `SESSION` | Occurrence entity. Without it a whole-term request cannot be conflict-checked, counted, or completed per session (Section 1.5.2, Tables 17 and 21). |
+| `LAB_SESSION` | Occurrence entity. Without it a whole-term request cannot be conflict-checked, counted, or completed per session (Section 1.5.2, Tables 17 and 21). |
 | `BORROWING_ITEM` | Line items of the composite D2 record; holds the Table 17 reconciliation. |
 | `CLEARANCE_ITEM` | Line items of the composite D4 record; the Clearance screen shows Items(n). |
 
@@ -49,46 +50,51 @@ so their absence from Figure 3 is expected rather than an omission.
 
 ### STUDENT
 
-No login. Data subject only; satisfies Backlog 02/03 and Gap 02.
+No login and no registrar integration. The row is created the first time the student enters a valid NU student number; the number is the natural key.
 
 
 | Attribute | Type | Key | Note |
 | --- | --- | --- | --- |
-| student_id | VARCHAR(12) | PK |  |
+| student_id | VARCHAR(11) | PK | NU format, e.g. 2025-1033414 |
 | last_name | VARCHAR(60) |  |  |
 | first_name | VARCHAR(60) |  |  |
 | middle_initial | CHAR(1) |  |  |
 | program | VARCHAR(40) |  |  |
 | year_section | VARCHAR(20) |  |  |
 | nu_email | VARCHAR(80) |  |  |
-| enrolment_status | ENUM |  |  |
+| first_recorded_at | DATETIME |  |  |
 
 ### FACULTY
 
-faculty_role = Professor | Dean. Approver in both cases; no login.
+Self-populating on first valid faculty ID, as for STUDENT. No login. faculty_role carries the Dean actor rather than a separate entity.
 
 
 | Attribute | Type | Key | Note |
 | --- | --- | --- | --- |
-| faculty_id | VARCHAR(12) | PK |  |
+| faculty_id | VARCHAR(11) | PK | NU faculty ID number |
 | last_name | VARCHAR(60) |  |  |
 | first_name | VARCHAR(60) |  |  |
 | nu_email | VARCHAR(80) |  |  |
 | school_department | VARCHAR(60) |  |  |
-| faculty_role | ENUM |  |  |
+| faculty_role | ENUM |  | Professor | Dean |
+| first_recorded_at | DATETIME |  |  |
 
 ### SYSTEM_ACCOUNT — data store D15
 
-Sole credentialed account: the Laboratory Head (Section 1.5.4).
+Exactly one row: the Physics and Circuits Laboratory Head (Section 1.5.4, Table 30). Reset and remember fields carry Figures 15 and 16.
 
 
 | Attribute | Type | Key | Note |
 | --- | --- | --- | --- |
 | account_id | INT | PK |  |
 | username | VARCHAR(40) |  |  |
+| nu_email | VARCHAR(80) |  |  |
 | password_hash | VARCHAR(255) |  |  |
 | full_name | VARCHAR(120) |  |  |
 | account_role | ENUM |  |  |
+| reset_token | VARCHAR(64) |  |  |
+| reset_token_expires_at | DATETIME |  |  |
+| remember_token | VARCHAR(64) |  |  |
 | is_active | BOOLEAN |  |  |
 | last_login_at | DATETIME |  |  |
 
@@ -140,7 +146,7 @@ Separated from item_type so the equipment/consumable rule is enforceable.
 
 ### ITEM — data store D5
 
-item_type bars Consumed on equipment (Backlog 12, Table 17).
+Quantity-based, not per-unit: Section IV records that per-unit item identifiers were replaced with quantity tracking, so there is no ITEM_UNIT entity. item_type bars Consumed on equipment (Backlog 12, Table 17).
 
 
 | Attribute | Type | Key | Note |
@@ -172,7 +178,7 @@ The Dean's term schedule. Vacant blocks feed out-of-schedule filing.
 | room_id | INT | FK |  |
 | term_id | INT | FK |  |
 | subject_code | VARCHAR(15) | FK |  |
-| faculty_id | VARCHAR(12) | FK |  |
+| faculty_id | VARCHAR(11) | FK |  |
 | day_of_week | ENUM |  |  |
 | start_time | TIME |  |  |
 | end_time | TIME |  |  |
@@ -191,9 +197,9 @@ Status domain: Pending | Approved | Declined | Ongoing | Completed | Cancelled.
 | room_id | INT | FK |  |
 | subject_code | VARCHAR(15) | FK |  |
 | requester_type | ENUM |  | Student | Faculty |
-| requester_student_id | VARCHAR(12) | FK |  |
-| requester_faculty_id | VARCHAR(12) | FK |  |
-| approver_faculty_id | VARCHAR(12) | FK |  |
+| requester_student_id | VARCHAR(11) | FK |  |
+| requester_faculty_id | VARCHAR(11) | FK |  |
+| approver_faculty_id | VARCHAR(11) | FK |  |
 | year_section | VARCHAR(20) |  |  |
 | school_department | VARCHAR(60) |  |  |
 | request_basis | ENUM |  | On-Schedule | Out-of-Schedule |
@@ -205,13 +211,13 @@ Status domain: Pending | Approved | Declined | Ongoing | Completed | Cancelled.
 
 ### REQUEST_GROUP_MEMBER
 
-Resolves SERVICE_REQUEST : STUDENT M:N. The accountability chain.
+The group DECLARED at filing (Section 1.5.1, Table 14 step 5). Resolves SERVICE_REQUEST : STUDENT M:N.
 
 
 | Attribute | Type | Key | Note |
 | --- | --- | --- | --- |
 | request_id | VARCHAR(15) | PK,FK |  |
-| student_id | VARCHAR(12) | PK,FK |  |
+| student_id | VARCHAR(11) | PK,FK |  |
 | member_role | ENUM |  | Leader | Member |
 
 ### REQUEST_ITEM
@@ -247,7 +253,7 @@ Models the free-text Chemicals/Reagents block on SR Form 3.
 | --- | --- | --- | --- |
 | approval_id | INT | PK |  |
 | request_id | VARCHAR(15) | FK |  |
-| approver_faculty_id | VARCHAR(12) | FK |  |
+| approver_faculty_id | VARCHAR(11) | FK |  |
 | approver_email | VARCHAR(80) |  |  |
 | confirmation_token | VARCHAR(64) |  |  |
 | token_issued_at | DATETIME |  |  |
@@ -257,17 +263,17 @@ Models the free-text Chemicals/Reagents block on SR Form 3.
 | decided_at | DATETIME |  |  |
 | escalated_to_dean | BOOLEAN |  |  |
 
-### SESSION
+### LAB_SESSION
 
-One row per dated occurrence. Whole-term request -> N sessions.
+One row per dated occurrence of a request. Whole-term request -> N rows. Named LAB_SESSION, not SESSION, to avoid collision with the login session established by Process 10.3 and shown on the context diagram.
 
 
 | Attribute | Type | Key | Note |
 | --- | --- | --- | --- |
-| session_id | INT | PK |  |
+| lab_session_id | INT | PK |  |
 | request_id | VARCHAR(15) | FK |  |
 | room_id | INT | FK |  |
-| block_id | INT | FK |  |
+| block_id | INT | FK | NULL for out-of-schedule |
 | session_date | DATE |  |  |
 | start_time | TIME |  |  |
 | end_time | TIME |  |  |
@@ -277,16 +283,28 @@ One row per dated occurrence. Whole-term request -> N sessions.
 
 | Attribute | Type | Key | Note |
 | --- | --- | --- | --- |
-| borrowing_id | VARCHAR(15) | PK |  |
-| session_id | INT | FK |  |
+| borrowing_id | VARCHAR(15) | PK | e.g. BR-2026-0001 |
+| lab_session_id | INT | FK |  |
 | request_id | VARCHAR(15) | FK |  |
-| supervising_faculty_id | VARCHAR(12) | FK |  |
+| supervising_faculty_id | VARCHAR(11) | FK |  |
 | issued_by_account_id | INT | FK |  |
 | date_issued | DATETIME |  |  |
 | date_returned | DATETIME |  |  |
 | borrowing_status | ENUM |  |  |
 | slip_printed | BOOLEAN |  |  |
 | remarks | VARCHAR(255) |  |  |
+
+### BORROWING_GROUP_MEMBER
+
+The group CONFIRMED at issuance. Process 3.3 receives Group Member ID from the laboratory head, and Table 18 makes the borrowing record the source of the accountable member. Clearance is raised along this entity, not the declared one.
+
+
+| Attribute | Type | Key | Note |
+| --- | --- | --- | --- |
+| borrowing_id | VARCHAR(15) | PK,FK |  |
+| student_id | VARCHAR(11) | PK,FK |  |
+| member_role | ENUM |  | Leader | Member |
+| recorded_at | DATETIME |  |  |
 
 ### BORROWING_ITEM
 
@@ -316,9 +334,9 @@ Carries the student, not only the professor (Gap 03).
 | blc_id | INT | PK |  |
 | borrowing_item_id | INT | FK |  |
 | item_id | INT | FK |  |
-| session_id | INT | FK |  |
-| accountable_student_id | VARCHAR(12) | FK |  |
-| supervising_faculty_id | VARCHAR(12) | FK |  |
+| lab_session_id | INT | FK |  |
+| accountable_student_id | VARCHAR(11) | FK |  |
+| supervising_faculty_id | VARCHAR(11) | FK |  |
 | log_type | ENUM |  | Broken | Loss | Consumed |
 | quantity | INT |  |  |
 | unit | VARCHAR(20) |  |  |
@@ -335,9 +353,9 @@ One per accountable student, never per group (Table 18).
 | --- | --- | --- | --- |
 | clearance_id | VARCHAR(15) | PK |  |
 | borrowing_id | VARCHAR(15) | FK |  |
-| student_id | VARCHAR(12) | FK |  |
+| student_id | VARCHAR(11) | FK |  |
 | subject_code | VARCHAR(15) | FK |  |
-| supervising_faculty_id | VARCHAR(12) | FK |  |
+| supervising_faculty_id | VARCHAR(11) | FK |  |
 | year_section | VARCHAR(20) |  |  |
 | form_no | VARCHAR(30) |  |  |
 | date_issued | DATE |  |  |
@@ -361,30 +379,37 @@ One per accountable student, never per group (Table 18).
 
 ### WASTE_DISPOSAL — data store D11
 
+disposal_no, waste_type, disposal_method and disposal_status are taken from the Figure 37 screen description.
+
+
 | Attribute | Type | Key | Note |
 | --- | --- | --- | --- |
 | disposal_id | INT | PK |  |
+| disposal_no | VARCHAR(20) |  | searchable reference, Figure 37 |
 | item_id | INT | FK |  |
 | blc_id | INT | FK |  |
 | quantity | INT |  |  |
 | unit | VARCHAR(20) |  |  |
 | reason | VARCHAR(200) |  |  |
 | waste_class | ENUM |  | General | Hazardous |
+| waste_type | VARCHAR(60) |  |  |
+| disposal_method | VARCHAR(60) |  |  |
+| disposal_status | ENUM |  |  |
 | disposal_date | DATE |  |  |
 | disposed_by_account_id | INT | FK |  |
 
 ### LAB_USAGE_LOG — data store D8/D9
 
-One entity for D8 and D9; room_id discriminates Physics from Circuits.
+One entity for D8 and D9; room_id discriminates Physics from Circuits. lab_session_id is optional because Processes 6.3 and 6.4 record log entries by hand while Figures 21 and 22 present the same store as a derived view.
 
 
 | Attribute | Type | Key | Note |
 | --- | --- | --- | --- |
 | usage_log_id | INT | PK |  |
 | room_id | INT | FK |  |
-| session_id | INT | FK |  |
+| lab_session_id | INT | FK | NULL where entered by hand |
 | subject_code | VARCHAR(15) | FK |  |
-| faculty_id | VARCHAR(12) | FK |  |
+| faculty_id | VARCHAR(11) | FK |  |
 | log_date | DATE |  |  |
 | particulars | VARCHAR(200) |  |  |
 | quantity | INT |  |  |
@@ -436,8 +461,8 @@ One entity for D8 and D9; room_id discriminates Physics from Circuits.
 | --- | --- | --- | --- |
 | conversation_log_id | INT | PK |  |
 | kb_id | INT | FK |  |
-| student_id | VARCHAR(12) | FK |  |
-| faculty_id | VARCHAR(12) | FK |  |
+| student_id | VARCHAR(11) | FK |  |
+| faculty_id | VARCHAR(11) | FK |  |
 | verified_user_type | ENUM |  |  |
 | question_text | TEXT |  |  |
 | answer_text | TEXT |  |  |
@@ -470,18 +495,20 @@ One entity for D8 and D9; room_id discriminates Physics from Circuits.
 | `SERVICE_REQUEST` | 1 : 0..N | `REQUEST_CHEMICAL` | SERVICE_REQUEST lists REQUEST_CHEMICAL |
 | `SERVICE_REQUEST` | 1 : 1..N | `APPROVAL` | SERVICE_REQUEST is decided by APPROVAL |
 | `FACULTY` | 1 : 0..N | `APPROVAL` | FACULTY issues APPROVAL |
-| `SERVICE_REQUEST` | 1 : 1..N | `SESSION` | SERVICE_REQUEST schedules SESSION |
-| `SCHEDULE_BLOCK` | 0..1 : 0..N | `SESSION` | SCHEDULE_BLOCK is occupied by SESSION |
-| `LABORATORY_ROOM` | 1 : 0..N | `SESSION` | LABORATORY_ROOM hosts SESSION |
-| `SESSION` | 1 : 0..1 | `BORROWING_RECORD` | SESSION issues BORROWING_RECORD |
+| `SERVICE_REQUEST` | 1 : 1..N | `LAB_SESSION` | SERVICE_REQUEST schedules LAB_SESSION |
+| `SCHEDULE_BLOCK` | 0..1 : 0..N | `LAB_SESSION` | SCHEDULE_BLOCK is occupied by LAB_SESSION |
+| `LABORATORY_ROOM` | 1 : 0..N | `LAB_SESSION` | LABORATORY_ROOM hosts LAB_SESSION |
+| `LAB_SESSION` | 1 : 0..1 | `BORROWING_RECORD` | LAB_SESSION issues BORROWING_RECORD |
 | `FACULTY` | 1 : 0..N | `BORROWING_RECORD` | FACULTY supervises BORROWING_RECORD |
 | `SYSTEM_ACCOUNT` | 1 : 0..N | `BORROWING_RECORD` | SYSTEM_ACCOUNT records BORROWING_RECORD |
 | `BORROWING_RECORD` | 1 : 1..N | `BORROWING_ITEM` | BORROWING_RECORD itemises BORROWING_ITEM |
 | `ITEM` | 1 : 0..N | `BORROWING_ITEM` | ITEM is issued as BORROWING_ITEM |
+| `BORROWING_RECORD` | 1 : 0..N | `BORROWING_GROUP_MEMBER` | BORROWING_RECORD confirms BORROWING_GROUP_MEMBER |
+| `STUDENT` | 1 : 0..N | `BORROWING_GROUP_MEMBER` | STUDENT is accountable in BORROWING_GROUP_MEMBER |
 | `BORROWING_ITEM` | 0..1 : 0..N | `BLC_LOG` | BORROWING_ITEM results in BLC_LOG |
 | `ITEM` | 1 : 0..N | `BLC_LOG` | ITEM is logged as BLC_LOG |
 | `STUDENT` | 0..1 : 0..N | `BLC_LOG` | STUDENT is accountable for BLC_LOG |
-| `SESSION` | 1 : 0..N | `BLC_LOG` | SESSION occurs in BLC_LOG |
+| `LAB_SESSION` | 1 : 0..N | `BLC_LOG` | LAB_SESSION occurs in BLC_LOG |
 | `BORROWING_RECORD` | 1 : 0..N | `CLEARANCE` | BORROWING_RECORD raises CLEARANCE |
 | `STUDENT` | 1 : 0..N | `CLEARANCE` | STUDENT is issued CLEARANCE |
 | `CLEARANCE` | 1 : 1..N | `CLEARANCE_ITEM` | CLEARANCE itemises CLEARANCE_ITEM |
@@ -490,7 +517,7 @@ One entity for D8 and D9; room_id discriminates Physics from Circuits.
 | `ITEM` | 1 : 0..N | `WASTE_DISPOSAL` | ITEM is withdrawn as WASTE_DISPOSAL |
 | `BLC_LOG` | 0..1 : 0..N | `WASTE_DISPOSAL` | BLC_LOG sources WASTE_DISPOSAL |
 | `SYSTEM_ACCOUNT` | 1 : 0..N | `WASTE_DISPOSAL` | SYSTEM_ACCOUNT logs WASTE_DISPOSAL |
-| `SESSION` | 1 : 0..N | `LAB_USAGE_LOG` | SESSION generates LAB_USAGE_LOG |
+| `LAB_SESSION` | 1 : 0..N | `LAB_USAGE_LOG` | LAB_SESSION generates LAB_USAGE_LOG |
 | `LABORATORY_ROOM` | 1 : 0..N | `LAB_USAGE_LOG` | LABORATORY_ROOM partitions LAB_USAGE_LOG |
 | `SYSTEM_ACCOUNT` | 1 : 0..N | `DAILY_TASK_LOG` | SYSTEM_ACCOUNT submits DAILY_TASK_LOG |
 | `ITEM` | 1 : 0..N | `FORECAST_RESULT` | ITEM is forecast for FORECAST_RESULT |

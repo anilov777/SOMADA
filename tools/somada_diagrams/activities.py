@@ -73,7 +73,7 @@ AD1 = Activity(
         Node("s_flag", "action", "Flag the item so the requester\ncan adjust the quantity", SYS, 10, 1.0),
 
         Node("m1", "merge", "", SYS, 11),
-        Node("a_group", "action", "Record the group members taking the session", REQ, 12),
+        Node("a_group", "action", "Declare the group members\ntaking the session", REQ, 12),
         Node("a_submit", "action", "Submit the request", REQ, 13),
 
         Node("s_store", "action", "Store the request as Pending, generate the session\noccurrences and hold the blocks and quantities", SYS, 14),
@@ -93,6 +93,7 @@ AD1 = Activity(
 
         Node("a_open_req", "action", "Open the approved request\nfor the next session", HEAD, 21),
         Node("d_facility", "decision", "Usage type is\nfacility use only?", SYS, 22),
+        Node("a_confirm_group", "action", "Record the confirmed group member\nID numbers against the borrowing record", HEAD, 22),
         Node("a_issue", "action", "Confirm the items and record\nthe quantity issued for each", HEAD, 23),
         Node("d_onhand", "decision", "Issued quantity available\non hand?", SYS, 24),
         Node("a_reduce", "action", "Record a reduced quantity or a\nsubstitute coordinated with the professor", HEAD, 24, 1.0),
@@ -160,7 +161,8 @@ AD1 = Activity(
         Edge("s_notify_app", "a_open_req"),
         Edge("a_open_req", "d_facility"),
         Edge("d_facility", "a_conduct", "yes"),
-        Edge("d_facility", "a_issue", "no"),
+        Edge("d_facility", "a_confirm_group", "no"),
+        Edge("a_confirm_group", "a_issue"),
         Edge("a_issue", "d_onhand"),
         Edge("d_onhand", "a_reduce", "no"),
         Edge("a_reduce", "a_issue"),

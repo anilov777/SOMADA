@@ -61,7 +61,7 @@
         <mxCell id="AD1_m1" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="2083" y="1170" width="34" height="34" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_a_group" value="Record the group members taking the session" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+        <mxCell id="AD1_a_group" value="Declare the group members&amp;#10;taking the session" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="195" y="1270" width="210" height="60" as="geometry" />
         </mxCell>
         <mxCell id="AD1_a_submit" value="Submit the request" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
@@ -108,6 +108,9 @@
         </mxCell>
         <mxCell id="AD1_d_facility" value="Usage type is&amp;#10;facility use only?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="2000" y="2270" width="200" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="AD1_a_confirm_group" value="Record the confirmed group member&amp;#10;ID numbers against the borrowing record" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1395" y="2270" width="210" height="60" as="geometry" />
         </mxCell>
         <mxCell id="AD1_a_issue" value="Confirm the items and record&amp;#10;the quantity issued for each" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry x="1395" y="2370" width="210" height="60" as="geometry" />
@@ -295,97 +298,100 @@
         <mxCell id="AD1_e36" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_facility" target="AD1_a_conduct">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e37" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_facility" target="AD1_a_issue">
+        <mxCell id="AD1_e37" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_facility" target="AD1_a_confirm_group">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_issue" target="AD1_d_onhand">
+        <mxCell id="AD1_e38" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_confirm_group" target="AD1_a_issue">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e39" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_onhand" target="AD1_a_reduce">
+        <mxCell id="AD1_e39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_issue" target="AD1_d_onhand">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e40" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_reduce" target="AD1_a_issue">
+        <mxCell id="AD1_e40" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_onhand" target="AD1_a_reduce">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e41" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_onhand" target="AD1_s_borrow">
+        <mxCell id="AD1_e41" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_reduce" target="AD1_a_issue">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e42" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_borrow" target="AD1_s_slip">
+        <mxCell id="AD1_e42" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_onhand" target="AD1_s_borrow">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e43" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_slip" target="AD1_a_release">
+        <mxCell id="AD1_e43" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_borrow" target="AD1_s_slip">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_release" target="AD1_a_conduct">
+        <mxCell id="AD1_e44" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_slip" target="AD1_a_release">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_conduct" target="AD1_a_check">
+        <mxCell id="AD1_e45" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_release" target="AD1_a_conduct">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e46" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_check" target="AD1_s_balance">
+        <mxCell id="AD1_e46" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_conduct" target="AD1_a_check">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e47" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_balance" target="AD1_d_type">
+        <mxCell id="AD1_e47" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_check" target="AD1_s_balance">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e48" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_type" target="AD1_a_classify">
+        <mxCell id="AD1_e48" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_balance" target="AD1_d_type">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e49" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_type" target="AD1_s_consumed">
+        <mxCell id="AD1_e49" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_type" target="AD1_a_classify">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e50" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_classify" target="AD1_s_writeblc">
+        <mxCell id="AD1_e50" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_type" target="AD1_s_consumed">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e51" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_consumed" target="AD1_s_writeblc">
+        <mxCell id="AD1_e51" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_classify" target="AD1_s_writeblc">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e52" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_writeblc" target="AD1_d_account">
+        <mxCell id="AD1_e52" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_consumed" target="AD1_s_writeblc">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e53" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_account" target="AD1_a_member">
+        <mxCell id="AD1_e53" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_writeblc" target="AD1_d_account">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e54" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_account" target="AD1_m2">
+        <mxCell id="AD1_e54" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_account" target="AD1_a_member">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e55" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_member" target="AD1_d_group">
+        <mxCell id="AD1_e55" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_account" target="AD1_m2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e56" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_group" target="AD1_s_faculty">
+        <mxCell id="AD1_e56" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_member" target="AD1_d_group">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e57" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_faculty" target="AD1_s_clearance">
+        <mxCell id="AD1_e57" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_group" target="AD1_s_faculty">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e58" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_group" target="AD1_s_clearance">
+        <mxCell id="AD1_e58" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_faculty" target="AD1_s_clearance">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e59" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_clearance" target="AD1_a_settle">
+        <mxCell id="AD1_e59" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_group" target="AD1_s_clearance">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e60" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_settle" target="AD1_d_settled">
+        <mxCell id="AD1_e60" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_clearance" target="AD1_a_settle">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e61" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_settled" target="AD1_s_openclr">
+        <mxCell id="AD1_e61" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_a_settle" target="AD1_d_settled">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e62" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_openclr" target="AD1_m2">
+        <mxCell id="AD1_e62" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_settled" target="AD1_s_openclr">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e63" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_settled" target="AD1_m2">
+        <mxCell id="AD1_e63" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_openclr" target="AD1_m2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e64" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_m2" target="AD1_d_more">
+        <mxCell id="AD1_e64" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_settled" target="AD1_m2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e65" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_more" target="AD1_a_open_req">
+        <mxCell id="AD1_e65" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_m2" target="AD1_d_more">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e66" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_more" target="AD1_s_complete">
+        <mxCell id="AD1_e66" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_more" target="AD1_a_open_req">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="AD1_e67" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_complete" target="AD1_end">
+        <mxCell id="AD1_e67" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_d_more" target="AD1_s_complete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD1_e68" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD1_s_complete" target="AD1_end">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>

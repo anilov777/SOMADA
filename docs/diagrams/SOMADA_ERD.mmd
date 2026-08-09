@@ -20,18 +20,20 @@ erDiagram
     SERVICE_REQUEST ||--o{ REQUEST_CHEMICAL : "lists"
     SERVICE_REQUEST ||--|{ APPROVAL : "is decided by"
     FACULTY ||--o{ APPROVAL : "issues"
-    SERVICE_REQUEST ||--|{ SESSION : "schedules"
-    SCHEDULE_BLOCK |o--o{ SESSION : "is occupied by"
-    LABORATORY_ROOM ||--o{ SESSION : "hosts"
-    SESSION ||--o| BORROWING_RECORD : "issues"
+    SERVICE_REQUEST ||--|{ LAB_SESSION : "schedules"
+    SCHEDULE_BLOCK |o--o{ LAB_SESSION : "is occupied by"
+    LABORATORY_ROOM ||--o{ LAB_SESSION : "hosts"
+    LAB_SESSION ||--o| BORROWING_RECORD : "issues"
     FACULTY ||--o{ BORROWING_RECORD : "supervises"
     SYSTEM_ACCOUNT ||--o{ BORROWING_RECORD : "records"
     BORROWING_RECORD ||--|{ BORROWING_ITEM : "itemises"
     ITEM ||--o{ BORROWING_ITEM : "is issued as"
+    BORROWING_RECORD ||--o{ BORROWING_GROUP_MEMBER : "confirms"
+    STUDENT ||--o{ BORROWING_GROUP_MEMBER : "is accountable in"
     BORROWING_ITEM |o--o{ BLC_LOG : "results in"
     ITEM ||--o{ BLC_LOG : "is logged as"
     STUDENT |o--o{ BLC_LOG : "is accountable for"
-    SESSION ||--o{ BLC_LOG : "occurs in"
+    LAB_SESSION ||--o{ BLC_LOG : "occurs in"
     BORROWING_RECORD ||--o{ CLEARANCE : "raises"
     STUDENT ||--o{ CLEARANCE : "is issued"
     CLEARANCE ||--|{ CLEARANCE_ITEM : "itemises"
@@ -40,7 +42,7 @@ erDiagram
     ITEM ||--o{ WASTE_DISPOSAL : "is withdrawn as"
     BLC_LOG |o--o{ WASTE_DISPOSAL : "sources"
     SYSTEM_ACCOUNT ||--o{ WASTE_DISPOSAL : "logs"
-    SESSION ||--o{ LAB_USAGE_LOG : "generates"
+    LAB_SESSION ||--o{ LAB_USAGE_LOG : "generates"
     LABORATORY_ROOM ||--o{ LAB_USAGE_LOG : "partitions"
     SYSTEM_ACCOUNT ||--o{ DAILY_TASK_LOG : "submits"
     ITEM ||--o{ FORECAST_RESULT : "is forecast for"
@@ -50,29 +52,34 @@ erDiagram
     FACULTY |o--o{ CHATBOT_CONVERSATION_LOG : "queries"
 
     STUDENT {
-        VARCHAR_12 student_id PK
+        VARCHAR_11 student_id PK "NU format, e.g. 2025-1033414"
         VARCHAR_60 last_name
         VARCHAR_60 first_name
         CHAR_1 middle_initial
         VARCHAR_40 program
         VARCHAR_20 year_section
         VARCHAR_80 nu_email
-        ENUM enrolment_status
+        DATETIME first_recorded_at
     }
     FACULTY {
-        VARCHAR_12 faculty_id PK
+        VARCHAR_11 faculty_id PK "NU faculty ID number"
         VARCHAR_60 last_name
         VARCHAR_60 first_name
         VARCHAR_80 nu_email
         VARCHAR_60 school_department
-        ENUM faculty_role
+        ENUM faculty_role "Professor | Dean"
+        DATETIME first_recorded_at
     }
     SYSTEM_ACCOUNT {
         INT account_id PK
         VARCHAR_40 username
+        VARCHAR_80 nu_email
         VARCHAR_255 password_hash
         VARCHAR_120 full_name
         ENUM account_role
+        VARCHAR_64 reset_token
+        DATETIME reset_token_expires_at
+        VARCHAR_64 remember_token
         BOOLEAN is_active
         DATETIME last_login_at
     }
@@ -123,7 +130,7 @@ erDiagram
         INT room_id FK
         INT term_id FK
         VARCHAR_15 subject_code FK
-        VARCHAR_12 faculty_id FK
+        VARCHAR_11 faculty_id FK
         ENUM day_of_week
         TIME start_time
         TIME end_time
@@ -136,9 +143,9 @@ erDiagram
         INT room_id FK
         VARCHAR_15 subject_code FK
         ENUM requester_type "Student | Faculty"
-        VARCHAR_12 requester_student_id FK
-        VARCHAR_12 requester_faculty_id FK
-        VARCHAR_12 approver_faculty_id FK
+        VARCHAR_11 requester_student_id FK
+        VARCHAR_11 requester_faculty_id FK
+        VARCHAR_11 approver_faculty_id FK
         VARCHAR_20 year_section
         VARCHAR_60 school_department
         ENUM request_basis "On-Schedule | Out-of-Schedule"
@@ -150,7 +157,7 @@ erDiagram
     }
     REQUEST_GROUP_MEMBER {
         VARCHAR_15 request_id PKFK
-        VARCHAR_12 student_id PKFK
+        VARCHAR_11 student_id PKFK
         ENUM member_role "Leader | Member"
     }
     REQUEST_ITEM {
@@ -171,7 +178,7 @@ erDiagram
     APPROVAL {
         INT approval_id PK
         VARCHAR_15 request_id FK
-        VARCHAR_12 approver_faculty_id FK
+        VARCHAR_11 approver_faculty_id FK
         VARCHAR_80 approver_email
         VARCHAR_64 confirmation_token
         DATETIME token_issued_at
@@ -181,27 +188,33 @@ erDiagram
         DATETIME decided_at
         BOOLEAN escalated_to_dean
     }
-    SESSION {
-        INT session_id PK
+    LAB_SESSION {
+        INT lab_session_id PK
         VARCHAR_15 request_id FK
         INT room_id FK
-        INT block_id FK
+        INT block_id FK "NULL for out-of-schedule"
         DATE session_date
         TIME start_time
         TIME end_time
         ENUM session_status
     }
     BORROWING_RECORD {
-        VARCHAR_15 borrowing_id PK
-        INT session_id FK
+        VARCHAR_15 borrowing_id PK "e.g. BR-2026-0001"
+        INT lab_session_id FK
         VARCHAR_15 request_id FK
-        VARCHAR_12 supervising_faculty_id FK
+        VARCHAR_11 supervising_faculty_id FK
         INT issued_by_account_id FK
         DATETIME date_issued
         DATETIME date_returned
         ENUM borrowing_status
         BOOLEAN slip_printed
         VARCHAR_255 remarks
+    }
+    BORROWING_GROUP_MEMBER {
+        VARCHAR_15 borrowing_id PKFK
+        VARCHAR_11 student_id PKFK
+        ENUM member_role "Leader | Member"
+        DATETIME recorded_at
     }
     BORROWING_ITEM {
         INT borrowing_item_id PK
@@ -219,9 +232,9 @@ erDiagram
         INT blc_id PK
         INT borrowing_item_id FK
         INT item_id FK
-        INT session_id FK
-        VARCHAR_12 accountable_student_id FK
-        VARCHAR_12 supervising_faculty_id FK
+        INT lab_session_id FK
+        VARCHAR_11 accountable_student_id FK
+        VARCHAR_11 supervising_faculty_id FK
         ENUM log_type "Broken | Loss | Consumed"
         INT quantity
         VARCHAR_20 unit
@@ -232,9 +245,9 @@ erDiagram
     CLEARANCE {
         VARCHAR_15 clearance_id PK
         VARCHAR_15 borrowing_id FK
-        VARCHAR_12 student_id FK
+        VARCHAR_11 student_id FK
         VARCHAR_15 subject_code FK
-        VARCHAR_12 supervising_faculty_id FK
+        VARCHAR_11 supervising_faculty_id FK
         VARCHAR_20 year_section
         VARCHAR_30 form_no
         DATE date_issued
@@ -255,21 +268,25 @@ erDiagram
     }
     WASTE_DISPOSAL {
         INT disposal_id PK
+        VARCHAR_20 disposal_no "searchable reference, Figure 37"
         INT item_id FK
         INT blc_id FK
         INT quantity
         VARCHAR_20 unit
         VARCHAR_200 reason
         ENUM waste_class "General | Hazardous"
+        VARCHAR_60 waste_type
+        VARCHAR_60 disposal_method
+        ENUM disposal_status
         DATE disposal_date
         INT disposed_by_account_id FK
     }
     LAB_USAGE_LOG {
         INT usage_log_id PK
         INT room_id FK
-        INT session_id FK
+        INT lab_session_id FK "NULL where entered by hand"
         VARCHAR_15 subject_code FK
-        VARCHAR_12 faculty_id FK
+        VARCHAR_11 faculty_id FK
         DATE log_date
         VARCHAR_200 particulars
         INT quantity
@@ -309,8 +326,8 @@ erDiagram
     CHATBOT_CONVERSATION_LOG {
         INT conversation_log_id PK
         INT kb_id FK
-        VARCHAR_12 student_id FK
-        VARCHAR_12 faculty_id FK
+        VARCHAR_11 student_id FK
+        VARCHAR_11 faculty_id FK
         ENUM verified_user_type
         TEXT question_text
         TEXT answer_text

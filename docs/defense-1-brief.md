@@ -9,13 +9,14 @@ Everything else is out of scope and should be declined politely if the panel dri
 
 | Artefact | File | State |
 | --- | --- | --- |
-| ERD | `docs/diagrams/SOMADA_ERD.drawio` | 26 entities, 49 relationships, validated |
-| AD-1 master | `docs/diagrams/SOMADA_Activity_AD1_Laboratory_Service_Request_Lifecycle.drawio` | 4 swimlanes, 60 nodes |
+| ERD | `docs/diagrams/SOMADA_ERD.drawio` | 27 entities, 51 relationships, validated |
+| AD-1 master | `docs/diagrams/SOMADA_Activity_AD1_Laboratory_Service_Request_Lifecycle.drawio` | 4 swimlanes, 61 nodes |
 | AD-2 | `docs/diagrams/SOMADA_Activity_AD2_Manage_Equipment_Inventory.drawio` | 2 swimlanes |
 | AD-3 | `docs/diagrams/SOMADA_Activity_AD3_Log_Waste_Disposal.drawio` | 2 swimlanes |
 | AD-4 | `docs/diagrams/SOMADA_Activity_AD4_Forecast_Consumable_Demand.drawio` | 2 swimlanes |
 | Data dictionary | `docs/ERD-data-dictionary.md` | generated |
 | Paper inserts | `docs/paper-inserts.md` | drafted, not yet applied to the Google Doc |
+| Cross-scan audit | `docs/diagram-audit.md` | 4 model contradictions, 11 DFD defects, 4 doc gaps |
 | Mermaid source | `docs/diagrams/*.mmd` | review copies |
 | Previews | `docs/diagrams/preview/*.png` | Mermaid auto-layout, **not** the deliverable |
 
@@ -43,10 +44,10 @@ branch, a dead-end action, or an unreachable node.
 
 ## Questions the panel will ask, and the answers
 
-**"Your Level 1 DFD has fifteen data stores. Your ERD has twenty-six entities. Explain."**
+**"Your Level 1 DFD has fifteen data stores. Your ERD has twenty-seven entities. Explain."**
 Fourteen entities map one-to-one to a store. D8 and D9 collapse into `LAB_USAGE_LOG`
 because the Physics and Circuits logs have identical structure and differ only by room;
-holding two identical tables would be a normalization defect. The other twelve are master
+holding two identical tables would be a normalization defect. The other thirteen are master
 data, associative entities and line-item children. A Level 1 DFD does not decompose a
 composite store into its line items, so `REQUEST_ITEM` and `BORROWING_ITEM` could not
 have appeared in Figure 3. The reconciliation table is Table 29.
@@ -57,11 +58,11 @@ the laboratory head. Section 1.5.1 requires clearance to be raised *against the
 accountable student*, and the gap analysis names the absence of any student in the
 current workbook as the defect being corrected. A student is a data subject, not a user.
 
-**"Why SESSION? The request already has a date."**
+**"Why LAB_SESSION? The request already has a date."**
 A whole-term request repeats for every session of the term. One row cannot hold many
 dates, cannot be conflict-checked per occurrence, and cannot be completed per occurrence.
 Table 21 also compares projected consumption against "the sessions remaining in the
-term" — without `SESSION` there is nothing to count.
+term" — without `LAB_SESSION` there is nothing to count. It is named `LAB_SESSION` because Process 10.3 already uses "session" for the login session.
 
 **"Why does APPROVAL have one-to-many with SERVICE_REQUEST? Approval happens once."**
 Table 15 states that an expired or already-used token is refused and a fresh notification
@@ -95,19 +96,42 @@ used in the Flow of Activities of Tables 13 to 27.
 
 ---
 
-## Answers you do not have yet — get them before the defense
+**"Why do group members appear twice?"**
+Because your own models disagree about where they live, and both are right about
+different facts. Section 1.5.1 and Table 14 put the group on the request; the Context
+Diagram, Process 3.3 and Table 18's precondition put it on the borrowing record.
+`REQUEST_GROUP_MEMBER` is the group declared at filing, days ahead.
+`BORROWING_GROUP_MEMBER` is the group confirmed by the head at release. Clearance is
+raised along the confirmed group, because accountability must attach to who actually
+attended. See `docs/diagram-audit.md` A1.
 
-1. **Is there a source for the student roster?** If the registrar cannot supply one, the
-   laboratory head types students in on first use and `STUDENT` becomes
-   self-populating. Either answer is defensible; not having an answer is not.
-2. **Does one laboratory head cover both Physics and Circuits, or is it two people?**
-   §3.1 refers to "the Physics or Circuits laboratory head" in one place and "the Physics
-   and Circuits Laboratory head" in another. `SYSTEM_ACCOUNT` currently assumes one
-   account. If it is two people, the account is one row per head and every
-   `*_by_account_id` becomes meaningful rather than constant.
-3. **Are the Chemicals / Reagents entries drawn from stock or written in free text?**
-   Modelled as free text, matching Form 3. If they are stock items, `REQUEST_CHEMICAL`
-   is deleted and they become ordinary `REQUEST_ITEM` rows.
+**"How do you trace an individual multimeter?"**
+You do not, deliberately. Section IV records that per-unit item identifiers were replaced
+with quantity-based tracking after client consultation. There is no `ITEM_UNIT` entity and
+no serial number.
+
+**"Where does the student record come from if you have no registrar integration?"**
+The row is created the first time a valid NU student number is entered. The number is the
+natural key. No external system is involved, which is why the registrar appears in Table 18
+as a stakeholder receiving a settled clearance and nowhere in the data model.
+
+---
+
+## Defects in your own diagrams — fix or declare
+
+`docs/diagram-audit.md` lists four contradictions between models, eleven defects inside the
+DFDs and four documentation gaps, each with the fix. The four that a panel is most likely
+to find:
+
+1. **Process 5.0 has no edit, remove or search sub-process**, although Backlog 01, Table 20
+   and the Use Case Diagram all require them.
+2. **Process 8.0 never writes to D5**, although Table 19 says the inventory is reduced by
+   the disposed quantity.
+3. **Process 7.6 has no output flow.** A process that produces nothing is invalid.
+4. **Process 4.6 issues a clearance to a student who is not on the diagram.**
+
+Fixing these is DFD work, not ERD work. If there is no time before Defense 1, declare them
+as identified and scheduled rather than waiting to be asked.
 
 ---
 
@@ -118,10 +142,10 @@ Defense is on or about **16 August**. Today is **9 August**.
 | Day | Work | Owner |
 | --- | --- | --- |
 | Sun 9 | Diagrams generated, model validated | done |
-| Mon 10 | Review the data dictionary attribute by attribute against reality. Answer the three open questions above. Correct `model.py` and regenerate. Export final PNGs. | team |
+| Mon 10 | Review the data dictionary attribute by attribute against reality. Correct `model.py` and regenerate. Export final PNGs from draw.io. | team |
 | Tue 11 | Apply paper edits section C — the status enum in three places, the session sentence in §1.5.2, Table 21 preconditions, Table 14 preconditions | writer |
 | Wed 12 | Insert Figure 14, Table 29 and the new §4.3.4 with Figures 15–18. Renumber Figures 15–37 to 19–41. Fix the table of contents and §5.2's figure range. | writer |
-| Thu 13 | Regenerate prototype placeholder data. Add the student column to the Broken/Loss/Consumed screen. Decide Chemicals/Reagents. | design |
+| Thu 13 | Regenerate prototype placeholder data. Add the student column to the Broken/Loss/Consumed screen. Apply the Process 5.0, 7.6, 8.0 and 4.0 DFD fixes from `diagram-audit.md` if time allows. | design |
 | Fri 14 | Build the deck. Dry run 1 against the question list above. | team |
 | Sat 15 | Dry run 2. Freeze. No edits after this point. | team |
 | Sun 16 | Defense | — |
