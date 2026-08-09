@@ -1,0 +1,320 @@
+erDiagram
+    ITEM_CATEGORY ||--o{ ITEM : "classifies"
+    LABORATORY_ROOM ||--o{ ITEM : "stores"
+    LABORATORY_ROOM ||--o{ ITEM_CATEGORY : "scopes"
+    SYSTEM_ACCOUNT ||--o{ ITEM : "maintains"
+    LABORATORY_ROOM ||--o{ SCHEDULE_BLOCK : "is scheduled in"
+    TERM ||--|{ SCHEDULE_BLOCK : "governs"
+    SUBJECT |o--o{ SCHEDULE_BLOCK : "is taught in"
+    FACULTY |o--o{ SCHEDULE_BLOCK : "is assigned to"
+    STUDENT |o--o{ SERVICE_REQUEST : "files"
+    FACULTY |o--o{ SERVICE_REQUEST : "files"
+    FACULTY ||--o{ SERVICE_REQUEST : "approves"
+    SUBJECT ||--o{ SERVICE_REQUEST : "is subject of"
+    LABORATORY_ROOM ||--o{ SERVICE_REQUEST : "is requested for"
+    TERM ||--o{ SERVICE_REQUEST : "contains"
+    SERVICE_REQUEST ||--o{ REQUEST_GROUP_MEMBER : "names"
+    STUDENT ||--o{ REQUEST_GROUP_MEMBER : "is listed in"
+    SERVICE_REQUEST ||--o{ REQUEST_ITEM : "lists"
+    ITEM ||--o{ REQUEST_ITEM : "is requested as"
+    SERVICE_REQUEST ||--o{ REQUEST_CHEMICAL : "lists"
+    SERVICE_REQUEST ||--|{ APPROVAL : "is decided by"
+    FACULTY ||--o{ APPROVAL : "issues"
+    SERVICE_REQUEST ||--|{ SESSION : "schedules"
+    SCHEDULE_BLOCK |o--o{ SESSION : "is occupied by"
+    LABORATORY_ROOM ||--o{ SESSION : "hosts"
+    SESSION ||--o| BORROWING_RECORD : "issues"
+    FACULTY ||--o{ BORROWING_RECORD : "supervises"
+    SYSTEM_ACCOUNT ||--o{ BORROWING_RECORD : "records"
+    BORROWING_RECORD ||--|{ BORROWING_ITEM : "itemises"
+    ITEM ||--o{ BORROWING_ITEM : "is issued as"
+    BORROWING_ITEM |o--o{ BLC_LOG : "results in"
+    ITEM ||--o{ BLC_LOG : "is logged as"
+    STUDENT |o--o{ BLC_LOG : "is accountable for"
+    SESSION ||--o{ BLC_LOG : "occurs in"
+    BORROWING_RECORD ||--o{ CLEARANCE : "raises"
+    STUDENT ||--o{ CLEARANCE : "is issued"
+    CLEARANCE ||--|{ CLEARANCE_ITEM : "itemises"
+    BLC_LOG |o--o{ CLEARANCE_ITEM : "is settled by"
+    ITEM ||--o{ CLEARANCE_ITEM : "covers"
+    ITEM ||--o{ WASTE_DISPOSAL : "is withdrawn as"
+    BLC_LOG |o--o{ WASTE_DISPOSAL : "sources"
+    SYSTEM_ACCOUNT ||--o{ WASTE_DISPOSAL : "logs"
+    SESSION ||--o{ LAB_USAGE_LOG : "generates"
+    LABORATORY_ROOM ||--o{ LAB_USAGE_LOG : "partitions"
+    SYSTEM_ACCOUNT ||--o{ DAILY_TASK_LOG : "submits"
+    ITEM ||--o{ FORECAST_RESULT : "is forecast for"
+    TERM ||--o{ FORECAST_RESULT : "bounds"
+    CHATBOT_KB |o--o{ CHATBOT_CONVERSATION_LOG : "grounds"
+    STUDENT |o--o{ CHATBOT_CONVERSATION_LOG : "queries"
+    FACULTY |o--o{ CHATBOT_CONVERSATION_LOG : "queries"
+
+    STUDENT {
+        VARCHAR_12 student_id PK
+        VARCHAR_60 last_name
+        VARCHAR_60 first_name
+        CHAR_1 middle_initial
+        VARCHAR_40 program
+        VARCHAR_20 year_section
+        VARCHAR_80 nu_email
+        ENUM enrolment_status
+    }
+    FACULTY {
+        VARCHAR_12 faculty_id PK
+        VARCHAR_60 last_name
+        VARCHAR_60 first_name
+        VARCHAR_80 nu_email
+        VARCHAR_60 school_department
+        ENUM faculty_role
+    }
+    SYSTEM_ACCOUNT {
+        INT account_id PK
+        VARCHAR_40 username
+        VARCHAR_255 password_hash
+        VARCHAR_120 full_name
+        ENUM account_role
+        BOOLEAN is_active
+        DATETIME last_login_at
+    }
+    LABORATORY_ROOM {
+        INT room_id PK
+        VARCHAR_60 room_name
+        VARCHAR_20 room_code
+        ENUM laboratory_type
+        INT capacity
+    }
+    SUBJECT {
+        VARCHAR_15 subject_code PK
+        VARCHAR_120 subject_title
+        VARCHAR_60 school_department
+    }
+    TERM {
+        INT term_id PK
+        VARCHAR_9 school_year
+        TINYINT term_no
+        DATE start_date
+        DATE end_date
+    }
+    ITEM_CATEGORY {
+        INT category_id PK
+        VARCHAR_60 category_name
+        INT room_id FK
+        VARCHAR_200 description
+    }
+    ITEM {
+        INT item_id PK
+        VARCHAR_120 item_name
+        VARCHAR_200 description
+        INT category_id FK
+        INT room_id FK
+        ENUM item_type "Equipment | Consumable"
+        VARCHAR_20 unit_of_measure
+        INT qty_existing
+        INT qty_available
+        INT qty_in_use
+        INT qty_reserved
+        INT reorder_level
+        ENUM condition_status
+        INT updated_by_account_id FK
+        DATETIME updated_at
+    }
+    SCHEDULE_BLOCK {
+        INT block_id PK
+        INT room_id FK
+        INT term_id FK
+        VARCHAR_15 subject_code FK
+        VARCHAR_12 faculty_id FK
+        ENUM day_of_week
+        TIME start_time
+        TIME end_time
+        ENUM block_status "Laboratory | Lecture | Vacant"
+        VARCHAR_20 section
+    }
+    SERVICE_REQUEST {
+        VARCHAR_15 request_id PK
+        INT term_id FK
+        INT room_id FK
+        VARCHAR_15 subject_code FK
+        ENUM requester_type "Student | Faculty"
+        VARCHAR_12 requester_student_id FK
+        VARCHAR_12 requester_faculty_id FK
+        VARCHAR_12 approver_faculty_id FK
+        VARCHAR_20 year_section
+        VARCHAR_60 school_department
+        ENUM request_basis "On-Schedule | Out-of-Schedule"
+        ENUM request_type "Whole-Term | One-Time"
+        ENUM usage_type "Facility-Only | Laboratory-Use"
+        DATETIME date_filed
+        ENUM request_status
+        VARCHAR_255 remarks
+    }
+    REQUEST_GROUP_MEMBER {
+        VARCHAR_15 request_id PKFK
+        VARCHAR_12 student_id PKFK
+        ENUM member_role "Leader | Member"
+    }
+    REQUEST_ITEM {
+        INT request_item_id PK
+        VARCHAR_15 request_id FK
+        INT item_id FK
+        INT qty_requested
+        VARCHAR_20 unit
+        VARCHAR_200 remarks
+    }
+    REQUEST_CHEMICAL {
+        INT request_chemical_id PK
+        VARCHAR_15 request_id FK
+        VARCHAR_200 description
+        DECIMAL_8_2 quantity
+        VARCHAR_20 unit
+    }
+    APPROVAL {
+        INT approval_id PK
+        VARCHAR_15 request_id FK
+        VARCHAR_12 approver_faculty_id FK
+        VARCHAR_80 approver_email
+        VARCHAR_64 confirmation_token
+        DATETIME token_issued_at
+        DATETIME token_expires_at
+        DATETIME token_used_at
+        ENUM decision "Approved | Declined | Unanswered"
+        DATETIME decided_at
+        BOOLEAN escalated_to_dean
+    }
+    SESSION {
+        INT session_id PK
+        VARCHAR_15 request_id FK
+        INT room_id FK
+        INT block_id FK
+        DATE session_date
+        TIME start_time
+        TIME end_time
+        ENUM session_status
+    }
+    BORROWING_RECORD {
+        VARCHAR_15 borrowing_id PK
+        INT session_id FK
+        VARCHAR_15 request_id FK
+        VARCHAR_12 supervising_faculty_id FK
+        INT issued_by_account_id FK
+        DATETIME date_issued
+        DATETIME date_returned
+        ENUM borrowing_status
+        BOOLEAN slip_printed
+        VARCHAR_255 remarks
+    }
+    BORROWING_ITEM {
+        INT borrowing_item_id PK
+        VARCHAR_15 borrowing_id FK
+        INT item_id FK
+        INT qty_issued
+        INT qty_returned
+        INT qty_consumed
+        INT qty_broken
+        INT qty_lost
+        VARCHAR_20 unit
+        VARCHAR_200 remarks
+    }
+    BLC_LOG {
+        INT blc_id PK
+        INT borrowing_item_id FK
+        INT item_id FK
+        INT session_id FK
+        VARCHAR_12 accountable_student_id FK
+        VARCHAR_12 supervising_faculty_id FK
+        ENUM log_type "Broken | Loss | Consumed"
+        INT quantity
+        VARCHAR_20 unit
+        DATE log_date
+        INT recorded_by_account_id FK
+        VARCHAR_200 remarks
+    }
+    CLEARANCE {
+        VARCHAR_15 clearance_id PK
+        VARCHAR_15 borrowing_id FK
+        VARCHAR_12 student_id FK
+        VARCHAR_15 subject_code FK
+        VARCHAR_12 supervising_faculty_id FK
+        VARCHAR_20 year_section
+        VARCHAR_30 form_no
+        DATE date_issued
+        ENUM clearance_status "Pending | Replaced | Cleared"
+        DATE date_settled
+        INT issued_by_account_id FK
+        VARCHAR_255 remarks
+    }
+    CLEARANCE_ITEM {
+        INT clearance_item_id PK
+        VARCHAR_15 clearance_id FK
+        INT blc_id FK
+        INT item_id FK
+        INT quantity
+        VARCHAR_20 unit
+        ENUM settlement_type "Replaced | Cleared | Outstanding"
+        VARCHAR_200 remarks
+    }
+    WASTE_DISPOSAL {
+        INT disposal_id PK
+        INT item_id FK
+        INT blc_id FK
+        INT quantity
+        VARCHAR_20 unit
+        VARCHAR_200 reason
+        ENUM waste_class "General | Hazardous"
+        DATE disposal_date
+        INT disposed_by_account_id FK
+    }
+    LAB_USAGE_LOG {
+        INT usage_log_id PK
+        INT room_id FK
+        INT session_id FK
+        VARCHAR_15 subject_code FK
+        VARCHAR_12 faculty_id FK
+        DATE log_date
+        VARCHAR_200 particulars
+        INT quantity
+        VARCHAR_20 unit
+        INT recorded_by_account_id FK
+    }
+    DAILY_TASK_LOG {
+        INT task_log_id PK
+        INT account_id FK
+        DATE log_date "UNIQUE - one entry per date"
+        ENUM work_availability "On-Site | WFH | Day-Off | Leave"
+        INT sessions_completed
+        INT inquiries_handled
+        BOOLEAN is_late
+        VARCHAR_255 remarks
+    }
+    FORECAST_RESULT {
+        INT forecast_id PK
+        INT item_id FK
+        INT term_id FK
+        DATETIME run_date
+        DECIMAL_8_3 consumption_rate
+        INT reorder_point
+        INT sessions_remaining
+        DATE projected_depletion_date
+        ENUM confidence_level "Indicative | Reliable"
+        BOOLEAN alert_raised
+    }
+    CHATBOT_KB {
+        INT kb_id PK
+        VARCHAR_120 topic
+        TEXT content
+        VARCHAR_40 source_entity
+        DATETIME last_synced_at
+        BOOLEAN is_active
+    }
+    CHATBOT_CONVERSATION_LOG {
+        INT conversation_log_id PK
+        INT kb_id FK
+        VARCHAR_12 student_id FK
+        VARCHAR_12 faculty_id FK
+        ENUM verified_user_type
+        TEXT question_text
+        TEXT answer_text
+        DATETIME asked_at
+        BOOLEAN was_answered
+        VARCHAR_120 fallback_reason
+    }

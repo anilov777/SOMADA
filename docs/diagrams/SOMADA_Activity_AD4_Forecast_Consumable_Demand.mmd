@@ -1,0 +1,46 @@
+%% Figure 18: Forecast Consumable Demand
+%% Covers Use Case: Forecast Consumable Demand (Table 21); Objective 5, Backlog 14.
+flowchart TD
+    subgraph lane0["SOMADA System"]
+    direction TB
+        n_start(("start"))
+        n_s_trigger["Scheduled recalculation runs over the historical<br/>usage and consumption records"]
+        n_s_agg["Aggregate issued and consumed quantities per<br/>consumable across past sessions"]
+        n_d_hist{"Consumption recorded<br/>for the item?"}
+        n_s_exclude["Exclude the item<br/>from the forecast"]
+        n_end_excl(("end"))
+        n_s_rate["Compute the consumption rate and<br/>derive the reorder point"]
+        n_d_depth{"Sufficient historical<br/>depth?"}
+        n_s_indic["Report the rate as indicative and<br/>suppress the depletion date"]
+        n_d_sched{"Term schedule<br/>recorded?"}
+        n_s_norizon["Compute on consumption rate alone,<br/>without a session horizon"]
+        n_s_compare["Compare projected consumption against the<br/>sessions remaining in the term"]
+        n_m1{" "}
+        n_s_list["List the items projected to deplete with<br/>a projected depletion date"]
+        n_s_alert["Raise a low stock alert and publish the<br/>forecast to the dashboard insights"]
+    end
+    subgraph lane1["Laboratory Head"]
+    direction TB
+        n_a_review["Open the dashboard and review<br/>the items at risk of depletion"]
+        n_a_restock["Arrange restocking for<br/>the items concerned"]
+        n_end(("end"))
+    end
+    n_start --> n_s_trigger
+    n_s_trigger --> n_s_agg
+    n_s_agg --> n_d_hist
+    n_d_hist -->|"no"| n_s_exclude
+    n_s_exclude --> n_end_excl
+    n_d_hist -->|"yes"| n_s_rate
+    n_s_rate --> n_d_depth
+    n_d_depth -->|"no"| n_s_indic
+    n_s_indic --> n_m1
+    n_d_depth -->|"yes"| n_d_sched
+    n_d_sched -->|"no"| n_s_norizon
+    n_s_norizon --> n_m1
+    n_d_sched -->|"yes"| n_s_compare
+    n_s_compare --> n_m1
+    n_m1 --> n_s_list
+    n_s_list --> n_s_alert
+    n_s_alert --> n_a_review
+    n_a_review --> n_a_restock
+    n_a_restock --> n_end

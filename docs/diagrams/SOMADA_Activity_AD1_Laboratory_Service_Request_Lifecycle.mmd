@@ -1,0 +1,139 @@
+%% Figure 15: Laboratory Service Request Lifecycle
+%% Covers Use Cases: File Laboratory Service Request, Approve Service Request, Issue Equipment, Process Return, Process Clearance (Tables 14-18).
+flowchart TD
+    subgraph lane0["Requester (Student / Faculty)"]
+    direction TB
+        n_start(("start"))
+        n_a_open["Open the Laboratory Service Request form at the kiosk"]
+        n_a_info["Enter requester information: student ID, subject,<br/>year and section, and assigned professor"]
+        n_a_select["Select room, date and time; state request basis,<br/>request type and usage type"]
+        n_a_items["Select the required items and quantities"]
+        n_a_group["Record the group members taking the session"]
+        n_a_submit["Submit the request"]
+        n_a_conduct["Conduct the laboratory session"]
+    end
+    subgraph lane1["Approver (Professor / Dean)"]
+    direction TB
+        n_a_review["Open the notification and<br/>review the request"]
+        n_d_decision{"Confirm or<br/>Decline?"}
+    end
+    subgraph lane2["Laboratory Head"]
+    direction TB
+        n_a_open_req["Open the approved request<br/>for the next session"]
+        n_a_issue["Confirm the items and record<br/>the quantity issued for each"]
+        n_a_reduce["Record a reduced quantity or a<br/>substitute coordinated with the professor"]
+        n_a_release["Release the items;<br/>both parties sign the slip"]
+        n_a_check["Check the returned items<br/>after the session"]
+        n_a_classify["Classify the unreturned equipment<br/>as Broken or Lost"]
+        n_a_member["Select the accountable group member<br/>from the borrowing record"]
+        n_a_settle["Mark the clearance Cleared or<br/>Replaced on settlement"]
+    end
+    subgraph lane3["SOMADA System"]
+    direction TB
+        n_s_grid["Display the weekly schedule grid<br/>for the selected room"]
+        n_d_advance{"Out-of-schedule request filed<br/>less than two days ahead?"}
+        n_s_reject["Reject the request and<br/>prompt refiling"]
+        n_d_conflict{"Block conflicts with a committed block<br/>or an existing session?"}
+        n_s_conflict["Report the conflict and offer<br/>the remaining vacant blocks"]
+        n_d_usage{"Usage type is<br/>Laboratory Use?"}
+        n_s_catalogue["Display the catalogue with<br/>live stock indicators"]
+        n_d_stock{"Requested quantity exceeds<br/>the available stock?"}
+        n_s_flag["Flag the item so the requester<br/>can adjust the quantity"]
+        n_m1{" "}
+        n_s_store["Store the request as Pending, generate the session<br/>occurrences and hold the blocks and quantities"]
+        n_s_email["Email the approver the request details<br/>and a confirmation token"]
+        n_s_escalate["Escalate the request<br/>to the Dean"]
+        n_d_token{"Token valid<br/>and unused?"}
+        n_s_reissue["Refuse the token and<br/>issue a fresh notification"]
+        n_s_approved["Write the approval record and<br/>set the status to Approved"]
+        n_s_declined["Set the status to Declined and<br/>release the held blocks"]
+        n_s_notify_app["Notify the requester<br/>of the outcome"]
+        n_s_notify_dec["Notify the requester<br/>of the decline"]
+        n_end_dec(("end"))
+        n_d_facility{"Usage type is<br/>facility use only?"}
+        n_d_onhand{"Issued quantity available<br/>on hand?"}
+        n_s_borrow["Write the borrowing record, deduct the issued<br/>quantities and set the request to Ongoing"]
+        n_s_slip["Produce the borrowing slip"]
+        n_s_balance["Compute the unreturned balance<br/>for each item"]
+        n_d_type{"Item type is<br/>Equipment?"}
+        n_s_consumed["Mark the unreturned consumable<br/>quantity as Consumed"]
+        n_s_writeblc["Write the Broken, Loss and Consumed entries, restore stock<br/>for returned equipment and write the laboratory usage log"]
+        n_d_account{"Broken or lost balance<br/>recorded?"}
+        n_d_group{"Group members recorded<br/>on the request?"}
+        n_s_faculty["Raise the clearance against<br/>the supervising faculty member"]
+        n_s_clearance["Write the clearance and its items;<br/>publish to the request tracking screen"]
+        n_d_settled{"Settled before the<br/>end of the term?"}
+        n_s_openclr["Leave the clearance open and list it<br/>as outstanding in the end-term report"]
+        n_m2{" "}
+        n_d_more{"Whole-term request with<br/>sessions remaining?"}
+        n_s_complete["Set the request status to Completed"]
+        n_end(("end"))
+    end
+    n_start --> n_a_open
+    n_a_open --> n_a_info
+    n_a_info --> n_s_grid
+    n_s_grid --> n_a_select
+    n_a_select --> n_d_advance
+    n_d_advance -->|"yes"| n_s_reject
+    n_s_reject --> n_a_select
+    n_d_advance -->|"no"| n_d_conflict
+    n_d_conflict -->|"yes"| n_s_conflict
+    n_s_conflict --> n_a_select
+    n_d_conflict -->|"no"| n_d_usage
+    n_d_usage -->|"yes"| n_s_catalogue
+    n_s_catalogue --> n_a_items
+    n_a_items --> n_d_stock
+    n_d_stock -->|"yes"| n_s_flag
+    n_s_flag --> n_a_items
+    n_d_stock -->|"no"| n_m1
+    n_d_usage -->|"no - facility use only"| n_m1
+    n_m1 --> n_a_group
+    n_a_group --> n_a_submit
+    n_a_submit --> n_s_store
+    n_s_store --> n_s_email
+    n_s_email --> n_a_review
+    n_a_review --> n_d_token
+    n_d_token -->|"no"| n_s_reissue
+    n_s_reissue --> n_a_review
+    n_d_token -->|"yes"| n_d_decision
+    n_d_decision -->|"no response before session date"| n_s_escalate
+    n_s_escalate --> n_a_review
+    n_d_decision -->|"decline"| n_s_declined
+    n_s_declined --> n_s_notify_dec
+    n_s_notify_dec --> n_end_dec
+    n_d_decision -->|"confirm"| n_s_approved
+    n_s_approved --> n_s_notify_app
+    n_s_notify_app --> n_a_open_req
+    n_a_open_req --> n_d_facility
+    n_d_facility -->|"yes"| n_a_conduct
+    n_d_facility -->|"no"| n_a_issue
+    n_a_issue --> n_d_onhand
+    n_d_onhand -->|"no"| n_a_reduce
+    n_a_reduce --> n_a_issue
+    n_d_onhand -->|"yes"| n_s_borrow
+    n_s_borrow --> n_s_slip
+    n_s_slip --> n_a_release
+    n_a_release --> n_a_conduct
+    n_a_conduct --> n_a_check
+    n_a_check --> n_s_balance
+    n_s_balance --> n_d_type
+    n_d_type -->|"yes"| n_a_classify
+    n_d_type -->|"no"| n_s_consumed
+    n_a_classify --> n_s_writeblc
+    n_s_consumed --> n_s_writeblc
+    n_s_writeblc --> n_d_account
+    n_d_account -->|"yes"| n_a_member
+    n_d_account -->|"no"| n_m2
+    n_a_member --> n_d_group
+    n_d_group -->|"no"| n_s_faculty
+    n_s_faculty --> n_s_clearance
+    n_d_group -->|"yes"| n_s_clearance
+    n_s_clearance --> n_a_settle
+    n_a_settle --> n_d_settled
+    n_d_settled -->|"no"| n_s_openclr
+    n_s_openclr --> n_m2
+    n_d_settled -->|"yes"| n_m2
+    n_m2 --> n_d_more
+    n_d_more -->|"yes"| n_a_open_req
+    n_d_more -->|"no"| n_s_complete
+    n_s_complete --> n_end

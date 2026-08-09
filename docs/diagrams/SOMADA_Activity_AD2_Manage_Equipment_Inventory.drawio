@@ -1,0 +1,169 @@
+<mxfile host="somada-generator" type="device">
+  <diagram name="Figure 16 - Manage Equipment Inventory" id="Figure-16---Manage-Equipment-Inventory">
+    <mxGraphModel dx="1422" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="1730" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lane0" value="Laboratory Head" style="swimlane;html=1;startSize=44;horizontal=1;fillColor=#f7f7f7;strokeColor=#7f7f7f;fontStyle=1;fontSize=15;swimlaneFillColor=#fbfbfb;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="600" height="1730" as="geometry" />
+        </mxCell>
+        <mxCell id="lane1" value="SOMADA System" style="swimlane;html=1;startSize=44;horizontal=1;fillColor=#f7f7f7;strokeColor=#7f7f7f;fontStyle=1;fontSize=15;swimlaneFillColor=#fbfbfb;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="600" y="0" width="600" height="1730" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_start" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="283" y="70" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_a_open" value="Sign in and open Inventory Management" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="195" y="170" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_s_show" value="Display the catalogue with existing, available,&amp;#10;in use and reserved quantities" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="795" y="270" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_a_filter" value="Search or filter the catalogue" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="195" y="370" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_s_filter" value="Apply the search or filter" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="795" y="470" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_d_action" value="Add, Edit or Remove?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="200" y="570" width="200" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_a_add" value="Enter name, description, category, item type,&amp;#10;unit of measure and quantities" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="84" y="670" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_a_edit" value="Amend the selected holding" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="306" y="670" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_d_out" value="Outstanding issued&amp;#10;quantity exists?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="800" y="670" width="200" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_s_refuse" value="Refuse the removal" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="980" y="770" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_a_delete" value="Confirm the removal" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="195" y="770" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_m1" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="883" y="870" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_d_rules" value="Entry consistent with category,&amp;#10;unit and item type rules?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="800" y="970" width="200" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_s_reject" value="Reject: a consumable marked returnable or&amp;#10;equipment marked depletable" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="980" y="970" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_d_dup" value="Duplicate name within&amp;#10;the same category?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1070" width="200" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_s_warn" value="Warn before saving" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="980" y="1070" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_a_confirm" value="Confirm or amend the entry" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1170" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_a_save" value="Save the change" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="195" y="1170" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_s_store" value="Store the change and recompute existing,&amp;#10;available, in use and reserved quantities" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="795" y="1270" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_d_low" value="Quantity below the&amp;#10;reorder level?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="800" y="1370" width="200" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_s_low" value="Raise a low stock flag&amp;#10;on the dashboard" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="980" y="1370" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_s_attrib" value="Attribute the change to the laboratory head&amp;#10;and the date" style="rounded=1;whiteSpace=wrap;html=1;arcSize=25;fillColor=#ffffff;strokeColor=#333333;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="795" y="1470" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="883" y="1570" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_start" target="AD2_a_open">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_a_open" target="AD2_s_show">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_s_show" target="AD2_a_filter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_a_filter" target="AD2_s_filter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_s_filter" target="AD2_d_action">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e5" value="[add]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_d_action" target="AD2_a_add">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e6" value="[edit]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_d_action" target="AD2_a_edit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e7" value="[remove]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_d_action" target="AD2_d_out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e8" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_d_out" target="AD2_s_refuse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_s_refuse" target="AD2_d_action">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e10" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_d_out" target="AD2_a_delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_a_add" target="AD2_m1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_a_edit" target="AD2_m1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_a_delete" target="AD2_m1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_m1" target="AD2_d_rules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e15" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_d_rules" target="AD2_s_reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_s_reject" target="AD2_d_action">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e17" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_d_rules" target="AD2_d_dup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e18" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_d_dup" target="AD2_s_warn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_s_warn" target="AD2_a_confirm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_a_confirm" target="AD2_a_save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e21" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_d_dup" target="AD2_a_save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_a_save" target="AD2_s_store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_s_store" target="AD2_d_low">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e24" value="[yes]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_d_low" target="AD2_s_low">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_s_low" target="AD2_s_attrib">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e26" value="[no]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_d_low" target="AD2_s_attrib">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="AD2_e27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;endArrow=blockThin;endFill=1;strokeColor=#333333;labelBackgroundColor=#ffffff;jettySize=auto;orthogonalLoop=1;" edge="1" parent="1" source="AD2_s_attrib" target="AD2_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

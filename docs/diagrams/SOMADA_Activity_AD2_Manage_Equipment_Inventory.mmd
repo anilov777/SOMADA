@@ -1,0 +1,60 @@
+%% Figure 16: Manage Equipment Inventory
+%% Covers Use Case: Manage Equipment Inventory (Table 20); Backlog 01, 04, 12.
+flowchart TD
+    subgraph lane0["Laboratory Head"]
+    direction TB
+        n_start(("start"))
+        n_a_open["Sign in and open Inventory Management"]
+        n_a_filter["Search or filter the catalogue"]
+        n_d_action{"Add, Edit or Remove?"}
+        n_a_add["Enter name, description, category, item type,<br/>unit of measure and quantities"]
+        n_a_edit["Amend the selected holding"]
+        n_a_delete["Confirm the removal"]
+        n_a_confirm["Confirm or amend the entry"]
+        n_a_save["Save the change"]
+    end
+    subgraph lane1["SOMADA System"]
+    direction TB
+        n_s_show["Display the catalogue with existing, available,<br/>in use and reserved quantities"]
+        n_s_filter["Apply the search or filter"]
+        n_d_out{"Outstanding issued<br/>quantity exists?"}
+        n_s_refuse["Refuse the removal"]
+        n_m1{" "}
+        n_d_rules{"Entry consistent with category,<br/>unit and item type rules?"}
+        n_s_reject["Reject: a consumable marked returnable or<br/>equipment marked depletable"]
+        n_d_dup{"Duplicate name within<br/>the same category?"}
+        n_s_warn["Warn before saving"]
+        n_s_store["Store the change and recompute existing,<br/>available, in use and reserved quantities"]
+        n_d_low{"Quantity below the<br/>reorder level?"}
+        n_s_low["Raise a low stock flag<br/>on the dashboard"]
+        n_s_attrib["Attribute the change to the laboratory head<br/>and the date"]
+        n_end(("end"))
+    end
+    n_start --> n_a_open
+    n_a_open --> n_s_show
+    n_s_show --> n_a_filter
+    n_a_filter --> n_s_filter
+    n_s_filter --> n_d_action
+    n_d_action -->|"add"| n_a_add
+    n_d_action -->|"edit"| n_a_edit
+    n_d_action -->|"remove"| n_d_out
+    n_d_out -->|"yes"| n_s_refuse
+    n_s_refuse --> n_d_action
+    n_d_out -->|"no"| n_a_delete
+    n_a_add --> n_m1
+    n_a_edit --> n_m1
+    n_a_delete --> n_m1
+    n_m1 --> n_d_rules
+    n_d_rules -->|"no"| n_s_reject
+    n_s_reject --> n_d_action
+    n_d_rules -->|"yes"| n_d_dup
+    n_d_dup -->|"yes"| n_s_warn
+    n_s_warn --> n_a_confirm
+    n_a_confirm --> n_a_save
+    n_d_dup -->|"no"| n_a_save
+    n_a_save --> n_s_store
+    n_s_store --> n_d_low
+    n_d_low -->|"yes"| n_s_low
+    n_s_low --> n_s_attrib
+    n_d_low -->|"no"| n_s_attrib
+    n_s_attrib --> n_end

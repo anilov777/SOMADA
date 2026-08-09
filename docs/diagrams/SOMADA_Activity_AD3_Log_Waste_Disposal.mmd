@@ -1,0 +1,49 @@
+%% Figure 17: Log Waste Disposal
+%% Covers Use Case: Log Waste Disposal (Table 19); Objective 6, Backlog 13.
+flowchart TD
+    subgraph lane0["Laboratory Head"]
+    direction TB
+        n_start(("start"))
+        n_a_open["Open the Waste Disposal screen"]
+        n_a_review["Review the items recorded as<br/>broken, lost or consumed"]
+        n_d_repair{"Item can be<br/>repaired?"}
+        n_a_retain["Retain the item; create<br/>no disposal entry"]
+        n_end_retain(("end"))
+        n_a_select["Select the item for withdrawal and state<br/>the reason and quantity"]
+        n_a_class["Classify the item as<br/>General or Hazardous waste"]
+        n_a_save["Save the disposal entry"]
+    end
+    subgraph lane1["SOMADA System"]
+    direction TB
+        n_s_candidates["Display the candidate items from the<br/>Broken, Loss and Consumed log"]
+        n_d_qty{"Quantity within the<br/>recorded balance?"}
+        n_s_rejqty["Reject the entry"]
+        n_d_class{"Classification<br/>supplied?"}
+        n_s_block["Block saving until the item<br/>is classified"]
+        n_s_write["Write the disposal record and reduce<br/>the inventory quantity"]
+        n_d_haz{"Classified as<br/>hazardous?"}
+        n_s_haz["Flag for separate collection and<br/>compliance reporting"]
+        n_s_report["Make the entry available to<br/>the end-term report"]
+        n_end(("end"))
+    end
+    n_start --> n_a_open
+    n_a_open --> n_s_candidates
+    n_s_candidates --> n_a_review
+    n_a_review --> n_d_repair
+    n_d_repair -->|"yes"| n_a_retain
+    n_a_retain --> n_end_retain
+    n_d_repair -->|"no"| n_a_select
+    n_a_select --> n_d_qty
+    n_d_qty -->|"no"| n_s_rejqty
+    n_s_rejqty --> n_a_select
+    n_d_qty -->|"yes"| n_a_class
+    n_a_class --> n_d_class
+    n_d_class -->|"no"| n_s_block
+    n_s_block --> n_a_class
+    n_d_class -->|"yes"| n_a_save
+    n_a_save --> n_s_write
+    n_s_write --> n_d_haz
+    n_d_haz -->|"yes"| n_s_haz
+    n_s_haz --> n_s_report
+    n_d_haz -->|"no"| n_s_report
+    n_s_report --> n_end
