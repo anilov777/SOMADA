@@ -501,3 +501,103 @@ Defense 1 and all three touch the prototype or the ERD rather than the DFDs.
 
 Mixed label casing on the redrawn Process 6.0. D7 drawn twice on Process 6.0 — legal, but
 either connect the existing store to 6.3 or mark the repeat.
+
+---
+
+# E. Second scan — Final Diagrams folder, 2026-08-10
+
+Scanned: Level 0, Level 1, Use Case, and Processes 1.0 through 10.0 as uploaded to
+`Final Diagrams`, each cross-checked against the live paper.
+
+## Confirmed fixed — 12
+
+B1 (5.4/5.5/5.6 added), B2 (`Stock Deduction` 8.3→D5), B3 (8.3a Classify Waste), B4 (7.6 now
+outputs `AI Insight Summary`), B5 (STUDENTS entity added to Process 4.0), B6 (`Returned
+Quantity` moved off the Dean), B7a (no 5.3→5.4→5.5→5.6 chain), B7b (6.1→6.2 and 6.2→6.3 both
+gone), B8 (6.2 relabelled Manual Adjustment), B11 (D1-D9), A4/A5 Level 2 (6.3 Generate
+Laboratory Usage Entry with four reads, 6.4 renumbered), A5 Level 1 (Session, Borrowing and
+Item Data reads added to Process 6.0).
+
+## E1 — BLOCKERS: four defects introduced by the fixes, one not done
+
+**E1.1 `5.6 Search and Filter Catalouge` has no output and no data store.** It receives
+`Search and Filter Equipment` from the head and produces nothing. This is the identical defect
+to the original B4. *Fix:* add `catalogue query` 5.6→D5, `catalogue data` D5→5.6, and
+`filtered catalogue` 5.6→LABORATORY HEAD.
+
+**E1.2 Level 0 and Level 1 are missing `AI Insight Summary`.** Fixing B4 added the output at
+Level 2 only. Process 7.0 now emits a flow its parent levels do not show. *Fix:* add
+`AI Insight Summary` from Process 7.0 to LABORATORY HEAD on Figure 3, and from the system to
+LABORATORY HEAD on the context diagram.
+
+**E1.3 Level 0 and Level 1 are missing the catalogue search request and response.** Fixing B1
+added 5.6 at Level 2 only. *Fix:* add `Catalogue Query` (head→5.0) and `Filtered Catalogue`
+(5.0→head) at Level 1, and the matching pair on the context diagram. Depends on E1.1.
+
+**E1.4 Process 4.0 draws a flow between two external entities.** `Issued Clearance Copy` runs
+from LABORATORY HEAD directly to STUDENTS. A data flow must have a process at one end;
+anything passing between two external entities is outside the system boundary and cannot be
+drawn. *Fix:* delete it and run `issued clearance copy` from **4.6** to STUDENTS.
+
+**E1.5 B12 was not done.** 4.4 Record Damage / Loss Entry still writes D7 with `status update`.
+D7 still has three writers: 3.9, 4.4 and 6.2. *Fix:* convert 4.4 to a read — rename
+"Retrieve Damage / Loss Entry", flow `damage entry` **from** D7 into it.
+
+## E2 — Level balancing, still open
+
+**E2.1 Level 1 must show Process 6.0 both reading and writing D7.** 6.2 writes it, 6.3 reads
+it. A single flow cannot represent both.
+
+**E2.2 Level 1 still labels the head's input `Update Laboratory Logs/ Schedule`.** Level 2
+now calls it `Schedule Update`, and the head no longer updates logs. Same on the context
+diagram, which reads `Laboratory Logs / Schedule Update`.
+
+## E3 — Unlabelled data flows (3)
+
+Every flow needs a label. **E3.1** LABORATORY HEAD→8.1 (should be `Disposal Entry`).
+**E3.2** STUDENT/FACULTY→9.1 (`Chatbot Inquiry`). **E3.3** 9.6→STUDENT/FACULTY
+(`Chatbot Response`).
+
+## E4 — Semantics and naming (7)
+
+**E4.1** Process 9.0 returns the answer to the user from **9.6 Log Conversation**. Logging is
+a side effect; the answer should leave from **9.5 Compose Natural Language Response**.
+**E4.2** 7.3 is named `Identify Damage Entry` but reads D7-D11, which now includes the
+laboratory logs, daily task logs and disposal records. Rename `Collect Log and Damage Data`.
+**E4.3** Process 4.0's 4.7 input is labelled `Approve Clearance`. Table 18 says the head marks
+a clearance Cleared or Replaced on settlement; nothing is approved. Rename `Settlement Confirmation`.
+**E4.4** Process 4.0 names the entity `STUDENTS`; every other diagram uses `STUDENT`.
+**E4.5** Process 5.0 labels both 5.4→D5 and 5.5→D5 as `Equipment Update`, so an amendment and
+a deletion are indistinguishable. Use `amended record` and `record removal`.
+**E4.6** 5.3 Raise Low Stock Alert receives `Save confirmed` from D5, implying it writes.
+An alert reads a level and emits an alert; drop the write.
+**E4.7** Process 1.0 labels STUDENT/FACULTY→1.1 as `Reservation Form Submission`, but 1.1 only
+displays the equipment module — submission happens at 1.8. Relabel `form request`.
+
+## E5 — Typographical (3)
+
+**E5.1** `Catalouge` → `Catalogue` (5.6). **E5.2** `Record Waste Diposal` → `Disposal` (8.3).
+**E5.3** `reciept + Status` → `receipt + status` (4.7).
+
+## E6 — Numbering
+
+**E6.1** Process 8.0 reads 8.1, 8.2, **8.3a**, 8.3, 8.4 — the "a" sub-process sits *before* the
+number it is derived from. Renumber to 8.3 Classify Waste, 8.4 Record Waste Disposal,
+8.5 Issue Disposal Confirmation.
+
+## E7 — Paper cross-check (3)
+
+**E7.1 Table 26 now says the head "reviews the usage entries generated for the term", but
+Process 6.0 returns nothing to the head.** The log screens in Figures 21 and 22 are analytics
+views served by Process 7.0, not by 6.0. *Fix (paper, not diagram):* delete that actor step
+and note in the Brief Description that the generated logs are viewed through the dashboard and
+end-term report screens.
+
+**E7.2 Table 20's removal exception is not modelled.** "If removal is attempted for an item
+with an outstanding issued quantity, the system refuses it." 5.5 shows no refusal path.
+*Fix:* add `removal refused` from 5.5 to LABORATORY HEAD. Optional — exceptions are not
+obligatory in a DFD, but this one is a named business rule.
+
+**E7.3 Table 19's hazardous flag has no destination.** 8.3a classifies, but nothing shows
+hazardous entries being separated. *Fix:* label the 8.3→D11 flow `disposal record + waste
+class`, or add `hazardous collection list` from 8.3 to LABORATORY HEAD. Optional.
