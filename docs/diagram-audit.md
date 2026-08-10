@@ -539,7 +539,15 @@ from LABORATORY HEAD directly to STUDENTS. A data flow must have a process at on
 anything passing between two external entities is outside the system boundary and cannot be
 drawn. *Fix:* delete it and run `issued clearance copy` from **4.6** to STUDENTS.
 
-**E1.5 B12 was not done.** 4.4 Record Damage / Loss Entry still writes D7 with `status update`.
+**E1.5 B12 was not done — and note that fixing it REDUCES manual work, it does not add any.**
+As drawn, the head records the same damage twice: once at 3.9 when classifying unreturned items
+during the return, and again at 4.4 when raising the clearance. Table 18 settles it — "damage or
+loss is identified during the post-session check rather than reported separately" — and the
+post-session check is the return check. Converting 4.4 to a read removes the second entry.
+Manual damage entry then exists in exactly two places: 3.9 during the return, and 6.2 for a loss
+with no session behind it.
+
+**B12 detail.** 4.4 Record Damage / Loss Entry still writes D7 with `status update`.
 D7 still has three writers: 3.9, 4.4 and 6.2. *Fix:* convert 4.4 to a read — rename
 "Retrieve Damage / Loss Entry", flow `damage entry` **from** D7 into it.
 
@@ -587,11 +595,13 @@ number it is derived from. Renumber to 8.3 Classify Waste, 8.4 Record Waste Disp
 
 ## E7 — Paper cross-check (3)
 
-**E7.1 Table 26 now says the head "reviews the usage entries generated for the term", but
-Process 6.0 returns nothing to the head.** The log screens in Figures 21 and 22 are analytics
-views served by Process 7.0, not by 6.0. *Fix (paper, not diagram):* delete that actor step
-and note in the Brief Description that the generated logs are viewed through the dashboard and
-end-term report screens.
+**E7.1 Table 26 claimed a review that Process 6.0 does not deliver. APPLIED.** The Brief
+Description now reads that the logs "are viewed through the dashboard and end-term report
+screens rather than maintained by hand", and actor step 4 has been replaced with the
+manual-adjustment path that Process 6.2 actually provides: "Head records any broken, loss or
+consumed adjustment that did not arise from a borrowing transaction, such as an item damaged
+during maintenance or found missing at an inventory count." That path had never been documented
+anywhere in the paper, so the relabelled 6.2 now has a written basis.
 
 **E7.2 Table 20's removal exception is not modelled.** "If removal is attempted for an item
 with an outstanding issued quantity, the system refuses it." 5.5 shows no refusal path.
