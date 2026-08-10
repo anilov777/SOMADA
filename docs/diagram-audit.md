@@ -54,18 +54,55 @@ Figure 26 states a process-return button "will appear whenever a record is marke
 **completed**." Table 17 makes processing the return the thing that *sets* Completed, from
 a precondition of Ongoing. Figure 26 now reads: "a process return button will appear once the session has taken place, while the borrowing record is still Ongoing. Processing the return is what sets the request to Completed."
 
-### A4. The laboratory logs are both hand-entered and derived — RESOLVED
+### A4. The laboratory logs are both hand-entered and derived — SUPERSEDED 2026-08-10
 
-Decision: **derived, with a manual-adjustment path.** `LAB_USAGE_LOG` rows are
-generated from `LAB_SESSION` and `BORROWING_ITEM` when a session closes, which is what
-Gap 05 and Figures 21 and 22 describe. Processes 6.3 and 6.4 are retained but relabelled
-as the manual-adjustment path for laboratory activity that involved no borrowing
-transaction; those rows carry `entry_source = Manual` and a null `lab_session_id`.
+**Final decision: D8 and D9 are fully generated. Manual entry is eliminated.** This replaces
+the earlier "derived with a manual-adjustment path" answer and it also replaces the advice to
+add a Process 3.0 to D8/D9 flow. Do not draw that flow.
 
-**Action outstanding:** relabel 6.3 and 6.4 to "Record Circuits Lab Log (Manual
-Adjustment)" and "Record Physics Lab Log (Manual Adjustment)". The derived write goes
-on the **Process 3.0** diagram, from 3.8 to D8/D9, with a matching flow added at
-Level 1 — not on the Process 6.0 diagram. See B7.
+**Why not Process 3.0.** A facility-use-only session issues no equipment and therefore never
+enters Process 3.0 — no 3.5, no 3.7, no 3.8. A derived write hanging off 3.8 would produce no
+entry for those sessions, and Table 25 requires the end-term report to compile "laboratory
+facility usage per faculty member." The generation must be driven by the session, not by the
+return.
+
+**Where it goes.** Process 6.0 already owns D8 and D9 on Level 1, so the generation stays
+there and **Level 1 does not change at all.** Inside Process 6.0:
+
+| Sub-process | Change |
+| --- | --- |
+| 6.3 Record Circuits Lab Log | Replace both with a single **6.3 Generate Laboratory Usage Entry** |
+| 6.4 Record Physics Lab Logs | — merged into 6.3, routed to D8 or D9 by room |
+| 6.5 Record Daily Task Log | Renumber to 6.4 |
+
+New 6.3 reads D1 Reservation Records and D2 Borrowing Records and writes D8 / D9. It is
+triggered by session completion, not by the Laboratory Head, so it takes **no input flow from
+an external entity**. That is already precedented in your own models: Process 7.5 Generate AI
+Demand Forecast runs on a scheduled recalculation with no head input.
+
+Reading D1 as well as D2 is what covers facility-only sessions; reading D2 alone would not.
+
+**Process 6.0's remaining inputs from LABORATORY HEAD** are then `schedule update` into 6.1,
+`loss adjustment` into 6.2, and `daily task entry` into 6.4.
+
+### A5. Consequences of A4 in the use case model and the paper
+
+| Artefact | Change |
+| --- | --- |
+| Use Case Diagram (Figure 1) | Rename **Manage Laboratory Logs & Schedule** to **Manage Laboratory Schedule**. The head no longer maintains the logs, only the schedule. The count stays at fifteen, so §4.1.3's sentence is unaffected |
+| Table 26 | Retitle to match. Delete "The head also maintains the Physics and Circuits laboratory logs" from the Brief Description; delete actor step 4 "Head updates the Physics or Circuits laboratory log"; delete system step 4 "System writes the log entry"; delete the postcondition "Log entries are stored and made available to reporting" |
+| Table 12, row *Dean's office issues the term schedule* | Update the use case name. Remove "Physics and Circuits Laboratory Logs" from the Destination — a schedule event does not touch the logs |
+| Table 12, new row | Event "Laboratory session closes"; Trigger "The scheduled session ends"; Source **System**; Use Case "Manage Laboratory Schedule"; Response "Usage entry generated for the room from the session and any borrowing recorded against it"; Destination "Physics and Circuits Laboratory Logs, End-Term Report". Precedent for a System source already exists in the forecast row |
+| Table 17 (Process Return) | Add to Postconditions: "A laboratory usage entry is generated for the session." |
+| Level 1 process title | Unchanged. Process 6.0 still produces the logs, it simply produces them without the head. A process name describes what the system does; a use case name describes what an actor does with it |
+
+Confirming evidence, no change needed: Figures 21 and 22 already describe the log screens as
+analytics views over usage, top items and frequency; Gap 05 already promises summaries
+generated "directly from stored records"; Table 25 already states the end-term figures are
+generated rather than assembled by formula.
+
+Still manual and unaffected by this decision: 6.1 the Dean's term schedule, 6.2 the broken,
+loss and consumed adjustment, and 6.4 the daily task log.
 
 ---
 
