@@ -812,19 +812,18 @@ mid-session has no sub-process to record additional items against the borrowing 
 `post-session check` on the head's input, `damage finding` on 4.1→4.2), Process 5.0,
 Process 7.0 apart from H2.1 and H2.2.
 
-**H4.1 — fixing E4.7 broke the Level 0 and Level 1 balance.** Process 1.0 now labels the
-STUDENT and FACULTY inputs `Form Request`, which is correct for 1.1 Display Equipment Module.
-But Level 1 and the context diagram both call that flow **`Reservation Form Submission`**, and
-that name no longer appears anywhere on Level 2. The levels no longer balance.
+**H4.1 — DOWNGRADED. My "no path into D1" claim was wrong.** Process 1.0 is a step-by-step
+wizard: the requester opens it at 1.1, and the data accumulates along the chain —
+`selected items` → `available blocks` → `request type` → `usage type` → `validated request` →
+1.6 enters the details → `request details` → `confirmed slot` → 1.8 writes D1. The path exists.
+Drawing one actor input at the head of a wizard rather than one per step is a normal
+simplification and is defensible.
 
-The deeper problem the rename exposes: **Process 1.0 never shows the requester submitting
-anything.** 1.6 Fill Out Request Details receives only `validated request` from 1.5, and 1.8
-Save Reservation Request receives only `confirmed slot` from 1.7. The requester's actual form
-data has no path into D1 anywhere on the diagram.
-
-*Fix:* keep `Form Request` into 1.1, and **add `Reservation Form Submission` from STUDENT and
-from FACULTY into 1.6 Fill Out Request Details.** That restores the Level 1 name, balances the
-levels, and gives the requester's data a route into the reservation record.
+What survives is narrower and cosmetic: Level 1 and the context diagram call the requester's
+flow `Reservation Form Submission`, and Level 2 now calls it `Form Request`, so the aggregate
+name no longer appears in the decomposition. Either add a second `Reservation Form Submission`
+arrow into 1.6, or say in one sentence at the defense that `Form Request` is the Level 2 name
+for the same interaction. Not worth a redraw.
 
 This is the fourth time a label fix has broken a neighbouring flow (F1.2, G2.1, G2.2, H4.1).
 Before exporting, check the flow on either side of anything renamed.
@@ -836,3 +835,24 @@ re-exported, so a regression is possible but none carries an open item. Process 
 the documented extra-issuance gap: a group running short mid-session has no sub-process to
 record additional items against the borrowing record, and that consumption feeds the
 auto-generated laboratory logs.
+
+## H6 — Final sweep, Processes 2.0, 3.0, 10.0
+
+Scanned. **Process 10.0 is clean. Process 3.0 is structurally clean.** Nine of the ten Level 2
+diagrams have now been checked in this upload; only Process 6.0 was not re-opened, and it was
+clean in the previous version with no design change since.
+
+**H6.1 — Table 15 requires a notification that no process emits.** Table 15's postconditions
+include "The requester is notified of the outcome", and its system step 4 reads "System
+notifies the requester of the outcome." Process 2.0 ends at 2.5 Update Request Status writing
+D1, with no output to STUDENT or FACULTY, and Level 1 connects Process 2.0 only to FACULTY and
+DEAN. The requester currently learns the outcome only by pulling status through 1.9.
+*Fix:* add `Approval Outcome` from **2.5** to STUDENT and FACULTY on Level 2, and the matching
+flow from Process 2.0 on Level 1 and the context diagram. Alternatively amend Table 15 to say
+the outcome is retrieved through request tracking rather than pushed — but the table currently
+promises a push.
+
+**H6.2 — Process 3.0's two writes have no acknowledgement.** 3.8 sends `reconciled quantities`
+to D2/D5 and 3.9 sends `loss classification` to D7, both one-way. Every other store interaction
+across all ten diagrams pairs a write with a return. Cosmetic, but it is the kind of asymmetry
+a panel scanning for inconsistency will land on. *Fix:* add `save confirmed` on both.
