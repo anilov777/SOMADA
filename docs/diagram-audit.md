@@ -804,3 +804,35 @@ G2.1 on 4.0 (`damage finding` used twice — reported fixed), H1.4 on 8.0, E4.7 
 (`Reservation Form Submission` labelling the flow into 1.1 Display Equipment Module rather
 than the submission at 1.8), and the extra-issuance gap on 3.0 (a group running short
 mid-session has no sub-process to record additional items against the borrowing record).
+
+## H4 — Second sweep of the v2 upload
+
+**Clean now:** Process 8.0 (H1.4 fixed — `received entry`, completing the pattern
+`received entry` / `withdrawn item` / `classified item`), Process 4.0 (G2.1 fixed —
+`post-session check` on the head's input, `damage finding` on 4.1→4.2), Process 5.0,
+Process 7.0 apart from H2.1 and H2.2.
+
+**H4.1 — fixing E4.7 broke the Level 0 and Level 1 balance.** Process 1.0 now labels the
+STUDENT and FACULTY inputs `Form Request`, which is correct for 1.1 Display Equipment Module.
+But Level 1 and the context diagram both call that flow **`Reservation Form Submission`**, and
+that name no longer appears anywhere on Level 2. The levels no longer balance.
+
+The deeper problem the rename exposes: **Process 1.0 never shows the requester submitting
+anything.** 1.6 Fill Out Request Details receives only `validated request` from 1.5, and 1.8
+Save Reservation Request receives only `confirmed slot` from 1.7. The requester's actual form
+data has no path into D1 anywhere on the diagram.
+
+*Fix:* keep `Form Request` into 1.1, and **add `Reservation Form Submission` from STUDENT and
+from FACULTY into 1.6 Fill Out Request Details.** That restores the Level 1 name, balances the
+levels, and gives the requester's data a route into the reservation record.
+
+This is the fourth time a label fix has broken a neighbouring flow (F1.2, G2.1, G2.2, H4.1).
+Before exporting, check the flow on either side of anything renamed.
+
+## H5 — Not scanned in the v2 upload
+
+Processes 2.0, 3.0, 6.0 and 10.0. All four were clean at their last inspection; each was
+re-exported, so a regression is possible but none carries an open item. Process 3.0 still has
+the documented extra-issuance gap: a group running short mid-session has no sub-process to
+record additional items against the borrowing record, and that consumption feeds the
+auto-generated laboratory logs.
