@@ -186,7 +186,19 @@ cases". Neither is worth it inside a one-week window.
 "Manage" covers both what remains: the head maintains the schedule and reviews the generated
 logs. Only the content of Table 26 changes.
 
-**Level 1 does not change.** Process 6.0 already writes D8 and D9 and continues to.
+**Level 1 DOES change — correction.** Process 6.0 already writes D8 and D9 and continues to,
+but the new 6.3 must *read* D1, D2 and D5, which Process 6.0 does not currently touch at
+Level 1. Add three read flows to Process 6.0 on Figure 3:
+
+| Flow | From | To |
+| --- | --- | --- |
+| `Session Data` | D1 Reservation Records | Process 6.0 |
+| `Borrowing Data` | D2 Borrowing Records | Process 6.0 |
+| `Item Data` | D5 Equipment Inventory Records | Process 6.0 |
+
+Without these the Level 2 diagram shows 6.3 reading stores its parent never touches, and the
+two levels do not balance. An earlier version of this section said Level 1 was unchanged; that
+was written before the read set was settled and was wrong.
 
 #### Level 2, Process 6.0
 
