@@ -738,3 +738,69 @@ from earlier passes: F3.3 on Process 5.0 (reversed `stock level` labels), E3.2 a
 Process 9.0 (unlabelled chatbot flows), E4.1 on Process 9.0 (the answer leaves from 9.6 rather
 than 9.5), E4.7 on Process 1.0 (`Reservation Form Submission` on the wrong sub-process), and
 F2.1 on Level 0 (`Laboratory Logs / Schedule Update`).
+
+---
+
+# H. Fifth scan — Level 2 All Processes v2, 2026-08-10 12:16
+
+All ten process diagrams are present. Level 0 and Level 1 are byte-identical to the 11:01 and
+11:04 uploads, so their open items stand. Scanned this pass: Processes 5.0, 7.0, 9.0.
+
+## Cleared
+
+**G1.1 — Process 7.0 is back.** The blocker is gone. 7.6 outputs `AI Insight Summary` to the
+laboratory head, matching Level 1 and the context diagram, and **E4.2** is fixed: 7.3 is now
+`Collect Log and Damage Data`, which is what it actually does now that D8 and D9 are in its
+read range.
+
+**F3.3 — Process 5.3 corrected.** `stock query` outbound, `stock level` inbound. The alert now
+reads a level instead of sending one. Process 5.0 is clean.
+
+**E3.2 and E3.3 — Process 9.0 flows labelled.** `Chatbot Inquiry` on both inbound arrows,
+`Chatbot Response` on both outbound.
+
+**G3.2 — withdrawn, my error.** 8.4 writes `Disposal Record` to D11 and receives
+`Save Confirmed`. Correct as drawn; I misread the arrowheads at low resolution.
+
+## H1 — Still open
+
+**H1.1 (was E4.1) Process 9.0 returns the answer from 9.6 Log Conversation.** 9.5 composes it;
+9.6 logs it. As drawn, the logging step is what replies to the user. Two arrows to move.
+Defensible if you say 9.6 "logs and returns", but 9.5 is the honest source. Low severity.
+
+**H1.2 (was G3.1) Level 1 needs two D7 flows for Process 6.0, not one.** Do not delete the
+existing flow — 6.0 genuinely touches D7. Draw the pair: `Broken, Loss & Consumed Data`
+outbound (6.2's write) and `Session Loss Data` inbound (6.3's read). This is the aggregate of
+what Level 2 already shows.
+
+**H1.3 (was F2.1, Level 0 half) The context diagram still reads `Laboratory Logs / Schedule
+Update`.** Level 1 and Process 6.0 both say `Schedule Update`, and the head no longer updates
+logs.
+
+**H1.4 (was G2.2) Process 8.1→8.2 needs its own label.** Keep `Disposal Entry` on the
+LABORATORY HEAD→8.1 flow — that name appears on Level 1 and the context diagram and must match.
+Name 8.1's *output* `received entry`, completing the pattern 8.1 `received entry`, 8.2
+`withdrawn item`, 8.3 `classified item`. Using one name for both a process's input and its
+output makes 8.1 a pass-through box that transforms nothing.
+
+*Why the same duplication is fine on 8.4:* `Disposal Record` labels one output going to two
+destinations, D11 and 8.5. That is normal. The 8.1 case would be the same name on an input and
+an output, which is not.
+
+## H2 — New, minor
+
+**H2.1 Process 7.3's output is still labelled `damage entries`** although the sub-process was
+renamed to collect log *and* damage data. *Fix:* `log and damage entries`.
+
+**H2.2 Process 7.0 uses `Data Rep` three times** as the outbound store query on 7.1, 7.2 and
+7.3. The abbreviation is not defined anywhere; it reads as neither "data report" nor "data
+request". *Fix:* `data request`. The inbound side is also inconsistent — `Trans Data` on 7.1
+and 7.2, `Log Data` on 7.3.
+
+## H3 — Not yet scanned in this upload
+
+Processes 1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 10.0. Carried-forward items to check when scanned:
+G2.1 on 4.0 (`damage finding` used twice — reported fixed), H1.4 on 8.0, E4.7 on 1.0
+(`Reservation Form Submission` labelling the flow into 1.1 Display Equipment Module rather
+than the submission at 1.8), and the extra-issuance gap on 3.0 (a group running short
+mid-session has no sub-process to record additional items against the borrowing record).
