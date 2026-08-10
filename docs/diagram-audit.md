@@ -79,10 +79,18 @@ New 6.3 is triggered by the system, not by the Laboratory Head, so it takes **no
 from an external entity**. That is already precedented in your own models: Process 7.5
 Generate AI Demand Forecast runs on a scheduled recalculation with no head input.
 
-**Sources — and the one rule that matters.** The laboratory head raised the decisive
-objection: a reservation lists what was *requested*, not what was actually used, so items may
-come back unused, be consumed, or not come back at all. **No quantity may ever be read from
-D1.** D1 supplies only the session header.
+**Sources — and the one rule that matters.** The team's working assumption was that the logs
+would be *"kinukuha from reservation records"*. That assumption is wrong and was correctly
+rejected in review. A reservation always shows the requested quantity intact, so a log derived
+from it reports every session as though nothing was used. Two cases break it:
+
+- items listed on the reservation that were consumed, broken or never returned; and
+- items consumed that were **never on the reservation at all** — a group runs short mid-session
+  and the head issues more. That consumption exists nowhere in D1.
+
+**No quantity may ever be read from D1.** D1 supplies only the session header. The second case
+also sets a requirement on Process 3.0: an extra issuance during a session must be recorded
+against the borrowing record, or it is invisible to every downstream figure.
 
 | Store | Supplies | Not used for |
 | --- | --- | --- |
