@@ -611,3 +611,64 @@ obligatory in a DFD, but this one is a named business rule.
 **E7.3 Table 19's hazardous flag has no destination.** 8.3a classifies, but nothing shows
 hazardous entries being separated. *Fix:* label the 8.3→D11 flow `disposal record + waste
 class`, or add `hazardous collection list` from 8.3 to LABORATORY HEAD. Optional.
+
+---
+
+# F. Third scan — Final Diagrams v2, 2026-08-10
+
+Pass 1 covered Level 0 v2, Level 1 v2, Process 4.0, Process 5.0 and Process 8.0. E1.4 was
+excluded at the team's request. Processes 1.0, 2.0, 3.0, 6.0, 7.0, 9.0, 10.0, the Use Case
+Diagram and the 23 screens in `Original Screens` are pass 2.
+
+## Confirmed fixed — 10
+
+E1.1 (5.6 now reads D5 and returns `Filtered Catalogue`), E1.2 (`AI Insight Summary` on both
+Level 0 and Level 1), E1.3 (`Catalogue Query` / `Filtered Catalogue` on both levels),
+E1.5 / B12 (4.4 is now **Retrieve** Damage / Loss Entry, reading D7 — D7 is down to two
+writers), E4.3 (`Settlement Confirmation`), E4.4 (`STUDENT` singular), E4.5 (`amended record`
+and `record removal` now distinct), E5.1 (`Catalogue`), E5.2 (`Diposal` gone), E6.1 (Process
+8.0 renumbered 8.1–8.5).
+
+## F1 — Regression introduced by the E5.2 typo fix
+
+**F1.1 Process 8.4 is now named `Disposal` — a bare noun.** Every other sub-process across all
+ten diagrams is Verb + Object: Receive Disposal Entry, Withdraw Item From Loss Logs, Classify
+Waste, Issue Disposal Confirmation. Fixing the typo dropped the verb. *Fix:* rename to
+**Record Waste Disposal**.
+
+**F1.2 The 8.2→8.3 flow is labelled `Withdraw Item`, identical to the 8.2→D7 flow.** Two
+different flows carrying the same name. The earlier version correctly used `withdrawn item`
+for the inter-process flow. *Fix:* restore `withdrawn item`.
+
+## F2 — Still open
+
+**F2.1 E2.2 not done.** Level 1 still reads `Update Laboratory Logs/ Schedule` and the context
+diagram still reads `Laboratory Logs / Schedule Update`. Process 6.0 calls it `Schedule Update`
+and the head no longer updates logs. *Fix:* `Schedule Update` on both.
+
+**F2.2 E5.3 not done.** Process 4.7 still reads `reciept + status`. *Fix:* `receipt + status`.
+
+**F2.3 E2.1 unverified.** Level 1 shows a single `Broken,Loss & Consumed Data` flow between
+Process 6.0 and D7, but 6.2 writes it and 6.3 reads it. Confirm the flow is bidirectional or
+split it in two.
+
+## F3 — New defects
+
+**F3.1 Process 8.3→8.4 is unlabelled.** The arrow from Classify Waste into 8.4 carries no
+name. *Fix:* `classified item`.
+
+**F3.2 Process 4.1 input from LABORATORY HEAD is unlabelled.** *Fix:* `damage finding` or
+`post-session check`.
+
+**F3.3 Process 5.3's store labels are reversed.** `stock level` points from 5.3 **into** D5,
+and `return` comes back. An alert reads a level; it does not send one. *Fix:* `stock query`
+outbound, `stock level` inbound.
+
+**F3.4 Process 4.5 writes D4 with the label `status update`.** 4.5 *creates* the clearance —
+an insert, not a status change. 4.7 legitimately uses a status label. *Fix:* `clearance record`.
+
+**F3.5 Process 4.4's outbound flow repeats the process name.** `Retrieve Damage / Loss Entry`
+is both the box name and the flow name. *Fix:* `damage query`.
+
+**F3.6 Level 1 label casing.** `AI Insight summary` is lower-case against `Dashboard Metrics`
+and `Demand Forecast` beside it.
