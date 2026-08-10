@@ -387,7 +387,7 @@ context diagram, the data flow diagrams at levels 1 and 2, and the entity-relati
 diagram." Presenting a model the methodology never promised invites the question of why it
 appeared. Add "and the activity diagrams" to that sentence.
 
-**C2. Chemicals and reagents are scoped in Section 5.2 but not in Section 1.5. APPLIED to Section 1.5.3. Still requires B10 on Process 1.0 — see below.** Figure 31
+**C2. Chemicals and reagents are scoped in Section 5.2 but not in Section 1.5. CLOSED.** Applied to Section 1.5.3. The B10 dependency was withdrawn when B10 was downgraded — a free-text form field does not earn a Level 2 sub-process, any more than REQUEST_ITEM does. Figure 31
 already justifies the design: *"because chemicals are not carried in the laboratory's
 standing inventory it accepts a free-text description, quantity and unit rather than a
 selection from the catalogue."* That is a complete answer — the ERD keeps
@@ -454,3 +454,50 @@ and `WASTE_DISPOSAL.waste_class` defaults from it rather than being entered each
 `Quantity issued` in 3.5 should default to the approved quantity from the request, with the
 head keying a value only when the exception in Table 16 applies and a reduced quantity or
 substitute is supplied. That is a screen behaviour, not a process or entity change.
+
+---
+
+## Status board — as of 2026-08-10
+
+Twenty-four findings in total: five contradictions (A), twelve DFD defects (B), four
+documentation gaps (C), and three manual-input observations (D).
+
+### Closed — 11
+
+A1, A2, A3, A4, A5 (paper side), B8, C1, C2, C3, C4, and D1 as an observation requiring no
+action. All paper edits are in the live document, verified, with two backups taken.
+
+### Open, DFD work in flight — 10
+
+| # | Item | Where |
+| --- | --- | --- |
+| 1 | B1 — add 5.4 Edit, 5.5 Remove, 5.6 Search | Process 5.0 |
+| 2 | B7a — delete the 5.3→5.4, 5.4→5.5 and 5.5→5.6 chains | Process 5.0 |
+| 3 | B7b — delete the remaining 6.1→6.2 connector | Process 6.0 |
+| 4 | A5 — add `Session Data` (D1), `Borrowing Data` (D2), `Item Data` (D5) reads into Process 6.0 | **Level 1** |
+| 5 | B2 — add the stock-deduction flow from 8.3 to D5 | Process 8.0 |
+| 6 | B3 — add the general/hazardous classification step | Process 8.0 |
+| 7 | B4 — give 7.6 an output flow to the Laboratory Head | Process 7.0 |
+| 8 | B6 — delete the `Returned Quantity` flow to the Dean | Context Diagram |
+| 9 | B11 — widen the assistant's read range from D1-D8 to D1-D9 | Process 9.0 |
+| 10 | B12 — convert 4.4 from a write to a read of D7 | Process 4.0 |
+
+Item 10 is new and was not in the original plan. Items 3 and 4 came out of reviewing the
+redrawn Process 6.0.
+
+### Deliberately skipped — 3
+
+B5 (add STUDENT to Process 4.0), B9 (regenerate the stale combined Level 2 sheet — simply do
+not present it), B10 (chemicals sub-process in Process 1.0, downgraded to cosmetic).
+
+### Deferred improvements, not defects — 3
+
+D2 items 2 to 4: pre-fill `sessions completed` on the Daily Task log from the day's sessions;
+auto-fill requester details on Service Request Form 1 from the student number; default the
+hazardous classification from the item rather than asking per disposal. None is required for
+Defense 1 and all three touch the prototype or the ERD rather than the DFDs.
+
+### Cosmetic, one minute each
+
+Mixed label casing on the redrawn Process 6.0. D7 drawn twice on Process 6.0 — legal, but
+either connect the existing store to 6.3 or mark the repeat.
