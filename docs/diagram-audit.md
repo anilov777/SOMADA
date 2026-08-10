@@ -129,6 +129,31 @@ column with a type marker". Every one is derivable:
 A facility-only session produces one entry with a date, room, subject and professor and no
 particulars — which is what Table 25 needs for "laboratory facility usage per faculty member".
 
+**Where a manual 6.2 adjustment goes — and where it does not.** A broken, loss or consumed
+entry raised by 6.2 has no borrowing and no session behind it, so it has no date, subject or
+professor context. It therefore does **not** produce a usage-log row. D8 and D9 are *usage*
+logs: Gap 02 defines their columns as date, subject code, professor, particulars and quantity,
+and a loss found at an inventory count is not laboratory usage by anyone.
+
+Such an entry reaches the end-term report directly from D7, which Process 7.3 already reads.
+The report has two independent sections with two independent sources:
+
+| Report section | Source |
+| --- | --- |
+| Usage per faculty, per room, per subject; rankings | D8 / D9 |
+| Broken, lost and consumed totals | D7 |
+
+Consequence to state plainly to the laboratory head: **total consumed in the laboratory logs
+will not equal total consumed in the Broken, Loss and Consumed screen**, and that is correct
+rather than a fault. The logs count consumption arising from sessions; the BLC screen counts
+all consumption including losses with no session behind them. Reporting them from one source
+would either lose the sessionless entries or attribute them to a session that never happened.
+
+**Ranking is computed, not stored.** The top-five items, laboratory frequency and top
+professor usage shown on Figures 17, 21 and 22 are produced by Process 7.0 when the screen is
+opened. Nothing in D8 or D9 holds a rank. This is why the figures are always current and why
+no process needs to recalculate them on a schedule.
+
 **The honest limitation, and why it argues for automation rather than against it.** If the
 head never processes a return, no D7 entry exists and the log will show a quantity issued with
 nothing consumed. No system can infer that. What the system can do — and the spreadsheet
