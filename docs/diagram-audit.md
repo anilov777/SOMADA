@@ -12,7 +12,11 @@ documented process."* The findings below are measured against that sentence.
 
 ---
 
-## A. Contradictions between models — resolve before the defense
+## A. Contradictions between models — RESOLVED 2026-08-10
+
+A1 to A4 are closed. The ERD carries the model side; the eight paper edits listed
+in `paper-inserts.md` section C were applied to the live document on 10 August, with
+*BACKUP SOMADA Paper - pre-A-C-edits 2026-08-10* taken beforehand.
 
 ### A1. Group members are captured in two different places
 
@@ -44,18 +48,23 @@ flowing to the Laboratory Head. The occurrence entity needed for whole-term requ
 **laboratory session**. The ERD entity is therefore named `LAB_SESSION`, not `SESSION`.
 Do not rename it back.
 
-### A3. Return is enabled by the wrong status
+### A3. Return is enabled by the wrong status — RESOLVED
 
 Figure 26 states a process-return button "will appear whenever a record is marked as
 **completed**." Table 17 makes processing the return the thing that *sets* Completed, from
-a precondition of Ongoing. Fix the Figure 26 text to "marked as ongoing."
+a precondition of Ongoing. Figure 26 now reads: "a process return button will appear once the session has taken place, while the borrowing record is still Ongoing. Processing the return is what sets the request to Completed."
 
-### A4. The laboratory logs are both hand-entered and derived
+### A4. The laboratory logs are both hand-entered and derived — RESOLVED
 
-Processes 6.3 and 6.4 have the head typing Circuits and Physics log entries. Figures 21
-and 22 describe those same screens as analytics views over usage, top items and frequency.
-The ERD makes `LAB_USAGE_LOG.lab_session_id` nullable so both paths are legal, but the
-paper should say which one is intended.
+Decision: **derived, with a manual-adjustment path.** `LAB_USAGE_LOG` rows are
+generated from `LAB_SESSION` and `BORROWING_ITEM` when a session closes, which is what
+Gap 05 and Figures 21 and 22 describe. Processes 6.3 and 6.4 are retained but relabelled
+as the manual-adjustment path for laboratory activity that involved no borrowing
+transaction; those rows carry `entry_source = Manual` and a null `lab_session_id`.
+
+**Action outstanding on Process 6.0:** relabel 6.3 and 6.4 to "Record Circuits Lab Log
+(Manual Adjustment)" and "Record Physics Lab Log (Manual Adjustment)", and add a
+derived write to D8/D9 from Process 3.8 where the return is reconciled.
 
 ---
 
@@ -118,23 +127,23 @@ Level 1 shows `Circuit Stock Data` flowing into Process 9.0 — the range should
 
 ## C. Documentation gaps
 
-**C1. Section IV does not list the activity diagram as a deliverable.** It enumerates "the
+**C1. Section IV does not list the activity diagram as a deliverable. APPLIED.** It enumerates "the
 event tables, the gap analysis, the use case diagrams and their full descriptions, the
 context diagram, the data flow diagrams at levels 1 and 2, and the entity-relationship
 diagram." Presenting a model the methodology never promised invites the question of why it
 appeared. Add "and the activity diagrams" to that sentence.
 
-**C2. Chemicals and reagents are scoped in Section 5.2 but not in Section 1.5.** Figure 31
+**C2. Chemicals and reagents are scoped in Section 5.2 but not in Section 1.5. APPLIED to Section 1.5.3. Still requires B10 on Process 1.0 — see below.** Figure 31
 already justifies the design: *"because chemicals are not carried in the laboratory's
 standing inventory it accepts a free-text description, quantity and unit rather than a
 selection from the catalogue."* That is a complete answer — the ERD keeps
 `REQUEST_CHEMICAL` as a free-text child of the request. What is missing is one clause in
 Section 1.5.3 so the scope statement and the prototype agree.
 
-**C3. The status vocabulary is inconsistent in three places.** Section 1.5.1, Table 12 and
+**C3. The status vocabulary is inconsistent in three places. APPLIED.** Section 1.5.1, Table 12 and
 Table 22 all read "Pending, Ongoing, Approved or Completed" — wrong order, and Declined is
 omitted although Table 15 sets it. Figure 33 adds a sixth label, "Pending Professor
-Signature". Fix to: Pending, Approved, Declined, Ongoing, Completed, Cancelled.
+Signature". Fixed to: Pending, Approved, Declined, Ongoing, Completed. Cancelled was considered and dropped — no section, table or screen supports it.
 
 **C4. Per-unit identifiers are correctly absent.** Section IV records that "per-unit item
 identifiers [were replaced] with quantity-based tracking." The ERD has no `ITEM_UNIT`

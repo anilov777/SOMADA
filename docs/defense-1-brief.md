@@ -70,6 +70,9 @@ issued, and that a non-response is escalated to the Dean. Each of those is an ap
 attempt with its own token, issue time and outcome. Collapsing them to one row discards
 the audit trail that replaces the physical signature.
 
+**"Why is Cancelled not a request status?"**
+Because nothing in the paper supports it. The domain is Pending, Approved, Declined, Ongoing, Completed, and every value is traceable to Section 1.5.1, Table 15 or Table 17.
+
 **"Why is item_type separate from category?"**
 Backlog 12 and Table 17 require the system to bar equipment from ever being marked
 consumed. That is a constraint on the type of holding. The prototype's filter chips mix
@@ -143,7 +146,7 @@ Defense is on or about **16 August**. Today is **9 August**.
 | --- | --- | --- |
 | Sun 9 | Diagrams generated, model validated | done |
 | Mon 10 | Review the data dictionary attribute by attribute against reality. Correct `model.py` and regenerate. Export final PNGs from draw.io. | team |
-| Tue 11 | Apply paper edits section C — the status enum in three places, the session sentence in §1.5.2, Table 21 preconditions, Table 14 preconditions | writer |
+| Tue 11 | Apply the two remaining paper edits (§1.5.2 session sentence, Table 21 preconditions) — the other six were applied 10 Aug | writer |
 | Wed 12 | Insert Figure 14, Table 29 and the new §4.3.4 with Figures 15–18. Renumber Figures 15–37 to 19–41. Fix the table of contents and §5.2's figure range. | writer |
 | Thu 13 | Regenerate prototype placeholder data. Add the student column to the Broken/Loss/Consumed screen. Apply the Process 5.0, 7.6, 8.0 and 4.0 DFD fixes from `diagram-audit.md` if time allows. | design |
 | Fri 14 | Build the deck. Dry run 1 against the question list above. | team |

@@ -629,7 +629,7 @@
           <mxGeometry x="0" y="294" width="275" height="22" as="geometry" />
         </mxCell>
         <mxCell id="LAB_USAGE_LOG" value="LAB_USAGE_LOG  [D8/D9]" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;html=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="2040" y="421" width="275" height="250" as="geometry" />
+          <mxGeometry x="2040" y="421" width="275" height="272" as="geometry" />
         </mxCell>
         <mxCell id="LAB_USAGE_LOG.usage_log_id" value="PK usage_log_id : INT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="LAB_USAGE_LOG">
           <mxGeometry x="0" y="30" width="275" height="22" as="geometry" />
@@ -658,11 +658,14 @@
         <mxCell id="LAB_USAGE_LOG.unit" value="unit : VARCHAR(20)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="LAB_USAGE_LOG">
           <mxGeometry x="0" y="206" width="275" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="LAB_USAGE_LOG.recorded_by_account_id" value="FK recorded_by_account_id : INT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="LAB_USAGE_LOG">
+        <mxCell id="LAB_USAGE_LOG.entry_source" value="entry_source : ENUM" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="LAB_USAGE_LOG">
           <mxGeometry x="0" y="228" width="275" height="22" as="geometry" />
         </mxCell>
+        <mxCell id="LAB_USAGE_LOG.recorded_by_account_id" value="FK recorded_by_account_id : INT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="LAB_USAGE_LOG">
+          <mxGeometry x="0" y="250" width="275" height="22" as="geometry" />
+        </mxCell>
         <mxCell id="DAILY_TASK_LOG" value="DAILY_TASK_LOG  [D10]" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;html=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="2040" y="716" width="275" height="206" as="geometry" />
+          <mxGeometry x="2040" y="738" width="275" height="206" as="geometry" />
         </mxCell>
         <mxCell id="DAILY_TASK_LOG.task_log_id" value="PK task_log_id : INT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="DAILY_TASK_LOG">
           <mxGeometry x="0" y="30" width="275" height="22" as="geometry" />

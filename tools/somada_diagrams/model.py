@@ -167,7 +167,8 @@ ENTITIES: list[Entity] = [
         Attribute("date_filed", "DATETIME"),
         Attribute("request_status", "ENUM"),
         Attribute("remarks", "VARCHAR(255)"),
-    ], note="Status domain: Pending | Approved | Declined | Ongoing | Completed | Cancelled."),
+    ], note="Status domain: Pending | Approved | Declined | Ongoing | Completed. Every value "
+            "is traceable to Section 1.5.1, Table 15 or Table 17."),
 
     Entity("REQUEST_GROUP_MEMBER", None, "request", [
         Attribute("request_id", "VARCHAR(15)", "PK,FK"),
@@ -319,17 +320,19 @@ ENTITIES: list[Entity] = [
     Entity("LAB_USAGE_LOG", "D8/D9", "logs", [
         Attribute("usage_log_id", "INT", "PK"),
         Attribute("room_id", "INT", "FK"),
-        Attribute("lab_session_id", "INT", "FK", note="NULL where entered by hand"),
+        Attribute("lab_session_id", "INT", "FK", note="NULL on a manual adjustment"),
         Attribute("subject_code", "VARCHAR(15)", "FK"),
         Attribute("faculty_id", "VARCHAR(11)", "FK"),
         Attribute("log_date", "DATE"),
         Attribute("particulars", "VARCHAR(200)"),
         Attribute("quantity", "INT"),
         Attribute("unit", "VARCHAR(20)"),
+        Attribute("entry_source", "ENUM", note="Derived | Manual"),
         Attribute("recorded_by_account_id", "INT", "FK"),
-    ], note="One entity for D8 and D9; room_id discriminates Physics from Circuits. "
-            "lab_session_id is optional because Processes 6.3 and 6.4 record log entries "
-            "by hand while Figures 21 and 22 present the same store as a derived view."),
+    ], note="One entity for D8 and D9; room_id discriminates Physics from Circuits. Rows are "
+            "generated from LAB_SESSION and BORROWING_ITEM when a session closes, satisfying "
+            "Gap 05. Processes 6.3 and 6.4 remain as the manual-adjustment path for laboratory "
+            "activity with no borrowing transaction, where lab_session_id is null."),
 
     Entity("DAILY_TASK_LOG", "D10", "logs", [
         Attribute("task_log_id", "INT", "PK"),

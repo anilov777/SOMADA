@@ -27,9 +27,9 @@ inconsistency there costs more than a missing diagram.
 > master entities although neither holds a system account, because Section 1.5.1
 > requires clearance to be raised against the accountable student and the gap analysis
 > identifies the absence of any named student in the current workbook as the defect
-> being corrected. `REQUEST_GROUP_MEMBER` resolves the many-to-many relationship between
-> a request and the students taking the session, and is the path along which
-> accountability travels from a borrowing record to a clearance record.
+> being corrected. Neither entity carries credentials; identity and authentication are
+> separate concerns, and no registrar interface is required because a row is created
+> the first time a valid NU identification number is entered.
 >
 > Second, a whole-term request is decomposed into `LAB_SESSION` occurrences. Section 1.5.2
 > defines a whole-term request as repeating for every session of the term, so a single
@@ -107,11 +107,15 @@ onward each shift by four, ending at Figure 41 (Waste Disposal). Update §5.2's 
 
 ---
 
-## C. Required edits elsewhere — do not skip these
+## C. Required edits elsewhere — APPLIED 2026-08-10
+
+Edits 1, 2, 3, 6, 7 and 8 were applied to the live document on 10 August via `replaceAllText`, verified with zero stale strings remaining. Edits 4, 5 and 9 are listed below but **not yet applied** — 4 and 5 are additions that need a sentence placed inside a specific table cell, which find-and-replace cannot target safely.
+
+Backup: *BACKUP SOMADA Paper - pre-A-C-edits 2026-08-10* (`1jdIvd_3SA169RTyCWIV-zB250yB8FcgvpeWP2R-frCM`).
 
 | # | Location | Current text | Change to | Why |
 | --- | --- | --- | --- | --- |
-| 1 | §1.5.1 item 1 | "status is tracked as pending, ongoing, approved or completed" | "status is tracked as Pending, Approved, Ongoing, Completed or Declined" | Wrong order — Table 16 makes Approved precede Ongoing. Declined is used in Table 15 but omitted from every enumeration. The ERD publishes this as an enum domain. |
+| 1 | §1.5.1 item 1 | "status is tracked as pending, ongoing, approved or completed" | "status is tracked as Pending, Approved, Declined, Ongoing or Completed" | Wrong order — Table 16 makes Approved precede Ongoing. Declined is used in Table 15 but omitted from every enumeration. The ERD publishes this as an enum domain. |
 | 2 | Table 12, row *Requester checks the status of a request*, Response column | "Pending, Ongoing, Approved or Completed" | same corrected list as above | Same defect. |
 | 3 | Table 22, Brief Description and Flow | "Pending, Ongoing, Approved or Completed" | same corrected list as above | Same defect. |
 | 4 | §1.5.2 item 2 | Defines whole-term and one-time requests | Add: "A whole-term request is recorded as a series of dated sessions, one for each occurrence in the term; a one-time request holds a single session." | Without this sentence the `LAB_SESSION` entity in Figure 14 has no basis in the scope. |

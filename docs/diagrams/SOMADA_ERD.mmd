@@ -284,13 +284,14 @@ erDiagram
     LAB_USAGE_LOG {
         INT usage_log_id PK
         INT room_id FK
-        INT lab_session_id FK "NULL where entered by hand"
+        INT lab_session_id FK "NULL on a manual adjustment"
         VARCHAR_15 subject_code FK
         VARCHAR_11 faculty_id FK
         DATE log_date
         VARCHAR_200 particulars
         INT quantity
         VARCHAR_20 unit
+        ENUM entry_source "Derived | Manual"
         INT recorded_by_account_id FK
     }
     DAILY_TASK_LOG {

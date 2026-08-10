@@ -187,7 +187,7 @@ The Dean's term schedule. Vacant blocks feed out-of-schedule filing.
 
 ### SERVICE_REQUEST — data store D1
 
-Status domain: Pending | Approved | Declined | Ongoing | Completed | Cancelled.
+Status domain: Pending | Approved | Declined | Ongoing | Completed. Every value is traceable to Section 1.5.1, Table 15 or Table 17.
 
 
 | Attribute | Type | Key | Note |
@@ -400,20 +400,21 @@ disposal_no, waste_type, disposal_method and disposal_status are taken from the 
 
 ### LAB_USAGE_LOG — data store D8/D9
 
-One entity for D8 and D9; room_id discriminates Physics from Circuits. lab_session_id is optional because Processes 6.3 and 6.4 record log entries by hand while Figures 21 and 22 present the same store as a derived view.
+One entity for D8 and D9; room_id discriminates Physics from Circuits. Rows are generated from LAB_SESSION and BORROWING_ITEM when a session closes, satisfying Gap 05. Processes 6.3 and 6.4 remain as the manual-adjustment path for laboratory activity with no borrowing transaction, where lab_session_id is null.
 
 
 | Attribute | Type | Key | Note |
 | --- | --- | --- | --- |
 | usage_log_id | INT | PK |  |
 | room_id | INT | FK |  |
-| lab_session_id | INT | FK | NULL where entered by hand |
+| lab_session_id | INT | FK | NULL on a manual adjustment |
 | subject_code | VARCHAR(15) | FK |  |
 | faculty_id | VARCHAR(11) | FK |  |
 | log_date | DATE |  |  |
 | particulars | VARCHAR(200) |  |  |
 | quantity | INT |  |  |
 | unit | VARCHAR(20) |  |  |
+| entry_source | ENUM |  | Derived | Manual |
 | recorded_by_account_id | INT | FK |  |
 
 ### DAILY_TASK_LOG — data store D10
