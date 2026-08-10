@@ -672,3 +672,69 @@ is both the box name and the flow name. *Fix:* `damage query`.
 
 **F3.6 Level 1 label casing.** `AI Insight summary` is lower-case against `Dashboard Metrics`
 and `Demand Forecast` beside it.
+
+---
+
+# G. Fourth scan — Final Diagrams v3, 2026-08-10 11:10
+
+Every file except the Use Case Diagram was re-uploaded. Screens excluded — the team is
+revising them. E1.4 excluded at the team's request. Scanned this pass: Level 1, Process 4.0,
+Process 6.0, Process 8.0.
+
+## Confirmed fixed — 8
+
+F1.1 (8.4 is **Record Waste Disposal** again), F1.2 (`withdrawn item` restored), F2.1
+(Level 1 now reads `Schedule Update`), F2.2 (`receipt + status`), F3.1 (8.3→8.4 labelled
+`classified item`), F3.2 (4.1 input labelled), F3.4 (`clearance record`), F3.5
+(`damage query`), F3.6 (`AI Insight Summary` capitalised).
+
+Process 6.0 is clean: no chains, four labelled reads into 6.3, no external input to 6.3.
+
+## G1 — BLOCKER
+
+**G1.1 Process 7.0 is not in the folder.** `Level 2 All Processes` holds nine diagrams:
+1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 9.0, 10.0. The only Process 7.0 anywhere in Drive is
+`Process 7.0 v3.png` in the deprecated `Original Diagrams` folder, dated 9 August — before the
+`AI Insight Summary` output was added for B4. Process 7.0 carries the end-term report, the
+dashboard and the forecast, and it is the diagram that E1.2 and E4.2 were raised against.
+**Upload it, or Figure 10 in the paper will point at a diagram that no longer matches Level 1.**
+
+## G2 — New defects
+
+**G2.1 `damage finding` is used twice on Process 4.0.** It labels both the LABORATORY HEAD→4.1
+input and the 4.1→4.2 output. Same duplicate-label fault that F1.2 was on Process 8.0. *Fix:*
+the head's input is `post-session check`; the 4.1 output stays `damage finding`.
+
+**G2.2 Process 8.1→8.2 is now unlabelled.** The flow that previously carried `disposal entry`
+between the two sub-processes has lost its label. *Fix:* `disposal entry`.
+
+**G2.3 Level 1 label collisions.** Two places render on top of each other: `Request ID` beside
+Process 1.0 is split across two lines and overlaps `Request Reference`, and `Item Data`
+overlaps `Schedule Data` beside Process 6.0. Legible on screen at full zoom, not legible at
+print size. *Fix:* nudge the label boxes apart before exporting.
+
+## G3 — Still unverified
+
+**G3.1 F2.3.** Level 1 still shows a single `Broken,Loss & Consumed Data` flow between
+Process 6.0 and D7. 6.2 writes it and 6.3 reads it, so one arrow cannot serve both. Confirm the
+connector is bidirectional or split it.
+
+**G3.2 Process 8.4's inbound `Disposal Record`.** 8.4 appears to have an inbound flow labelled
+`Disposal Record` from the D11 side in addition to its outbound write. Verify; 8.4 should write
+D11, not read it.
+
+**G3.3 Process 6.0 draws D7 twice** — once as its own store for 6.2, once inside the merged
+`D1 - D2, D5 & D7` box for 6.3. Legal, but unmarked. Either connect the existing store to 6.3
+or mark the repeat.
+
+**G3.4 Process 6.0 label casing** remains mixed: `Schedule Update`, `loss adjustment`,
+`Daily Task Entry`, `schedule data`, `save confirmed`, `Save Confirmed`, `loss data`,
+`task log`.
+
+## G4 — Not yet re-scanned in v3
+
+Level 0, Process 1.0, 2.0, 3.0, 5.0, 9.0, 10.0. All were re-uploaded and all carry open items
+from earlier passes: F3.3 on Process 5.0 (reversed `stock level` labels), E3.2 and E3.3 on
+Process 9.0 (unlabelled chatbot flows), E4.1 on Process 9.0 (the answer leaves from 9.6 rather
+than 9.5), E4.7 on Process 1.0 (`Reservation Form Submission` on the wrong sub-process), and
+F2.1 on Level 0 (`Laboratory Logs / Schedule Update`).
