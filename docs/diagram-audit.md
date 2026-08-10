@@ -75,12 +75,57 @@ there and **Level 1 does not change at all.** Inside Process 6.0:
 | 6.4 Record Physics Lab Logs | — merged into 6.3, routed to D8 or D9 by room |
 | 6.5 Record Daily Task Log | Renumber to 6.4 |
 
-New 6.3 reads D1 Reservation Records and D2 Borrowing Records and writes D8 / D9. It is
-triggered by session completion, not by the Laboratory Head, so it takes **no input flow from
-an external entity**. That is already precedented in your own models: Process 7.5 Generate AI
-Demand Forecast runs on a scheduled recalculation with no head input.
+New 6.3 is triggered by the system, not by the Laboratory Head, so it takes **no input flow
+from an external entity**. That is already precedented in your own models: Process 7.5
+Generate AI Demand Forecast runs on a scheduled recalculation with no head input.
 
-Reading D1 as well as D2 is what covers facility-only sessions; reading D2 alone would not.
+**Sources — and the one rule that matters.** The laboratory head raised the decisive
+objection: a reservation lists what was *requested*, not what was actually used, so items may
+come back unused, be consumed, or not come back at all. **No quantity may ever be read from
+D1.** D1 supplies only the session header.
+
+| Store | Supplies | Not used for |
+| --- | --- | --- |
+| D1 Reservation Records | Session header: date, room, subject, professor, usage type. Establishes that a facility-only session happened at all | Any quantity |
+| D2 Borrowing Records | Quantity issued and quantity returned, per item | — |
+| D7 Broken, Loss & Consumed | Quantity consumed, broken and lost, per item | — |
+| D5 Equipment Inventory | Item name, description, unit and item type, for the particulars column | Any quantity |
+
+**D6 and D11 are not sources.** D6 Laboratory Schedule records what was booked, not what
+happened — a scheduled block nobody used must not produce a usage entry, and D1 already
+carries the session's date and room. D11 Waste Disposal is a separate end-of-life event that
+Table 25 reports as its own section; feeding it into D8/D9 would double-count it against
+laboratory usage.
+
+**Timing is what answers the objection.** The entry is generated when the session reaches its
+terminal state — after return reconciliation for an equipment session, and on the session date
+elapsing for a facility-only one. At that point D2 holds the returned quantities and D7 holds
+the consumed, broken and lost classification. Generating at reservation time would produce
+exactly the error the head described.
+
+**Column-by-column derivation.** Gap 02 records the current log columns as "date, subject
+code, professor, particulars and quantity", and Gap 12 adds "a quantity column and a consumed
+column with a type marker". Every one is derivable:
+
+| Log column | Derived from |
+| --- | --- |
+| Date | D1 session date |
+| Subject code | D1 |
+| Professor | D1 |
+| Particulars | D5 item name, via the D2 line |
+| Quantity | D2 quantity issued |
+| Consumed | D7 entry of type Consumed for that line |
+| Broken / Lost | D7 entries of type Broken / Loss |
+| Type marker | D5 item type |
+
+A facility-only session produces one entry with a date, room, subject and professor and no
+particulars — which is what Table 25 needs for "laboratory facility usage per faculty member".
+
+**The honest limitation, and why it argues for automation rather than against it.** If the
+head never processes a return, no D7 entry exists and the log will show a quantity issued with
+nothing consumed. No system can infer that. What the system can do — and the spreadsheet
+cannot — is flag every borrowing record still Ongoing after its session date, so the gap is
+visible instead of silently wrong at the end of the term.
 
 **Process 6.0's remaining inputs from LABORATORY HEAD** are then `schedule update` into 6.1,
 `loss adjustment` into 6.2, and `daily task entry` into 6.4.
