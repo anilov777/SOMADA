@@ -326,21 +326,22 @@ Reconciliation row of Table 17. qty_consumed = 0 where item_type = Equipment.
 
 ### BLC_LOG — data store D7
 
-Carries the student, not only the professor (Gap 03).
+Carries the student, not only the professor (Gap 03). Process 3.9 writes the derived rows arising from a return; Process 6.2 writes manual adjustments for loss outside a borrowing transaction, where both foreign keys are null. Symmetric with LAB_USAGE_LOG.
 
 
 | Attribute | Type | Key | Note |
 | --- | --- | --- | --- |
 | blc_id | INT | PK |  |
-| borrowing_item_id | INT | FK |  |
+| borrowing_item_id | INT | FK | NULL on a manual adjustment |
 | item_id | INT | FK |  |
-| lab_session_id | INT | FK |  |
+| lab_session_id | INT | FK | NULL on a manual adjustment |
 | accountable_student_id | VARCHAR(11) | FK |  |
 | supervising_faculty_id | VARCHAR(11) | FK |  |
 | log_type | ENUM |  | Broken | Loss | Consumed |
 | quantity | INT |  |  |
 | unit | VARCHAR(20) |  |  |
 | log_date | DATE |  |  |
+| entry_source | ENUM |  | Derived | Manual |
 | recorded_by_account_id | INT | FK |  |
 | remarks | VARCHAR(200) |  |  |
 
@@ -509,7 +510,7 @@ One entity for D8 and D9; room_id discriminates Physics from Circuits. Rows are 
 | `BORROWING_ITEM` | 0..1 : 0..N | `BLC_LOG` | BORROWING_ITEM results in BLC_LOG |
 | `ITEM` | 1 : 0..N | `BLC_LOG` | ITEM is logged as BLC_LOG |
 | `STUDENT` | 0..1 : 0..N | `BLC_LOG` | STUDENT is accountable for BLC_LOG |
-| `LAB_SESSION` | 1 : 0..N | `BLC_LOG` | LAB_SESSION occurs in BLC_LOG |
+| `LAB_SESSION` | 0..1 : 0..N | `BLC_LOG` | LAB_SESSION occurs in BLC_LOG |
 | `BORROWING_RECORD` | 1 : 0..N | `CLEARANCE` | BORROWING_RECORD raises CLEARANCE |
 | `STUDENT` | 1 : 0..N | `CLEARANCE` | STUDENT is issued CLEARANCE |
 | `CLEARANCE` | 1 : 1..N | `CLEARANCE_ITEM` | CLEARANCE itemises CLEARANCE_ITEM |

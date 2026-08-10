@@ -259,18 +259,22 @@ ENTITIES: list[Entity] = [
 
     Entity("BLC_LOG", "D7", "issuance", [
         Attribute("blc_id", "INT", "PK"),
-        Attribute("borrowing_item_id", "INT", "FK"),
+        Attribute("borrowing_item_id", "INT", "FK", note="NULL on a manual adjustment"),
         Attribute("item_id", "INT", "FK"),
-        Attribute("lab_session_id", "INT", "FK"),
+        Attribute("lab_session_id", "INT", "FK", note="NULL on a manual adjustment"),
         Attribute("accountable_student_id", "VARCHAR(11)", "FK"),
         Attribute("supervising_faculty_id", "VARCHAR(11)", "FK"),
         Attribute("log_type", "ENUM", note="Broken | Loss | Consumed"),
         Attribute("quantity", "INT"),
         Attribute("unit", "VARCHAR(20)"),
         Attribute("log_date", "DATE"),
+        Attribute("entry_source", "ENUM", note="Derived | Manual"),
         Attribute("recorded_by_account_id", "INT", "FK"),
         Attribute("remarks", "VARCHAR(200)"),
-    ], note="Carries the student, not only the professor (Gap 03)."),
+    ], note="Carries the student, not only the professor (Gap 03). Process 3.9 writes the "
+            "derived rows arising from a return; Process 6.2 writes manual adjustments for "
+            "loss outside a borrowing transaction, where both foreign keys are null. "
+            "Symmetric with LAB_USAGE_LOG."),
 
     # --- Clearance ----------------------------------------------------------
     Entity("CLEARANCE", "D4", "clearance", [
@@ -428,7 +432,7 @@ RELATIONSHIPS: list[Relationship] = [
     Relationship("BORROWING_ITEM", "BLC_LOG", "results in", "0..1", "0..N"),
     Relationship("ITEM", "BLC_LOG", "is logged as", "1", "0..N"),
     Relationship("STUDENT", "BLC_LOG", "is accountable for", "0..1", "0..N"),
-    Relationship("LAB_SESSION", "BLC_LOG", "occurs in", "1", "0..N"),
+    Relationship("LAB_SESSION", "BLC_LOG", "occurs in", "0..1", "0..N"),
 
     Relationship("BORROWING_RECORD", "CLEARANCE", "raises", "1", "0..N"),
     Relationship("STUDENT", "CLEARANCE", "is issued", "1", "0..N"),

@@ -482,7 +482,7 @@
           <mxGeometry x="0" y="228" width="275" height="22" as="geometry" />
         </mxCell>
         <mxCell id="BLC_LOG" value="BLC_LOG  [D7]" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="1240" y="813" width="275" height="294" as="geometry" />
+          <mxGeometry x="1240" y="813" width="275" height="316" as="geometry" />
         </mxCell>
         <mxCell id="BLC_LOG.blc_id" value="PK blc_id : INT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="BLC_LOG">
           <mxGeometry x="0" y="30" width="275" height="22" as="geometry" />
@@ -514,11 +514,14 @@
         <mxCell id="BLC_LOG.log_date" value="log_date : DATE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="BLC_LOG">
           <mxGeometry x="0" y="228" width="275" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="BLC_LOG.recorded_by_account_id" value="FK recorded_by_account_id : INT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="BLC_LOG">
+        <mxCell id="BLC_LOG.entry_source" value="entry_source : ENUM" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="BLC_LOG">
           <mxGeometry x="0" y="250" width="275" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="BLC_LOG.remarks" value="remarks : VARCHAR(200)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="BLC_LOG">
+        <mxCell id="BLC_LOG.recorded_by_account_id" value="FK recorded_by_account_id : INT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="BLC_LOG">
           <mxGeometry x="0" y="272" width="275" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="BLC_LOG.remarks" value="remarks : VARCHAR(200)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=6;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="BLC_LOG">
+          <mxGeometry x="0" y="294" width="275" height="22" as="geometry" />
         </mxCell>
         <mxCell id="CLEARANCE" value="CLEARANCE  [D4]" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;html=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" vertex="1" parent="1">
           <mxGeometry x="1640" y="60" width="275" height="294" as="geometry" />
@@ -880,7 +883,7 @@
         <mxCell id="rel33" value="is accountable for" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;dashed=1;strokeColor=#4d4d4d;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="STUDENT" target="BLC_LOG">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="rel34" value="occurs in" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;dashed=1;strokeColor=#4d4d4d;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="LAB_SESSION" target="BLC_LOG">
+        <mxCell id="rel34" value="occurs in" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;dashed=1;strokeColor=#4d4d4d;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="LAB_SESSION" target="BLC_LOG">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="rel35" value="raises" style="edgeStyle=entityRelationEdgeStyle;rounded=0;html=1;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;dashed=1;strokeColor=#4d4d4d;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="BORROWING_RECORD" target="CLEARANCE">

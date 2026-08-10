@@ -33,7 +33,7 @@ erDiagram
     BORROWING_ITEM |o--o{ BLC_LOG : "results in"
     ITEM ||--o{ BLC_LOG : "is logged as"
     STUDENT |o--o{ BLC_LOG : "is accountable for"
-    LAB_SESSION ||--o{ BLC_LOG : "occurs in"
+    LAB_SESSION |o--o{ BLC_LOG : "occurs in"
     BORROWING_RECORD ||--o{ CLEARANCE : "raises"
     STUDENT ||--o{ CLEARANCE : "is issued"
     CLEARANCE ||--|{ CLEARANCE_ITEM : "itemises"
@@ -230,15 +230,16 @@ erDiagram
     }
     BLC_LOG {
         INT blc_id PK
-        INT borrowing_item_id FK
+        INT borrowing_item_id FK "NULL on a manual adjustment"
         INT item_id FK
-        INT lab_session_id FK
+        INT lab_session_id FK "NULL on a manual adjustment"
         VARCHAR_11 accountable_student_id FK
         VARCHAR_11 supervising_faculty_id FK
         ENUM log_type "Broken | Loss | Consumed"
         INT quantity
         VARCHAR_20 unit
         DATE log_date
+        ENUM entry_source "Derived | Manual"
         INT recorded_by_account_id FK
         VARCHAR_200 remarks
     }

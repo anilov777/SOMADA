@@ -99,25 +99,73 @@ interaction is receiving the approval email and returning a confirmation. Return
 comes from the Laboratory Head, and already appears on that side of the same diagram.
 Delete the Dean flow.
 
-**B7. Sub-processes are chained where they are independent.** In Process 5.0 a `new item
-record` flows into "Update Physics & Circuit Stock" and an `updated quantity` into "Raise
-Low Stock Alert". In Process 6.0 a `schedule entry` flows into "Record Broken, Loss,
-Consumed Items", then a `loss entry` into "Record Circuits Lab Log", then into Physics,
-then into Daily Task. Registering an item does not cause a stock update; recording the term
-schedule does not cause a loss entry. These five sub-processes are independent and should
-each be driven from the Laboratory Head, not from each other.
+**B7. Sub-processes are chained where they are independent. REVISED — this splits in two.**
 
-**B8. D7 is written by two processes.** Process 3.9 classifies unreturned items into the
-Broken, Loss and Consumed log, and Process 6.2 records broken, loss and consumed items
-again. Decide which owns the write. Recommendation: 3.9 owns it as part of return
-processing; 6.2 becomes a manual-adjustment path or is removed.
+*Process 5.0 is largely defensible.* `updated quantity` from 5.2 into 5.3 Raise Low Stock
+Alert is genuine causation: a stock update is exactly what triggers a reorder-level check.
+`new item record` from 5.1 into 5.2 is arguable, since registration establishes the opening
+quantity. Recommended fix is additive rather than structural: relabel 5.1 to 5.2 as
+`initial quantity`, and add a direct `Equipment Update` flow from LABORATORY HEAD into 5.2
+so that adjusting stock on an existing item does not have to pass through registration.
+The new 5.4, 5.5 and 5.6 from B1 each take their own flow from LABORATORY HEAD.
+
+*Process 6.0 is not defensible and must be rewired.* `schedule entry` into "Record Broken,
+Loss, Consumed Items", then `loss entry` into the Circuits log, then into Physics, then into
+Daily Task, asserts a causal chain that does not exist. Recording the Dean's term schedule
+does not cause a broken item to be logged. Replace the four inter-process flows with
+independent inputs from the single external entity:
+
+| Flow | From | To |
+| --- | --- | --- |
+| `schedule update` | LABORATORY HEAD | 6.1 |
+| `loss adjustment` | LABORATORY HEAD | 6.2 |
+| `session usage` | Process 3.8 | 6.3 / 6.4 |
+| `log adjustment` | LABORATORY HEAD | 6.3 / 6.4 |
+| `daily task entry` | LABORATORY HEAD | 6.5 |
+
+The existing single `Update Laboratory Logs / Schedule` arrow into 6.1 fans out into these.
+The `session usage` flow is the derived path settled in A4, so B7 and A4 close together.
+
+**B8. D7 is written by two processes. RESOLVED — 3.9 owns the transactional write, 6.2
+becomes the manual-adjustment path.**
+
+This is no longer a free choice. Once 6.3 and 6.4 became manual-adjustment paths under A4,
+6.2 must follow or Process 6.0 holds two different kinds of sub-process.
+
+**Do not delete 6.2.** The Broken, Loss and Consumed screen carries an "Add log" control,
+so the prototype already requires a way to record a loss that did not arise from a
+borrowing transaction — equipment broken during maintenance, or stock found missing at an
+inventory count. Deleting 6.2 would leave that button with no process behind it.
+
+Relabel 6.2 to "Record Broken, Loss, Consumed Items (Manual Adjustment)" and drive it from
+LABORATORY HEAD, not from 6.1.
+
+Two consequences in the ERD, both applied:
+
+- `BLC_LOG` gains `entry_source` (Derived | Manual), symmetric with `LAB_USAGE_LOG`.
+- `LAB_SESSION : BLC_LOG` relaxes from 1:0..N to **0..1:0..N**. A manual adjustment has no
+  session and no borrowing item, so a mandatory session was wrong the moment 6.2 became a
+  manual path. This was a defect in the delivered ERD.
 
 **B9. The combined Level 2 sheet is stale.** `SOMADA_DFD_Level2_v2 (12).png` shows Process
 5.0 with sub-processes numbered 5.3, 5.2, 5.3 — a duplicate. The standalone
 `Process 5.0 v2` is correct. Either regenerate the combined sheet or do not present it.
 
-**B10. Process 1.0 has no chemicals or reagents step,** although Service Request Form 3
-carries a Chemicals and Reagents write-in. See C2.
+**B10. Process 1.0 has no chemicals or reagents step. DOWNGRADED to cosmetic — skipping it
+was the right call.**
+
+The original finding was overstated. A Level 2 sub-process earns its box by transforming
+data or touching a data store; a free-text field on a form does neither. Chemicals are
+request details, so 1.6 Fill Out Request Details already captures them and 1.8 Save
+Reservation Request already persists them to D1.
+
+The decisive parallel is `REQUEST_ITEM`, which likewise has no dedicated sub-process — the
+selected items are carried from 1.1 into the request and written by 1.8. Nobody would call
+that a defect, and `REQUEST_CHEMICAL` is the same kind of line-item child of the same
+composite store. It needs a sub-process no more than `REQUEST_ITEM` does.
+
+Optional one-word fix if you want the traceability visible: relabel 1.6 to "Fill Out Request
+Details and Chemical Write-In". No structural change, no new flows.
 
 **B11. Process 9.3 reads "D1-D8"** as its live record range, which excludes D9 Circuits
 Laboratory Logs while including D8 Physics. If the assistant answers on Circuits stock — and
