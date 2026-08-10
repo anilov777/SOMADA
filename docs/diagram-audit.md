@@ -163,7 +163,16 @@ visible instead of silently wrong at the end of the term.
 **Process 6.0's remaining inputs from LABORATORY HEAD** are then `schedule update` into 6.1,
 `loss adjustment` into 6.2, and `daily task entry` into 6.4.
 
-### A5. Consequences of A4 — REVISED 2026-08-10
+### A5. Consequences of A4 — REVISED, AND THE PAPER EDITS APPLIED 2026-08-10
+
+**Applied to the live document:** all five Table 26 edits, the Table 12 destination fix, the
+new Table 12 event row (inserted via `insertTableRow`, 17 rows now), the Table 17
+postcondition, the Table 25 precondition, and the Figure 21 "Physics head" correction. Ten
+changes, verified with zero stale strings. Backup taken first:
+*BACKUP SOMADA Paper - pre-log-automation-edits 2026-08-10*
+(`1FPEdlp-HGLsnP23xOueQYhWUhd5lt-gTur4IszJNwvo`).
+
+**Outstanding: the Process 6.0 Level 2 diagram**, listed below, which the team is drawing.
 
 **The use case diagram does not change.** An earlier version of A5 recommended renaming
 "Manage Laboratory Logs & Schedule" to "Manage Laboratory Schedule". That is withdrawn. The
