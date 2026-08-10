@@ -62,9 +62,10 @@ Gap 05 and Figures 21 and 22 describe. Processes 6.3 and 6.4 are retained but re
 as the manual-adjustment path for laboratory activity that involved no borrowing
 transaction; those rows carry `entry_source = Manual` and a null `lab_session_id`.
 
-**Action outstanding on Process 6.0:** relabel 6.3 and 6.4 to "Record Circuits Lab Log
-(Manual Adjustment)" and "Record Physics Lab Log (Manual Adjustment)", and add a
-derived write to D8/D9 from Process 3.8 where the return is reconciled.
+**Action outstanding:** relabel 6.3 and 6.4 to "Record Circuits Lab Log (Manual
+Adjustment)" and "Record Physics Lab Log (Manual Adjustment)". The derived write goes
+on the **Process 3.0** diagram, from 3.8 to D8/D9, with a matching flow added at
+Level 1 — not on the Process 6.0 diagram. See B7.
 
 ---
 
@@ -119,12 +120,28 @@ independent inputs from the single external entity:
 | --- | --- | --- |
 | `schedule update` | LABORATORY HEAD | 6.1 |
 | `loss adjustment` | LABORATORY HEAD | 6.2 |
-| `session usage` | Process 3.8 | 6.3 / 6.4 |
 | `log adjustment` | LABORATORY HEAD | 6.3 / 6.4 |
 | `daily task entry` | LABORATORY HEAD | 6.5 |
 
 The existing single `Update Laboratory Logs / Schedule` arrow into 6.1 fans out into these.
-The `session usage` flow is the derived path settled in A4, so B7 and A4 close together.
+Every sub-process is then driven by the same external entity, which is what an
+administrative maintenance process should look like.
+
+**The derived write does NOT belong on this diagram.** An earlier version of this table
+listed a `session usage` flow from Process 3.8 into 6.3 / 6.4. That was wrong. Process 3.8
+is inside the system boundary, so it cannot appear as an external entity, and a Level 2
+diagram may only show the external entities and data stores its parent touches on Level 1 —
+Process 6.0 touches LABORATORY HEAD, D6, D7, D8, D9 and D10, and no other process. Two
+sub-processes in different parents never connect directly on a child diagram; they
+communicate through a data store.
+
+Place the derived write where the work actually happens instead:
+
+| Diagram | Change |
+| --- | --- |
+| Process 3.0 | Add `laboratory usage entry` from **3.8 Reconcile Issued vs Returned** to **D8 / D9**, alongside its existing writes to D2 and D5 |
+| Level 1 | Add the matching flow from **Process 3.0** to **D8** and **D9**. Level 1 currently shows D8/D9 written only by Process 6.0 and read by Process 7.0, so without this the two levels do not balance |
+| Process 6.0 | 6.3 and 6.4 keep only the manual-adjustment input from LABORATORY HEAD |
 
 **B8. D7 is written by two processes. RESOLVED — 3.9 owns the transactional write, 6.2
 becomes the manual-adjustment path.**
