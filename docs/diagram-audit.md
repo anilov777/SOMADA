@@ -184,6 +184,17 @@ composite store. It needs a sub-process no more than `REQUEST_ITEM` does.
 Optional one-word fix if you want the traceability visible: relabel 1.6 to "Fill Out Request
 Details and Chemical Write-In". No structural change, no new flows.
 
+**B12. D7 is written by THREE processes, not two.** Process 4.4 "Record Damage / Loss
+Entry" writes D7, in addition to 3.9 and 6.2. This is a duplicate of 3.9: Table 18 states
+that "damage or loss is identified during the post-session check rather than reported
+separately", and the post-session check *is* the return check that 3.9 already classifies.
+The same physical event is written twice.
+
+Fix: 3.9 keeps the write. Convert **4.4 to a read** — "Retrieve Damage / Loss Entry",
+`damage entry` flowing **from** D7 into 4.5 Create Clearance Form. Process 4.0 then reads
+what the return produced instead of re-recording it, and D7 is left with exactly two
+writers: 3.9 derived, 6.2 manual adjustment. This supersedes the two-writer framing in B8.
+
 **B11. Process 9.3 reads "D1-D8"** as its live record range, which excludes D9 Circuits
 Laboratory Logs while including D8 Physics. If the assistant answers on Circuits stock — and
 Level 1 shows `Circuit Stock Data` flowing into Process 9.0 — the range should read D1-D9.
@@ -214,3 +225,54 @@ Signature". Fixed to: Pending, Approved, Declined, Ongoing, Completed. Cancelled
 identifiers [were replaced] with quantity-based tracking." The ERD has no `ITEM_UNIT`
 entity and no serial number, deliberately. If the panel asks how an individual multimeter
 is traced, that sentence is the answer.
+
+
+---
+
+## D. Manual input — what stays, and what should be derived
+
+The end-term report is already fully derived (Table 25, Process 7.0). The question is what
+else still requires a human to type something.
+
+### D1. Irreducibly manual — these cannot be automated and should not be
+
+Each is either a physical-world observation the system has no way to sense, or a human
+decision that is the whole point of the step.
+
+| Input | Where | Why it stays |
+| --- | --- | --- |
+| Credentials | 10.1 | Authentication |
+| Requested items, request type, usage type, date and room | 1.1, 1.3, 1.4, 1.6 | The requester's choices |
+| Approve or decline | 2.3 | The approval decision itself |
+| Group member IDs | 3.3 | The head verifies who physically turned up |
+| Quantity issued | 3.5 | Physical count handed over the counter |
+| Quantity returned | 3.7 | Physical count handed back |
+| Broken or lost classification | 3.9 | Physical inspection of the item |
+| New equipment and stock arrivals | 5.1, 5.2 | The system cannot know a delivery arrived |
+| Edit and remove | 5.4, 5.5 | Corrections to the catalogue |
+| Dean's term schedule | 6.1 | Re-keyed from the Dean's office; no integration is in scope |
+| Decision to dispose, and the reason | 8.1 | A judgement about a physical item |
+| Clearance settlement | 4.7 | Confirming the student actually settled |
+
+**Do not remove the manual-adjustment paths in 6.2, 6.3 and 6.4.** A loss discovered at an
+inventory count, or equipment broken during maintenance, has no borrowing record behind it
+and would otherwise be unrecordable. The Broken, Loss and Consumed screen already carries
+an "Add log" control, so removing the process would leave a button with nothing behind it.
+
+### D2. Currently manual, should be derived — four real findings
+
+| # | Now | Should be | Source |
+| --- | --- | --- | --- |
+| 1 | 4.4 re-records the damage entry the return already wrote | 4.4 becomes a read from D7 | See B12 |
+| 2 | Daily Task asks the head for `sessions completed` | Pre-fill from the `LAB_SESSION` rows dated that day; the head confirms or overrides | Table 27 |
+| 3 | Service Request Form 1 asks for name, year and section, and department as free text | Auto-fill from `STUDENT` once the student number is entered; only a first-time student types them. `Date Requested` is the system date, not a field | Figure 29 |
+| 4 | Waste disposal asks the head to classify each entry as general or hazardous | Default from the item — spent batteries, soldering lead and discarded electronics are hazardous by their nature, not by a per-disposal judgement. The head overrides on exception | Table 19, Section 1.2 item 6 |
+
+Finding 4 implies one ERD change: `ITEM` gains `default_waste_class` (General | Hazardous),
+and `WASTE_DISPOSAL.waste_class` defaults from it rather than being entered each time.
+
+### D3. Reduce without changing the model
+
+`Quantity issued` in 3.5 should default to the approved quantity from the request, with the
+head keying a value only when the exception in Table 16 applies and a reduced quantity or
+substitute is supplied. That is a screen behaviour, not a process or entity change.
