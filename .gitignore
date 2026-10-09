@@ -1,20 +1,43 @@
-# Google Workspace CLI credentials — never commit these
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.DS_Store
+.vs/
+
+# Local tools, backups, captures, and unpublished source documents
+.archive/
+.runtime/
+artifacts/
+tmp/
+output/
+docs/*.pdf
+DEMO-ACCOUNTS.md
+*.zip
+*.pem
+*.key
+*.p12
+*.pfx
+.aws/
+.codex/
+.agents/
+coverage/
+.playwright/
+playwright-report/
+test-results/
+
+# Workspace credentials and local agent/editor configuration
 client_secret*.json
+service-account*.json
 credentials.json
 credentials.enc
 token.json
 .gws/
-
-# Node
-node_modules/
-
-# Python
-__pycache__/
-*.pyc
-.venv/
-venv/
-
-# Editors / OS
-.DS_Store
-.idea/
+.claude/
 .vscode/
+.idea/

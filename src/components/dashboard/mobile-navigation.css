@@ -1,0 +1,16 @@
+.dashboard-mobile-navigation { overscroll-behavior-y: contain; }
+.dashboard-mobile-navigation[open] { animation: dashboard-navigation-enter .18s ease-out; }
+.dashboard-mobile-navigation::backdrop { background: #071c3c66; backdrop-filter: blur(2px); }
+.dashboard-mobile-navigation .lab-brand,
+.dashboard-mobile-navigation .admin-brand { padding-top: calc(max(8px, env(safe-area-inset-top)) + 44px); flex-shrink: 0; }
+.dashboard-mobile-navigation .lab-sidebar-bottom,
+.dashboard-mobile-navigation .admin-sidebar-bottom { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+.dashboard-mobile-navigation .lab-mobile-close,
+.dashboard-mobile-navigation .admin-mobile-close { top: max(8px, env(safe-area-inset-top)); width: 44px; height: 44px; }
+@keyframes dashboard-navigation-enter {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-mobile-navigation[open] { animation: none; }
+}

@@ -1,2 +1,103 @@
-# SOMADA
-Physics and Circuits Laboratory Management System
+# SOMADA Laboratory Management
+
+A working Sprint 1–3 prototype for NU Fairview's Physics and Circuits laboratories, using Next.js 16.3.6, React 19.3, TypeScript, and Tailwind CSS v4.
+
+## Run locally
+
+Use Node.js 24 and npm:
+
+```sh
+npm ci
+```
+
+Copy `.env.example` to `.env.local` and set a different strong password for each role. On Windows, use `Copy-Item .env.example .env.local`. Empty passwords disable the corresponding fixed login. Passwords are never supplied in the repository.
+
+```sh
+npm run dev -- --port 3213
+```
+
+Open http://localhost:3213. A production build can be run with:
+
+```sh
+npm run build
+npm start -- --port 3213
+```
+
+| Role | Sign-in ID | Private environment variable |
+| --- | --- | --- |
+| Head Laboratory | headlab@nu-fairview.edu.ph | DEMO_HEADLAB_PASSWORD |
+| Faculty | faculty@nu-fairview.edu.ph | DEMO_FACULTY_PASSWORD |
+| Class Representative | 2024-1031816 | DEMO_CLASSREP_PASSWORD |
+| Dean | dean@nu-fairview.edu.ph | DEMO_DEAN_PASSWORD |
+| Physics Staff | physics@nu-fairview.edu.ph | DEMO_PHYSICS_STAFF_PASSWORD |
+| Circuits Staff | circuits@nu-fairview.edu.ph | DEMO_CIRCUITS_STAFF_PASSWORD |
+
+Head Laboratory can create Faculty and Class Representative accounts. New passwords are generated on the server, displayed once for manual handover, and retained as salted password hashes. Account changes and sessions persist until the server restarts.
+
+## Project structure
+
+| Path | Responsibility |
+| --- | --- |
+| `src/app` | App Router pages, layouts, and HTTP API handlers |
+| `src/server` | Authentication, account seeds, inventory, requests, schedule, and operation stores; every module uses `server-only` |
+| `src/features` | Browser components, shared types, form validation, and presentation helpers |
+| `src/components` | Shared navigation, icons, dialogs, and dashboard styles |
+| `scripts` | Current source, workflow, security, and responsive checks |
+| `docs` | Coverage, cleanup record, and security configuration |
+| `public` | Public branding assets |
+
+API routes authenticate sessions, validate roles and laboratory ownership, reject cross-origin browser mutations, and return private responses with `Cache-Control: no-store`. Shared account and dialog styles load once from the dashboard layout. Transaction editors load when opened.
+
+Server source belongs in version control so the application can build. API URLs remain visible to the browser; secrets live in server environment variables. See [security configuration](docs/security.md).
+
+## Included workflows
+
+- Six role workspaces, profiles, logout, account creation/editing/deletion, inactive-account checks, and temporary credential handover.
+- Official timetable maintenance, room availability, Faculty and Class Representative requests, Faculty/Dean decisions, cancellation, rescheduling, and reservation history.
+- Live inventory quantities and overlapping resource holds, including named Additional Items that match existing inventory.
+- Issue equipment/materials from approved requests, record actual borrowers, and deduct stock once.
+- Return accounting for working, broken, lost, and consumed units; reusable equipment cannot be consumed.
+- Usage and outcome logs, student clearance and verified settlement, disposal with structured stock sources, daily tasks, and searchable activity notifications.
+- Responsive navigation and layouts for desktop, tablet, and phone.
+
+Sprint 4 chatbot, forecasts, and end-term reporting are excluded. See [sprint coverage](docs/sprint-coverage.md).
+
+## Walkthrough
+
+1. Sign in as Faculty and approve `PROTOTYPE-FACULTY-REVIEW` in Request Review.
+2. Sign in as Circuits Staff and issue `PROTOTYPE-APPROVED` from Reservation Requests.
+3. Process its return, recording one Breadboard returned and one broken; the Resistor Kit may be consumed.
+4. As Head Laboratory, create a clearance for an actual borrower, then record verified settlement.
+5. As Class Representative, inspect borrowing records, reservation history, and the assigned class's clearance outcome.
+
+`PROTOTYPE-RETURN-DEMO` starts with an ongoing borrowing slip so the return form is immediately available.
+
+## Prototype limits
+
+Records, password hashes, and sessions are held in one server process. Restarting resets them; this is not a persistent or distributed authentication/data service. The calendar uses March 7, 2026 as its reference date; transactions use the actual runtime clock. The fixed Class Representative walkthrough maps to timetable section `CPE22A`; managed representatives use their saved section. Clearance access never expands from a section selected in a request. Account assignment fixtures and timetable fixtures are demo datasets, without a connected university roster.
+
+Unlisted Additional Items require staff review and a matching inventory record before issue. Faculty/Class Representative home summaries retain their sample presentation. No database, email delivery, payment service, university identity provider, or external AI service is connected.
+
+## Verification
+
+```sh
+npm run typecheck
+npm run build
+npm run check:source
+```
+
+The source check rejects unreachable modules, checks server/browser imports, and scans current sources and built browser bundles for local passwords and common secret formats. This is a targeted check, not a guarantee that every possible secret format is detectable.
+
+Browser checks require Playwright and Chromium. Install local check tools without changing the application lockfile:
+
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+npm run check:prototype
+npm run check:security
+npm run check:responsive
+```
+
+`PLAYWRIGHT_MODULE` may point to another Playwright installation; `BROWSER_EXECUTABLE` may point to an installed browser. On Windows, an installed Brave browser is used when available; otherwise Playwright's Chromium is used. Checks read passwords from `.env.local` and launch isolated built servers on ports 3214, 3217, and 3216 respectively. `RESPONSIVE_URL` optionally checks an existing server's layouts.
+
+Reports and screenshots are generated under ignored `artifacts/` directories. The local cleanup archive is in ignored `.archive/`: original sources, retired scripts/screens/documents, and earlier captures remain available there. Neither folder is part of a GitHub export.
