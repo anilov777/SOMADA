@@ -34,6 +34,10 @@ npm start -- --port 3213
 
 Head Laboratory can create Faculty and Class Representative accounts. New passwords are generated on the server, displayed once for manual handover, and retained as salted password hashes. Account changes and sessions persist until the server restarts.
 
+## Deploy and share
+
+The [Render Blueprint](render.yaml) runs the full application from this private repository and supplies a public HTTPS link for reviewers. Follow the [deployment guide](docs/deployment.md) to connect the repository, set passwords privately, and share the link. The current prototype's data and sessions reset on server restart, including when a Free service sleeps.
+
 ## Project structure
 
 | Path | Responsibility |
@@ -84,9 +88,12 @@ Unlisted Additional Items require staff review and a matching inventory record b
 npm run typecheck
 npm run build
 npm run check:source
+npm run check:hosting
 ```
 
 The source check rejects unreachable modules, checks server/browser imports, and scans current sources and built browser bundles for local passwords and common secret formats. This is a targeted check, not a guarantee that every possible secret format is detectable.
+
+The hosting check reads the configured demo passwords and starts an isolated production server on port 3218. It checks Render/custom public origins, HTTPS proxy sign-in, Secure cookies, private API access, forged-origin rejection, and logout redirects. It does not require a hosting account or browser installation.
 
 Browser checks require Playwright and Chromium. Install local check tools without changing the application lockfile:
 

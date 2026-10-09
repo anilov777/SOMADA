@@ -1,0 +1,29 @@
+# One Node process runs the full app. Prototype records reset on restart.
+services:
+  - type: web
+    name: somada-laboratory
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm ci --include=dev --no-audit --no-fund && npm run build
+    startCommand: npm start -- --hostname 0.0.0.0
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24.21.0"
+      - key: NODE_ENV
+        value: production
+      - key: DEMO_DEAN_PASSWORD
+        sync: false
+      - key: DEMO_HEADLAB_PASSWORD
+        sync: false
+      - key: DEMO_FACULTY_PASSWORD
+        sync: false
+      - key: DEMO_CLASSREP_PASSWORD
+        sync: false
+      - key: DEMO_PHYSICS_STAFF_PASSWORD
+        sync: false
+      - key: DEMO_CIRCUITS_STAFF_PASSWORD
+        sync: false

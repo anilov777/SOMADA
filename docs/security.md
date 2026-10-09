@@ -14,4 +14,6 @@ Server-only means the implementation stays out of browser bundles. Source upload
 
 This application remains a single-process classroom prototype. It has no persistent database, distributed sessions, login throttling, password reset, or connected university identity provider. Those services need a separate production implementation before using real accounts or records.
 
-Run `npm run build`, `npm run check:source`, and `npm run check:security` after security-related changes. The regression check uses an isolated server and covers reserved identities, session roles, ownership after login edits, reused logins, inactive accounts, role restrictions, private response caching, mutation origins, and transaction integrity.
+For deployment behind an HTTPS proxy, the server uses `APP_ORIGIN`, or Render's automatic `RENDER_EXTERNAL_URL`, as the trusted public origin. It uses this for mutation checks, Secure cookies, and logout redirects. Untrusted forwarded headers cannot add permitted origins. Without a configured origin, local development uses the incoming Next.js request origin.
+
+Run `npm run build`, `npm run check:source`, `npm run check:security`, and `npm run check:hosting` after security-related changes. The regression checks use isolated servers and cover reserved identities, session roles, ownership after login edits, reused logins, inactive accounts, role restrictions, private response caching, mutation origins, transaction integrity, and HTTPS proxy deployment.

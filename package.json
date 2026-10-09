@@ -23,6 +23,7 @@
     "typecheck": "tsc --noEmit",
     "check:source": "node scripts/check-source.cjs",
     "check:security": "node scripts/check-security.cjs",
+    "check:hosting": "node scripts/check-hosting.cjs",
     "check:prototype": "node scripts/check-prototype.cjs",
     "check:responsive": "node scripts/check-responsive.cjs"
   }

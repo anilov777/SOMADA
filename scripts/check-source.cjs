@@ -44,7 +44,7 @@ for (const file of files.filter(file => /^["']use client["']/m.test(file.text)))
 const envFile = path.join(root, '.env.local');
 const privateValues = fs.existsSync(envFile) ? fs.readFileSync(envFile, 'utf8').split(/\r?\n/).filter(line => !line.startsWith('#') && line.includes('=')).map(line => line.slice(line.indexOf('=') + 1).trim()).filter(value => value.length >= 8) : [];
 const sensitivePattern = /(?:-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|sk-(?:proj-)?[A-Za-z0-9_-]{30,})/;
-const candidates = [...files.map(file => file.fileName), ...fs.readdirSync(path.join(root, 'scripts')).map(name => path.join(root, 'scripts', name)), path.join(root, 'README.md'), path.join(root, '.env.example')];
+const candidates = [...files.map(file => file.fileName), ...fs.readdirSync(path.join(root, 'scripts')).map(name => path.join(root, 'scripts', name)), ...fs.readdirSync(path.join(root, 'docs')).filter(name => name.endsWith('.md')).map(name => path.join(root, 'docs', name)), path.join(root, 'README.md'), path.join(root, '.env.example'), path.join(root, 'render.yaml')];
 for (const candidate of candidates) {
   const text = fs.readFileSync(candidate, 'utf8');
   assert.equal(privateValues.some(value => text.includes(value)) || sensitivePattern.test(text), false, `Possible private value in ${relative(candidate)}; inspect locally.`);

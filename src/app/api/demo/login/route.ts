@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { jsonResponse, mutationOriginError } from "@/server/api";
+import { applicationOrigin, jsonResponse, mutationOriginError } from "@/server/api";
 import { authenticateDemo, createDemoSession, deleteDemoSession, DEMO_SESSION_COOKIE, DEMO_SESSION_SECONDS } from "@/server/auth/session";
 export async function POST(request: NextRequest) {
     const originError = mutationOriginError(request);
@@ -23,6 +23,6 @@ export async function POST(request: NextRequest) {
         return jsonResponse({ error: "Incorrect Account ID or password." }, { status: 401, headers: { "Cache-Control": "no-store" } });
     deleteDemoSession(request.cookies.get(DEMO_SESSION_COOKIE)?.value);
     const response = jsonResponse({ redirectTo: user.dashboardPath }, { headers: { "Cache-Control": "no-store" } });
-    response.cookies.set(DEMO_SESSION_COOKIE, createDemoSession(user), { httpOnly: true, sameSite: "lax", secure: request.nextUrl.protocol === "https:", path: "/", maxAge: DEMO_SESSION_SECONDS });
+    response.cookies.set(DEMO_SESSION_COOKIE, createDemoSession(user), { httpOnly: true, sameSite: "lax", secure: applicationOrigin(request).startsWith("https://"), path: "/", maxAge: DEMO_SESSION_SECONDS });
     return response;
 }
