@@ -15,6 +15,14 @@ The draw.io copy contains 51 pages. It includes a main sequence for each of the 
 
 The ten legacy sequence pages without the `Updated Sequence` prefix are excluded from the revised copy. The paper's figure section includes the revised diagrams and all 20 activity and detail sequences.
 
+All nine existing activity pages were revised, as well as the sequences. The revised activity diagrams appear as Figures 12–20 in the paper.
+
+## Sequence style
+
+The October 12 follow-up simplifies all 25 sequence pages, including the five overviews. Aligned rectangular participant boxes use vertical lifelines and straight horizontal message arrows. Requests are solid and responses dashed. Internal checks appear as short notes; bent self-call arrows and activation bars are removed. Every connector is horizontal or vertical, with no curves or routing points.
+
+The 186 interaction steps from the previous revision remain represented by 154 message arrows and 32 internal notes. The paper's sequence section now uses 28 figure parts instead of 35. The nine revised activity diagrams and all other non-sequence pages are unchanged in this follow-up.
+
 ## Source alignment
 
 - Use the full actor names and consistent reservation, inventory, borrowing, clearance and reporting terms.
@@ -29,7 +37,7 @@ The ten legacy sequence pages without the `Updated Sequence` prefix are excluded
 
 The uploaded draw.io file was downloaded again and matched the checked local file byte for byte. Its page IDs and references were validated, with sequences covering all nine activity pages.
 
-The native paper contains 17 tables and 97 figure images with matching captions, including the two introductory figures. Continued diagrams repeat the appropriate headings and context. PDF review checked every image's margins and matching caption, with no remaining figure placeholders.
+The native paper contains 17 tables and 90 figure images with matching captions, including the two introductory figures. Continued diagrams repeat the appropriate headings and context. PDF review checked every image's margins and matching caption, with no remaining figure placeholders. Native readback also confirmed that text and figures outside the sequence section were preserved.
 
 The copied document retains its native table of contents. It needs a **Refresh** in Google Docs after the heading and pagination changes; browser automation was unavailable because its sandbox helper failed to start. Select the contents list and click its refresh button before final submission.
 
