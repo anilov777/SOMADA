@@ -11,15 +11,15 @@ The original files were preserved. The copies retain the paper's native tables, 
 
 ## Coverage
 
-The draw.io copy contains 51 pages. It includes a main sequence for each of the nine activity pages: login, account management, reservations, availability, approvals, laboratory questions, equipment borrowing and returns, laboratory administration, and the alternative equipment activity. Eleven detail sequences expand the longer interactions. Five updated overview sequences provide references to those interactions.
+The draw.io copy contains 46 pages. It includes a main sequence for each of the nine activity pages: login, account management, reservations, availability, approvals, laboratory questions, equipment borrowing and returns, laboratory administration, and the alternative equipment activity. Eleven detail sequences expand the longer interactions.
 
-The ten legacy sequence pages without the `Updated Sequence` prefix are excluded from the revised copy. The paper's figure section includes the revised diagrams and all 20 activity and detail sequences.
+All 15 older sequence pages are excluded from the revised copy: ten legacy sequences and five numbered overview sequences. Only the 20 current `Updated Sequence ACT` pages remain. The paper already includes only those current activity and detail sequences, so removing the older draw.io pages does not change its figures.
 
 All nine existing activity pages were revised, as well as the sequences. The revised activity diagrams appear as Figures 12–20 in the paper.
 
 ## Sequence style
 
-The October 12 follow-up simplifies all 25 sequence pages, including the five overviews. Aligned rectangular participant boxes use vertical lifelines and straight horizontal message arrows. Requests are solid and responses dashed. Internal checks appear as short notes; bent self-call arrows and activation bars are removed. Every connector is horizontal or vertical, with no curves or routing points.
+The 20 current sequence pages use aligned rectangular participant boxes, vertical lifelines and straight horizontal message arrows. Requests are solid and responses dashed. Internal checks appear as short notes; bent self-call arrows and activation bars are removed. Every connector is horizontal or vertical, with no curves or routing points.
 
 The 186 interaction steps from the previous revision remain represented by 154 message arrows and 32 internal notes. The paper's sequence section now uses 28 figure parts instead of 35. The nine revised activity diagrams and all other non-sequence pages are unchanged in this follow-up.
 
