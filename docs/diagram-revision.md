@@ -9,13 +9,15 @@ Revised October 12, 2026 against the paper and the Sprint 1–3 prototype at com
 
 The original files were preserved. The copies retain the paper's native tables, headings, page settings and academic styling, and the diagrams' editable black-and-white shapes.
 
-Every draw.io tab now begins with `UPDATED -` followed by the diagram type and topic. For example, `UPDATED - Activity 1 - Log In` pairs with `UPDATED - Sequence 1 - Log In`. All 46 tabs contain revised diagrams. Print-layout copies explicitly say `(Print Layout)`, and the split swimlane pages say `(Part 1)` and `(Part 2)`. Renaming the tabs preserves their page IDs, order, links and diagram content.
+The 28 primary draw.io tabs begin with `MAIN -`, including the use case, context, Level 1 DFD, six separate Level 2 process diagrams, full swimlane, ERD, deployment, eight activities and their eight matching sequences. For example, `MAIN - Activity 1 - Log In` pairs with `MAIN - Sequence 1 - Log In`.
+
+Supporting tabs begin with `DETAIL -` for the eleven detail sequences, `LAYOUT -` for five combined or print layouts, and `ALTERNATIVE -` for the alternative equipment activity and its matching sequence. All 46 tabs contain revised diagrams. Print-layout copies explicitly say `(Print Layout)`, and the split swimlane pages say `(Part 1)` and `(Part 2)`. Renaming the tabs preserves their page IDs, order, links and diagram content.
 
 ## Coverage
 
-The draw.io copy contains 46 pages. It includes a main sequence for each of the nine activity pages: login, account management, reservations, availability, approvals, laboratory questions, equipment borrowing and returns, laboratory administration, and the alternative equipment activity. Eleven detail sequences expand the longer interactions.
+The draw.io copy contains 46 pages. It includes a sequence for each of the nine activity pages: login, account management, reservations, availability, approvals, laboratory questions, equipment borrowing and returns, laboratory administration, and the alternative equipment activity. Eleven detail sequences expand the longer interactions.
 
-All 15 older sequence pages are excluded from the revised copy: ten legacy sequences and five numbered overview sequences. Only the 20 current `UPDATED - Sequence` pages remain. The paper already includes only those current activity and detail sequences, so removing the older draw.io pages does not change its figures.
+All 15 older sequence pages are excluded from the revised copy: ten legacy sequences and five numbered overview sequences. Only the 20 current sequence pages remain: eight `MAIN`, eleven `DETAIL` and one `ALTERNATIVE`. The paper already includes only those current activity and detail sequences, so removing the older draw.io pages does not change its figures.
 
 All nine existing activity pages were revised, as well as the sequences. The revised activity diagrams appear as Figures 12–20 in the paper.
 
