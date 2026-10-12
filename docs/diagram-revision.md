@@ -47,7 +47,7 @@ The existing Product Backlog, User Stories, Sprint and Acceptance Criteria label
 
 The methodology was prepared with reference to the official [Agile principles](https://agilemanifesto.org/principles.html) and Agile Alliance explanations of [iterative development](https://agilealliance.org/glossary/iterative-development/) and [incremental development](https://agilealliance.org/glossary/incremental-development/). The figure is an original adaptation for this project.
 
-The 4 → 5 → 6 → 4 loop now uses thinner horizontal and vertical segments with open arrowheads, following the activity diagrams' `orthogonalEdgeStyle`, `endArrow=open` and `endFill=0` format. Each arrowhead stops short of its target box, so box borders cannot cover its tip. The figure's labels, colors, dimensions and surrounding paragraph styles are preserved.
+The 4 → 5 → 6 → 4 loop now uses thinner horizontal and vertical segments with open arrowheads, following the activity diagrams' `orthogonalEdgeStyle`, `endArrow=open` and `endFill=0` format. Each arrowhead stops short of its target box, so box borders cannot cover its tip. All figure borders, connectors, arrowheads and text are now black (`#000000`). The figure's labels, positions, dimensions, background fills and surrounding paragraph styles are preserved.
 
 ## Verification and handover
 
