@@ -39,13 +39,15 @@ The 186 interaction steps from the previous revision remain represented by 154 m
 
 ## Agile methodology
 
-Figure 1 and the methodology on pages 8–11 now describe a project-specific Agile Methodology. The authors' illustration follows the planning, repeated development and feedback structure of the earlier figure. Its seven steps are Understand Needs, List System Features, Plan the Next Cycle, Design and Build, Test and Correct, Review with Users, and Update the Plan. It includes a brief team progress check, a working version and a feedback path to the feature list.
+Figure 1 on page 8 introduces a project-specific Agile Methodology. The authors' illustration follows the planning, repeated development and feedback structure of the earlier figure. Its seven steps are Understand Needs, List System Features, Plan the Next Cycle, Design and Build, Test and Correct, Review with Users, and Update the Plan. It includes a brief team progress check, a working version and a feedback path to the feature list.
 
-The descriptions explain each step's work and result, retain the three academic terms and map the four Development Cycles to Table 1's existing feature assignments. Planned user review is described as future work. The current-status paragraph preserves the planned Sprint 4 features and the prototype's unimplemented two-day advance requirement.
+The descriptions explain each step's work and result and retain the three academic terms. The user removed the four Development Cycle feature descriptions so that the feature assignments can be presented later as Sprints in the Product Backlog section. Planned user review is described as future work. The current-status paragraph preserves the planned Sprint 4 features and the prototype's unimplemented two-day advance requirement.
 
-At the user's request, the existing Product Backlog, User Stories, Sprint and Acceptance Criteria labels remain. A plain-language paragraph explains them, including that a Sprint means one Development Cycle. All 1,463 paragraphs outside the replaced methodology retain their previous text, and the other 89 figure images match the previous PDF by pixel hash. The draw.io file remains the verified 46-tab version linked above.
+The existing Product Backlog, User Stories, Sprint and Acceptance Criteria labels remain. The Figure 1 follow-up preserves the user's current native document body, including all text and formatting, apart from the replaced image ID. The other 89 figure images match the PDF taken immediately before this correction by pixel hash. The draw.io file remains the verified 46-tab version linked above.
 
-The paper cites the official [Agile principles](https://agilemanifesto.org/principles.html) and Agile Alliance explanations of [iterative development](https://agilealliance.org/glossary/iterative-development/) and [incremental development](https://agilealliance.org/glossary/incremental-development/). The figure is an original adaptation for this project.
+The methodology was prepared with reference to the official [Agile principles](https://agilemanifesto.org/principles.html) and Agile Alliance explanations of [iterative development](https://agilealliance.org/glossary/iterative-development/) and [incremental development](https://agilealliance.org/glossary/incremental-development/). The figure is an original adaptation for this project.
+
+The 4 → 5 → 6 → 4 loop now uses thinner horizontal and vertical segments with open arrowheads, following the activity diagrams' `orthogonalEdgeStyle`, `endArrow=open` and `endFill=0` format. Each arrowhead stops short of its target box, so box borders cannot cover its tip. The figure's labels, colors, dimensions and surrounding paragraph styles are preserved.
 
 ## Verification and handover
 
@@ -53,6 +55,6 @@ The uploaded draw.io file was downloaded again and matched the checked local fil
 
 The native paper contains 17 tables and 90 figure images with matching captions, including the two introductory figures. Continued diagrams repeat the appropriate headings and context. PDF review checked every image's margins and matching caption, with no remaining figure placeholders. Native readback also confirmed that text and figures outside the sequence section were preserved.
 
-The copied document retains its native table of contents. Its 24 entries were synchronized through the Docs API with the existing headings and the final PDF's page numbers, and ten obsolete entries were removed. Heading links remain valid. An explicit page break before Project Context preserves its original placement on page 3 after the contents list was shortened. The final export contains 136 pages; visual review checked the methodology, its figure and the contents page.
+The copied document retains its native table of contents. During the earlier methodology revision, its 24 entries were synchronized through the Docs API and ten obsolete entries were removed. An explicit page break before Project Context preserves its original placement on page 3 after the contents list was shortened. The latest figure correction preserves the user's current 135-page layout and all PDF text. Visual review confirms that the three loop arrowheads are unobstructed in the paper, and every figure remains within the page margins.
 
 Local renderers, source snapshots, generated figures and PDF previews remain in ignored folders. This documentation update does not change application behavior.
