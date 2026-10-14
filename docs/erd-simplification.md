@@ -1,78 +1,66 @@
 # Simplified proposed ERD — Sprints 1-3
 
-Revised October 15, 2026 in the existing [MAIN - ERD - Proposed Database](https://app.diagrams.net/#G1_tkk8Hjre-QkEIqz7UFSlidJl18cXNfh#%7B%22pageId%22%3A%22somada-erd-proposed-20261013%22%7D) tab. The model now has **18 tables, 150 editable fields and 36 relationships**, reduced from 31, 200 and 60. Values and illustrative examples appear directly under the relevant field names.
+Updated October 15, 2026 in the existing [MAIN - ERD - Proposed Database](https://app.diagrams.net/#G1_tkk8Hjre-QkEIqz7UFSlidJl18cXNfh#%7B%22pageId%22%3A%22somada-erd-proposed-20261013%22%7D) tab. The current model has **19 tables, 153 editable typed fields and 37 relationships**. Field labels show SQL data types rather than example values. Only **PK** and **FK** key labels are displayed.
 
-## Consolidation
+## Data types
 
-| Previous tables | Replacement |
+| Fields | Type displayed |
 | --- | --- |
-| `user_role`, `department` | Role and optional department fields on `user_accounts` |
-| `section` | Section text on students/classes, with a section snapshot on the slip |
-| `laboratory_type` | Physics/Circuits values on accounts, rooms, classes, inventory and tasks |
-| `item_categories` | Editable category text on inventory |
-| `subjects` | Subject code/name on class assignments |
-| `faculty`, `laboratory_staff`, `class_representative` | One account table with role-specific optional department, laboratory, unique student link and class link |
-| `laboratory_usage_logs`, `laboratory_usage_items` | Read-only completed-usage view over existing slips, items, reservations, rooms, classes and terms |
-| `approved_laboratory_information`, `chat_history` | Removed: planned Sprint 4 |
+| Primary keys and foreign keys | `(INT)` |
+| Quantities, stock, version, term number and weekday | `(INT)` |
+| Names, account identifiers, student numbers, roles, departments, sections, categories, statuses and other short text | `(VARCHAR)` |
+| Descriptions, notes, remarks, history details, image content and task activity | `(TEXT)` |
+| Calendar dates and schedule validity boundaries | `(DATE)` |
+| Start/end clock times | `(TIME)` |
+| Creation, update, issue, return, decision, settlement and completion timestamps | `(DATETIME)` |
+| Faculty unavailable flag | `(BOOLEAN)` |
 
-No forecast or end-term-report tables are included; the previous model had no standalone tables for them. Terms retain academic-year identity and start/end dates. Classes remain separate from timetable blocks because a class can have multiple blocks and is referenced by representatives and reservations. Students remain independent of logins.
+Every foreign key uses the same type as its referenced primary key. Parenthesized types are conceptual ERD annotations; the diagram does not introduce a database migration. Optionality is retained in the design metadata and record rules, without appending extra labels to the field rows.
 
-## Retained tables
+## Main tables and data stores
 
-| Function | Tables |
-| --- | --- |
-| Accounts and students | `user_accounts`, `students` |
-| Classes and scheduling | `term`, `rooms`, `class_assignments`, `laboratory_schedule` |
-| Inventory | `inventory` |
-| Reservations and review | `reservations`, `reservation_items`, `reservation_students`, `approvals`, `reservation_history` |
-| Issue and return | `borrowing_slip_records`, `borrowing_equipment`, `borrowing_student` |
-| Follow-up work | `clearance_records`, `disposal_records`, `daily_task_records` |
+| DFD data store | Matching main table | Supporting tables |
+| --- | --- | --- |
+| D1 User Accounts | `user_accounts` | `students` provides a representative's student identity |
+| D2 Reservation & Approval Records | `reservations` | `reservation_items`, `reservation_students`, `reservation_history` |
+| Approvals, kept separate from Reservations | `approvals` | Links to `reservations`; no new DFD store number is invented |
+| D3 Laboratory Schedule | `laboratory_schedule` | `rooms`, `class_assignments`, `term` |
+| D4 Equipment Inventory | `inventory` | Laboratory/category are fields |
+| D5 Borrowing Slip Records | `borrowing_slip_records` | `borrowing_equipment`, `borrowing_student` |
+| D6 Clearance Records | `clearance_records` | References actual borrowed item/student |
+| D10 Disposal Records | `disposal_records` | References inventory and an optional broken-return item |
+| D11 Laboratory Usage Logs | `laboratory_usage_logs` | References one completed borrowing slip and reuses its existing item rows |
 
-Items and students remain separate rows so one transaction can hold several of each. Requested items/participants remain distinct from actual issued items/borrowers. Approvals and history keep their own reviewers, versions and timestamps.
+The eight in-scope numbered stores are identified directly in their main table headers. Reservations and Approvals deliberately remain separate. `daily_task_records` remains an additional Sprint 1-3 table; the supplied DFDs have no D7/Daily Tasks store, so the ERD does not invent a D7 label. D8 Knowledge Base and D9 Chat Interaction History remain excluded as Sprint 4.
 
-## Values shown
+## Consolidation retained
 
-| Fields | Values/examples |
-| --- | --- |
-| Role | `headlab`, `faculty`, `classrep`, `dean`, `physics-staff`, `circuits-staff` |
-| Account/schedule status | Active, Inactive |
-| Department | Electrical Engineering, Electronics Engineering, Information Technology, Computer Science |
-| Laboratory | Physics, Circuits |
-| Academic year/term | Example 2026-2027; 1, 2, 3 |
-| Section/subject | Examples CPE13A, CPE22A, ENPHYS1L, Physics 1 |
-| Category/unit | Examples Measurement Tools, pcs; editable text |
-| Item type/condition | Equipment, Material; Usable, Maintenance |
-| Schedule block/weekday | Laboratory, Lecture, Blocked; Monday-Saturday |
-| Request type | Faculty, Group, Student Only |
-| Activity/schedule type | Laboratory Activity, Non-Laboratory Activity; On-Schedule, Out-of-Schedule |
-| Reservation status | Pending Faculty Approval, Pending Dean Approval, Awaiting Reservation, Approved, Rejected, Cancelled, Ongoing, Completed |
-| Faculty unavailable | true, false |
-| Decision/history action | Approved, Rejected; Created, Rescheduled, Cancelled |
-| Slip status | Ongoing, Completed |
-| Clearance reason/status | Broken, Lost; Open, Cleared, Replaced |
-| Waste/task | Hazardous, Non-Hazardous; Pending, Completed |
+Role and department belong to accounts. Section is text on students/classes, and the slip retains its section snapshot. Laboratory is a field on accounts, rooms, classes, inventory and tasks. Category is text on inventory; subject code/name are fields on classes. Faculty, staff and representative profiles share the account table with role-specific optional fields.
 
-Examples do not constrain editable text. Labels describe the proposed database domains without changing the application's stored strings. Blocked/Inactive schedule cases are proposed fields; the prototype currently manages active laboratory timetable blocks.
+Terms retain their identity and start/end dates. Classes remain distinct from timetable blocks because one class may have several blocks and is referenced by representatives/reservations. Students remain independent of login accounts. Detail rows allow multiple items/students without repeated columns or lists in a single field.
 
-## Relational rules
+## Usage log restored to match D11
 
-- Faculty uses department/laboratory, staff uses laboratory, and representatives use student/class links. Other roles leave those fields blank. Enforce appropriate roles for faculty/reviewer references and a matching student section for representatives.
-- The reservation's redundant `term_id` is removed; derive term through its class. Linked schedules must match class, room and term, and room/class laboratories must agree. Historical classes and terms remain available to completed records.
-- Reservation participants are unique per reservation/student pair. Their duplicate name/number snapshots are removed; student identity remains linked. Actual borrower name/number snapshots remain on the slip's borrower rows.
-- The optional `borrowing_student.participant_id` is removed. Actual borrowers may differ from requested participants and are unique per slip/student pair.
-- Approvals belong to the assigned reviewer and reservation version. Rescheduling increments the version and invalidates prior approval for the new version. On-schedule faculty laboratory activity is auto-approved; other requests retain faculty/dean routing.
-- A slip is unique to its reservation. Issued rows must match that reservation's requested items and inventory. At completion, issued equals returned plus broken plus lost plus consumed. Equipment cannot be consumed.
-- Clearance links the actual item and student from the same completed slip, within its remaining broken/lost quantity. Its redundant `borrowing_slip_id` is removed and derived through those links; enforce matching slips.
-- Disposal retains inventory and an optional broken-return item link, which must identify the same inventory item. Physical/broken stock cannot be disposed twice; lost stock is not disposable.
+`laboratory_usage_logs` contains only `usage_id (INT)` as PK, `borrowing_slip_id (INT)` as FK, and `completed_at (DATETIME)`. Each completed slip has at most one usage log, created on completion. Its relationship is one slip to zero-or-one log; repeated returns cannot create a second log.
 
-## Derived usage
+The existing slip/reservation/room/class/term relationships supply date, booked time, laboratory, room, subject and term. Existing `borrowing_equipment` rows supply issued/returned/broken/lost/consumed quantities and item snapshots. No separate `laboratory_usage_items` table duplicates those rows. Count logs before joining item rows to avoid inflating session totals. Daily tasks remain separate from completed usage.
 
-The session view returns one row per Completed slip, linked to reservation date/time, room, class, subject and term. Issue/return timestamps and requester/section snapshots remain on the slip. An item view returns its issued item rows and their quantities and issue-time names/types/units. Count sessions before joining items to prevent multiple items inflating session totals. Quantity used means issued quantity for a completed slip; consumed quantity remains separate. Repeated returns cannot create another usage record.
+## Record rules
 
-Current available stock comes from inventory. Historical available-stock snapshots and separate immutable usage snapshots are outside this simpler Sprint 1-3 design. Daily tasks remain independent records.
+- Faculty uses department/laboratory, staff uses laboratory, and representatives use student/class links. References must have the appropriate role, and representative student/class sections must agree.
+- Reservations derive term through class. A linked schedule must match class, room and term; room/class laboratories must agree. Historical classes and terms remain available.
+- Requested participants are identified per reservation/student pair. Actual borrowers may differ and are identified per slip/student pair, with issue-time name/number snapshots.
+- Approvals refer to the assigned reviewer and reservation version. Rescheduling increments the version and invalidates prior approval for the new version. On-schedule faculty laboratory activity retains automatic approval; other requests retain faculty/dean routing.
+- One slip belongs to one reservation. Issued rows must match that reservation's requested items and inventory. At completion, issued equals returned plus broken plus lost plus consumed; equipment cannot be consumed.
+- Clearance links an item and student from the same completed slip, within its remaining broken/lost quantity. Derive the slip through those links and enforce agreement.
+- Disposal's optional broken-return item must match its inventory reference. Physical/broken stock cannot be disposed twice; lost stock is not disposable.
 
 ## Verification and scope
 
-The same 42 page IDs, names and order are retained. The other 41 pages match their original raw XML byte for byte. Validation confirms 18 native table containers, 150 editable rows, 36 valid PK-FK connectors, unique IDs, fitting labels, no table overlaps and orthogonal routes avoiding table interiors. Official draw.io Desktop renders were reviewed at full-page and detail scales. The uploaded file was downloaded again and matched the validated local file byte for byte (SHA-256 `47902f722ad244d3d51802f7fd5436a085f908aad114ccf5108c91c5b60d9819`). Sources, generator/router, validation output and previews remain in ignored `artifacts/erd-simplification-20261015/`.
+The same 42 page IDs, names and order are retained; the other 41 pages match the latest downloaded source byte for byte. The user's removed notes remain removed, and existing table positions and relationship cardinalities are preserved. The obsolete usage-view note is removed when restoring the D11 table.
 
-Only the linked file's proposed ERD tab and repository documentation are updated. The earlier source file, other diagrams, paper and application behavior retain their contents. This proposes a database; it does not migrate the prototype's in-memory stores. See [DFD correspondence](erd-dfd-correspondence.md) for wider-scope DFD labels.
+Validation confirms 19 native tables, 153 individually editable typed rows, 37 valid PK-FK connectors, matching key types, correct store headers, fitting labels, no table overlaps and locally routed orthogonal connectors avoiding table interiors. Official draw.io Desktop renders were inspected at full-page and detail scales. Snapshots, generators, routing and validation evidence remain in ignored `artifacts/erd-types-20261015/`.
+
+Only the linked proposed ERD and repository documentation are updated. Application behavior, the paper and other diagram pages retain their contents. See [DFD correspondence](erd-dfd-correspondence.md) for remaining DFD scope differences.
+
+The uploaded file was downloaded again and matched the validated local file byte for byte (SHA-256 `cc9dbf23c0582e4a5c94f8da9c3e6dffd3f197ef3cb441d7fd4bc4080f5ef708`).

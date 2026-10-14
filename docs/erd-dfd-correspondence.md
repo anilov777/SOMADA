@@ -1,35 +1,31 @@
 # ERD and DFD data-store correspondence
 
-Updated October 15, 2026 for the [simplified proposed ERD](https://app.diagrams.net/#G1_tkk8Hjre-QkEIqz7UFSlidJl18cXNfh#%7B%22pageId%22%3A%22somada-erd-proposed-20261013%22%7D): **18 tables, 150 fields and 36 relationships**. See [simplification details](erd-simplification.md).
+Updated October 15, 2026 for the [proposed ERD](https://app.diagrams.net/#G1_tkk8Hjre-QkEIqz7UFSlidJl18cXNfh#%7B%22pageId%22%3A%22somada-erd-proposed-20261013%22%7D): **19 tables, 153 typed fields and 37 PK-FK relationships**. Each in-scope numbered DFD store has a matching main table, with necessary detail/reference tables. Reservations and Approvals remain separate at the user's request. See [design details](erd-simplification.md).
 
-A DFD store is a logical collection; it can map to a table, several detail tables or a view. Table and store counts need not match.
+| Supplied DFD store | Matching main ERD table | Supporting records |
+| --- | --- | --- |
+| D1 User Accounts | `user_accounts` | `students` supplies the representative's student identity |
+| D2 Reservation & Approval Records | `reservations` | `reservation_items`, `reservation_students`, `reservation_history`; approval decisions are in separate `approvals` |
+| D3 Laboratory Schedule | `laboratory_schedule` | `rooms`, `class_assignments`, `term` |
+| D4 Equipment Inventory | `inventory` | Laboratory/category are fields |
+| D5 Borrowing Slip Records | `borrowing_slip_records` | `borrowing_equipment`, `borrowing_student` |
+| D6 Clearance Records | `clearance_records` | Links to the actual borrowed item/student |
+| D8 Knowledge Base | Excluded | Sprint 4 |
+| D9 Chat Interaction History | Excluded | Sprint 4 |
+| D10 Disposal Records | `disposal_records` | Inventory and optional broken-return link |
+| D11 Laboratory Usage Logs | `laboratory_usage_logs` | One completed-slip reference and completion timestamp; item details reuse borrowing rows |
+| No D7/Daily Task store appears | `daily_task_records` retained in Sprint 1-3 scope | No D7 number is invented |
 
-| Supplied DFD store | Simplified ERD representation |
-| --- | --- |
-| D1 User Accounts | `user_accounts`, with role-specific fields; optional representative identity from `students` |
-| D2 Reservation & Approval Records | `reservations`, `reservation_items`, `reservation_students`, `reservation_history`, `approvals` |
-| D3 Laboratory Schedule | `laboratory_schedule`, `class_assignments`, `rooms`, `term` |
-| D4 Equipment Inventory | `inventory`, with laboratory/category values |
-| D5 Borrowing Slip Records | `borrowing_slip_records`, `borrowing_equipment`, `borrowing_student` |
-| D6 Clearance Records | `clearance_records` linked to actual borrowed item/student |
-| D8 Knowledge Base | Excluded: Sprint 4 |
-| D9 Chat Interaction History | Excluded: Sprint 4 |
-| D10 Disposal Records | `disposal_records` |
-| D11 Laboratory Usage Logs | Read-only view of completed slips, issued items, reservations, rooms, classes and terms |
-| No D7 store appears | `daily_task_records` remains in Sprint 1-3 scope |
+D1, D2, D3, D4, D5, D6, D10 and D11 appear directly in their matching main table headers. The `approvals` table remains independent of `reservations` and links by FK; it is not assigned an invented D12 number. The supplied DFDs still combine these records under D2, which is the deliberate exception to direct main-table correspondence.
 
-The 18 tables include the shared student, room, class and term records. Role, department, section, laboratory and category are fields; subject details belong to classes. Item/student detail rows preserve multiple items/people per transaction, and requests remain distinct from actual issue/return records.
+## Remaining DFD scope differences
 
-## Remaining DFD alignment
+Daily Tasks belong to backlog item 15, but the supplied DFDs have no corresponding store or flows. The ERD retains their separate table. D8/D9 and chatbot flows remain on the other diagram pages, which retain their wider system scope; those pages are preserved by this ERD-only revision. A future strictly Sprint 1-3 DFD revision can reconcile these labels and flows together.
 
-The DFDs still combine Reservations and Approvals under D2. Separate ERD tables remain compatible with that logical collection; no D12 was introduced. Daily Tasks remain in backlog item 15, but the supplied DFDs have no D7 or Daily Task flows. They would need that store and its process flows in a complete Sprint 1-3 revision.
+## Revision and verification
 
-D8/D9 and chatbot flows remain on other diagram pages, which retain their prior wider system scope. This ERD-only revision preserves those pages. A strictly Sprint 1-3 DFD would remove those processes/stores/flows consistently in a separate revision. D11 remains a logical completed-usage collection, derived through a view in the simplified model.
+The original 31-table page was transferred on October 14 as tab 42. The first October 15 simplification reduced it to 18 tables and treated D11 as a view. The user's clarification replaces sample values with SQL types, limits key labels to PK/FK and requests a matching main table for each store. Restoring the minimal D11 log yields the current 19-table model without restoring duplicate usage-item records.
 
-## Transfer and validation
+The same tab name, ID and position are retained. All 41 other pages match the latest downloaded source byte for byte. Recent user note removals, table positions and existing relationship cardinalities are preserved. Type labels, FK type consistency, main-table mappings, editable rows, references, spacing and connector routes are validated; official draw.io Desktop renders were visually reviewed. Evidence remains in ignored `artifacts/erd-types-20261015/`.
 
-The original 31-table page was copied on October 14 from the [source file](https://drive.google.com/file/d/1gZt00Fr8-utGbHrIezh5zgu6ogWSw7Zj/view?usp=drivesdk) into the existing diagrams as tab 42. Its downloaded transfer matched SHA-256 `fea9b0acf94a209c41f7974750d992165ceda38c8aa59763729c3f99728256e0`.
-
-The October 15 simplification replaces only that tab, retaining its name, ID and position. The other 41 pages match the original raw XML byte for byte. Validation covers native editable rows, IDs, parent/PK-FK references, label fit, spacing and locally routed orthogonal connectors. Official draw.io Desktop renders were visually reviewed. Snapshots, tools and validation evidence remain in ignored `artifacts/erd-simplification-20261015/`.
-
-This is a proposed relational design. The prototype's in-memory stores, paper, other diagram pages and earlier source file are unchanged.
+This is a proposed relational design. No application migration, paper edit or other diagram-page update is included.
