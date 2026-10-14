@@ -1,6 +1,6 @@
 # Paper and diagram revision
 
-Revised October 13, 2026 against the paper and the Sprint 1–3 prototype at commit `6640e14`.
+Revised October 14, 2026 against the paper and the Sprint 1–3 prototype at commit `6640e14`.
 
 ## Editable copies
 
@@ -23,9 +23,17 @@ All nine existing activity pages were revised, as well as the sequences. The rev
 
 ## Sequence style
 
-The 20 current sequence pages use aligned rectangular participant boxes, vertical lifelines and straight horizontal message arrows. Requests are solid and responses dashed. Internal checks appear as short notes; bent self-call arrows and activation bars are removed. Every connector is horizontal or vertical, with no curves or routing points.
+The 20 current sequence pages use aligned rectangular participant boxes, vertical lifelines and horizontal messages between participants. Requests are solid and responses dashed. Following the October 14 notation update, the six main pages containing messages use system and database activation bars. Their internal processing boxes are replaced by labeled self-messages with nested activations. Self-messages use horizontal and vertical segments without curves. The two main reference-only overviews retain their `ref` frames, and the twelve detail and alternative sequences retain their earlier note-based presentation.
 
-The 186 interaction steps from the previous revision remain represented by 154 message arrows and 32 internal notes. The paper's sequence section now uses 28 figure parts instead of 35. The nine revised activity diagrams and all other non-sequence pages are unchanged in this follow-up.
+The 186 interaction steps remain represented by 165 message arrows and 21 internal processing notes after the main-sequence notation update. The paper's sequence section retains its earlier 28 figure parts instead of 35; its images were not replaced during the October 14 draw.io update. The nine revised activity diagrams and all other non-sequence pages are unchanged in this follow-up.
+
+### Main sequence activation bars
+
+Updated `MAIN - Sequence 1 - Log In`, `MAIN - Sequence 2 - Manage Accounts`, `MAIN - Sequence 3A - Reservations`, `MAIN - Sequence 3B - Availability`, `MAIN - Sequence 3C - Request Approval`, and `MAIN - Sequence 4 - Laboratory Questions` in the revised draw.io file linked above. Their 44 existing messages between participants are preserved. Eleven processing descriptions now label self-messages instead of wide rectangular note boxes. Nineteen activation bars show system processing and database request/reply intervals, with eleven smaller nested bars for self-messages. Message ends attach to the native activation shapes. Guard labels wrap clear of those bars, and spacing accommodates the self-messages without overlapping later messages or frames.
+
+This follows the [draw.io sequence notation guide](https://drawio-app.com/blog/create-uml-sequence-diagrams-in-draw-io/): activation rectangles indicate execution on a lifeline, solid messages denote calls, dashed messages denote returns, and interaction frames retain their branch or reference meaning. The existing equipment and administration main pages retain their reference-only overview notation.
+
+All existing wording, participant names, guards, reference titles, original cell IDs, page IDs, names and order are preserved. The other 40 pages, including the two reference-only main pages, all detail and alternative sequences, and all non-sequence diagrams, retain their complete original page content byte for byte. Every affected page was rendered with draw.io and visually checked. Native validation checked unique IDs, valid references, message endpoints, preserved wording and the absence of the eleven processing boxes. The uploaded file was downloaded again and matched the checked local file byte for byte (SHA-256 `8087caf155454fc9c6bbfc22bd94c2002e52adc4eca43f088b1889e53f743ee7`). Snapshots, the local transformation and previews remain in ignored `artifacts/sequence-activations-20261014/`. The paper and application were not changed.
 
 ## Source alignment
 
