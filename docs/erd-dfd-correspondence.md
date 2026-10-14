@@ -22,6 +22,8 @@ D1, D2, D3, D4, D5, D6, D10 and D11 appear directly in their matching main table
 
 Daily Tasks belong to backlog item 15, but the supplied DFDs have no corresponding store or flows. The ERD retains their separate table. D8/D9 and chatbot flows remain on the other diagram pages, which retain their wider system scope; those pages are preserved by this ERD-only revision. A future strictly Sprint 1-3 DFD revision can reconcile these labels and flows together.
 
+The separate [October 15 review copies](system-alignment-recheck.md) now add D7 and its Daily Task flows, retain this latest 19-table typed ERD, and identify D8/D9 as planned stores outside the Sprint 1-3 schema. That review does not edit the original DFD pages. D11's proposed table remains distinct from the current prototype's usage view over Completed slips.
+
 ## Revision and verification
 
 The original 31-table page was transferred on October 14 as tab 42. The first October 15 simplification reduced it to 18 tables and treated D11 as a view. The user's clarification replaces sample values with SQL types, limits key labels to PK/FK and requests a matching main table for each store. Restoring the minimal D11 log yields the current 19-table model without restoring duplicate usage-item records.

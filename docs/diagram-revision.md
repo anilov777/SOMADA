@@ -1,5 +1,7 @@
 # Paper and diagram revision
 
+The [October 15 alignment review](system-alignment-recheck.md) supersedes the earlier files and scope statements below. It starts from the user's latest original 42-tab diagram file and paper, revises only the 20 requested tabs, and removes inventory forecasting from the project scope. The dated material below records earlier work; its planned-forecast statements are obsolete.
+
 Revised October 14, 2026 against the paper and the Sprint 1–3 prototype at commit `6640e14`.
 
 ## Editable copies

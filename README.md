@@ -68,7 +68,7 @@ Server source belongs in version control so the application can build. API URLs 
 - Usage and outcome logs, student clearance and verified settlement, disposal with structured stock sources, daily tasks, and searchable activity notifications.
 - Responsive navigation and layouts for desktop, tablet, and phone.
 
-Sprint 4 chatbot, forecasts, and end-term reporting are excluded. See [sprint coverage](docs/sprint-coverage.md).
+The chatbot and end-term reporting remain planned for Sprint 4. Inventory forecasting has been removed from the project scope. See [sprint coverage](docs/sprint-coverage.md) and the [latest paper and diagram review](docs/system-alignment-recheck.md).
 
 ## Walkthrough
 

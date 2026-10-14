@@ -2,7 +2,7 @@
 
 The supplied system PDF is the source for this mapping: Product Backlog (Table 1, pages 10-16), Event Tables (Table 2, pages 17-22), Use Case Diagram (Figure 2, page 22), and Use Case Full Descriptions (Tables 3-15, pages 23-41). The source PDF is preserved in the ignored local archive and is not published with the application.
 
-The sprint column in the Product Backlog determines scope. The inventory Use Case also discusses forecasting; that extension is excluded because backlog item 10F belongs to Sprint 4.
+The sprint column in the Product Backlog determines scope. The October 15 review uses the current original paper and diagrams confirmed by the user; see [the current alignment review](system-alignment-recheck.md). Inventory forecasting has been removed from the entire project scope, including former backlog item 10F. It is not a planned Sprint 4 extension.
 
 | Sprint | Backlog IDs | Screens / prototype behavior |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ The sprint column in the Product Backlog determines scope. The inventory Use Cas
 | 3 | 14 | Waste Disposal with quantity, reason, physical stock source, and hazardous classification; prevents disposing missing/lost units and duplicate broken-stock disposal |
 | 3 | 16 | Head Laboratory and Staff dashboards show current stored inventory, active requests, completed sessions, and low-stock/maintenance attention |
 
-Sprint 4 exclusions are 09 (Q&A chatbot), 10F (inventory forecast), and 17 (Lab End-Term Reports). Existing blank destinations for those features have been removed from active navigation in this folder.
+The remaining planned Sprint 4 features are 09 (Q&A chatbot) and 17 (Lab End-Term Reports). Their blank destinations have been removed from active navigation. Inventory forecasting is removed completely; low-stock notices remain available.
 
 The existing Faculty/Class Representative dashboard layouts and sample summary presentations remain for visual continuity. Operational dashboards, queues, stock and transactions are connected to shared prototype records. The prototype uses the supplied demo class choices rather than a live registrar roster; credentials and communication are simulated inside the application.
 
