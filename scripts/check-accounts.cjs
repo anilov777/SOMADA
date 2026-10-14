@@ -5,13 +5,16 @@ const { spawn } = require('node:child_process');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const { demoCheckAccounts, browserLaunchOptions } = require('./demo-check-config.cjs');
 const root = path.resolve(__dirname, '..');
-const base = 'http://localhost:3219';
+const base = (process.env.ACCOUNTS_URL || 'http://localhost:3219').replace(/\/$/, '');
+const runTag = Date.now().toString(36);
+const studentIdBase = 9000000 + Date.now() % 900000;
 const accountPath = '/dashboard/head-laboratory/account-management';
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 (async () => {
-  const server = spawn(process.execPath, [require.resolve('next/dist/bin/next'), 'start', '-p', '3219', '-H', 'localhost'], { cwd: root, stdio: 'ignore', windowsHide: true });
-  let browser;
+  const server = process.env.ACCOUNTS_URL ? null : spawn(process.execPath, [require.resolve('next/dist/bin/next'), 'start', '-p', '3219', '-H', 'localhost'], { cwd: root, stdio: 'ignore', windowsHide: true });
+  let browser, head;
+  const createdIds = [];
   try {
     for (let attempt = 0; ; attempt++) {
       try { if ((await fetch(base)).ok) break; } catch {}
@@ -19,7 +22,7 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
       await pause(100);
     }
     browser = await chromium.launch(browserLaunchOptions);
-    const head = await browser.newContext({ viewport: { width: 1440, height: 1000 }, permissions: ['clipboard-read', 'clipboard-write'] });
+    head = await browser.newContext({ viewport: { width: 1440, height: 1000 }, permissions: ['clipboard-read', 'clipboard-write'] });
     const page = await head.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -36,15 +39,15 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.equal(await page.locator('main footer, .proto-footnote, .staff-demo-note, .lab-preview-note').count(), 0);
     const initial = await (await head.request.get(base + '/api/demo/accounts')).json();
     const template = initial.accounts.find(row => row.role === 'faculty' && row.status === 'active');
-    const createdIds = [], passwords = new Set();
+    const passwords = new Set();
 
     for (let index = 0; index < 4; index++) {
       // Reload after API deactivation so the next form uses current account status.
       await page.goto(base + accountPath);
       const role = index < 2 ? 'faculty' : 'classrep';
       const label = role === 'faculty' ? 'Faculty' : 'Class Representative';
-      const email = `account.check.${index}@${role === 'faculty' ? 'nu-fairview.edu.ph' : 'student.nu-fairview.edu.ph'}`;
-      const accountId = role === 'faculty' ? email : `2026-990100${index}`;
+      const email = `account.check.${runTag}.${index}@${role === 'faculty' ? 'nu-fairview.edu.ph' : 'student.nu-fairview.edu.ph'}`;
+      const accountId = role === 'faculty' ? email : `2026-${studentIdBase + index}`;
       await page.getByRole('tab', { name: role === 'faculty' ? 'Faculty Accounts' : 'Class Representative Accounts', exact: true }).click();
       await page.getByRole('button', { name: `Create ${label} Account`, exact: true }).click();
       const dialog = page.getByRole('dialog');
@@ -134,6 +137,7 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
       console.log(`PASS: ${label} account ${role === 'faculty' ? index + 1 : index - 1} created in UI, credential copied, generated-password login, role-only interface, direct URL/API isolation, edit and deactivation.`);
     }
     for (const id of createdIds) assert.equal((await head.request.post(base + '/api/demo/accounts', { data: { action: 'delete', id } })).status(), 200);
+    createdIds.length = 0;
     for (const alias of ['faculty-management', 'classrep-management']) {
       await page.goto(base + '/dashboard/head-laboratory/' + alias);
       await page.waitForURL(base + accountPath);
@@ -157,7 +161,9 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.deepEqual(errors, [], 'No browser runtime errors');
     console.log('PASS: two Faculty and two Class Representative accounts, no password leakage, legacy redirects, page transitions and reduced-motion support.');
   } finally {
+    // Remote checks clean up only the accounts created by this run, even on failure.
+    if (head) for (const id of createdIds) { try { await head.request.post(base + '/api/demo/accounts', { data: { action: 'delete', id } }); } catch {} }
     if (browser) await browser.close();
-    server.kill();
+    server?.kill();
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });
