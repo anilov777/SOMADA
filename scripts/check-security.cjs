@@ -97,7 +97,8 @@ async function checkPort() {
 
     const operationsBefore = await call(head, 'GET', '/api/demo/operations');
     await call(head, 'POST', '/api/demo/operations', { action: 'task', laboratory: 'circuits', activity: 'Impossible date', date: '2026-02-31' }, 400);
-    assert.deepEqual((await call(head, 'GET', '/api/demo/operations')).tasks, operationsBefore.tasks);
+    assert.equal(Object.hasOwn(operationsBefore, 'tasks'), false);
+    assert.deepEqual(await call(head, 'GET', '/api/demo/operations'), operationsBefore);
     await call(head, 'POST', '/api/demo/operations', { action: 'task', laboratory: 'circuits', activity: 'Cross-origin', date: '2026-03-10' }, 403, { origin: 'https://unrelated.example' });
     await call(head, 'POST', '/api/demo/operations', { action: 'task', laboratory: 'circuits', activity: 'Cross-site', date: '2026-03-10' }, 403, { 'sec-fetch-site': 'cross-site' });
     const oscilloscope = operationsBefore.inventory.find(row => row.catalogId === 'oscilloscope');
@@ -145,7 +146,7 @@ async function checkPort() {
     await page.getByRole('alert').filter({ hasText: 'Regression save failure' }).waitFor();
     assert.equal(await page.getByRole('dialog').isVisible(), true, 'Busy dialog keeps failed-save feedback visible');
     assert.deepEqual(errors, [], 'No browser runtime errors');
-    console.log('PASS: reserved identities, immutable ownership, role isolation, no-store responses, mutation origins, live stock, alias budgets, disposal sources, task dates, assignment visibility, notification filters, keyboard tabs, and save-error dialogs.');
+    console.log('PASS: reserved identities, immutable ownership, role isolation, no-store responses, mutation origins, live stock, alias budgets, disposal sources, removed actions, assignment visibility, notification filters, keyboard tabs, and save-error dialogs.');
   } finally {
     if (browser) await browser.close();
     server.kill();

@@ -5,7 +5,6 @@ export const adminNavigation: { slug: string; label: string; icon: AdminIconName
   { slug: "overview", label: "Dashboard", icon: "home" },
   { slug: "account-management", label: "Account Management", icon: "users" },
   { slug: "schedule-management", label: "Schedule Management", icon: "calendar" },
-  { slug: "daily-tasks", label: "Daily Tasks", icon: "tasks" },
   { slug: "inventory-overview", label: "Inventory Overview", icon: "inventory" },
   { slug: "reservation-requests", label: "Reservation Requests", icon: "calendar" },
   { slug: "borrowing-returns", label: "Borrowing & Returns", icon: "report" },

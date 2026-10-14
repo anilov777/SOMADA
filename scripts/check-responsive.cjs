@@ -19,7 +19,7 @@ const base = process.env.RESPONSIVE_URL || `http://localhost:${port}`;
 const viewports = [320, 390, 600, 768, 800, 801, 860, 861, 1024, 1101, 1440].map(width => ({ width, height: 1000 }));
 viewports.push({ width: 768, height: 390 }, { width: 1024, height: 600 });
 const accounts = {
-  headlab: [...demoCheckAccounts.headlab, 'head-laboratory', ['overview', 'account-management', 'schedule-management', 'inventory-overview', 'daily-tasks', 'waste-disposal', 'notifications', 'reservation-requests', 'borrowing-returns', 'clearance-management', 'physics-logs', 'circuits-logs', 'profile']],
+  headlab: [...demoCheckAccounts.headlab, 'head-laboratory', ['overview', 'account-management', 'schedule-management', 'inventory-overview', 'waste-disposal', 'notifications', 'reservation-requests', 'borrowing-returns', 'clearance-management', 'physics-logs', 'circuits-logs', 'profile']],
   faculty: [...demoCheckAccounts.faculty, 'faculty', ['', 'service-request', 'request-review', 'schedule', 'borrowing-slips', 'profile']],
   classrep: [...demoCheckAccounts.classrep, 'classrep', ['', 'service-request', 'my-reservations', 'schedule', 'borrowing-slips', 'profile']],
   dean: [...demoCheckAccounts.dean, 'dean', ['', 'request-review', 'decision-history', 'profile']],

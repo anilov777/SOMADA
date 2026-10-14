@@ -65,7 +65,7 @@ Server source belongs in version control so the application can build. API URLs 
 - Live inventory quantities and overlapping resource holds, including named Additional Items that match existing inventory.
 - Issue equipment/materials from approved requests, record actual borrowers, and deduct stock once.
 - Return accounting for working, broken, lost, and consumed units; reusable equipment cannot be consumed.
-- Usage and outcome logs, student clearance and verified settlement, disposal with structured stock sources, daily tasks, and searchable activity notifications.
+- Usage and outcome logs, student clearance and verified settlement, disposal with structured stock sources, and searchable activity notifications.
 - Responsive navigation and layouts for desktop, tablet, and phone.
 
 The chatbot and end-term reporting remain planned for Sprint 4. Inventory forecasting has been removed from the project scope. See [sprint coverage](docs/sprint-coverage.md) and the [latest paper and diagram review](docs/system-alignment-recheck.md).

@@ -14,7 +14,7 @@ The laboratory reference uses Inter, navy `#06235e`, gold `#f5be2b`, warm border
 | Process Return | `142:652` | Existing return modal and validation with the shared dialog, field and action styles. |
 | Clearance Forms | `142:3271` | Responsive clearance cards with accountable student, affected item, status and settlement actions. |
 | Laboratory / Outcome Logs | `142:1410`, `142:1103` | Warm table panels, generated outcome summaries and animated Usage/Broken/Lost/Consumed tabs. |
-| Daily Tasks / Waste Disposal | `142:1714`, `142:3647` | Shared page, table, filter, dialog and action styling around the existing records. |
+| Waste Disposal | `142:1714`, `142:3647` | Shared page, table, filter, dialog and action styling around the existing records. |
 | Schedule | `142:2640` | Shared page and filter styles around the editable official timetable and live room holds. |
 
 The implementation uses live prototype records instead of Figma's sample names, quantities, charts, and timetable screenshots. It retains the existing data fields and approval rules. Reference-only daily review columns, external reports, and maintenance workflows are not introduced as non-working controls. End-term reporting remains outside the current Sprint 1–3 scope.

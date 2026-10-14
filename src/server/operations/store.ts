@@ -4,16 +4,12 @@ import type { DemoUser } from "@/features/demo-auth/types";
 import { operationRequest, visibleRequests, PROTOTYPE_TODAY } from "@/server/requests/store";
 import { adjustStock, readInventorySummary, staffLaboratory } from "@/server/inventory/store";
 import { isNuStudentId } from "@/features/students/nu-student-id";
-import { parseDate } from "@/features/lab-dashboard/room-availability";
 import { representativeSections } from "@/server/accounts/assignments";
 import type { OperationsState, Slip, IssuedItem, Student } from "@/features/prototype/types";
 declare global {
     var prototypeOperations: OperationsState | undefined;
 }
-const state = globalThis.prototypeOperations ??= { slips: [], clearances: [], disposals: [], tasks: [
-        { id: "task-1", laboratory: "circuits", activity: "Inspect power supplies and prepare bench connections", date: "2026-03-10", status: "Pending", by: "Head Laboratory Demo" },
-        { id: "task-2", laboratory: "physics", activity: "Check measuring instruments and clean workstations", date: "2026-03-07", status: "Completed", by: "Head Laboratory Demo" },
-    ] };
+const state = globalThis.prototypeOperations ??= { slips: [], clearances: [], disposals: [] };
 const id = (prefix: string) => `${prefix}-${randomUUID().slice(0, 8).toUpperCase()}`;
 const now = () => new Date().toISOString();
 function object(value: unknown): Record<string, unknown> { if (!value || typeof value !== "object" || Array.isArray(value))
@@ -52,7 +48,6 @@ export function operationsData(user: DemoUser) {
         slips: structuredClone(state.slips.filter(row => canSee(row) && (["headlab", "physics-staff", "circuits-staff"].includes(user.role) || row.requesterPrincipalId === user.principalId))),
         clearances: structuredClone(state.clearances.filter(row => user.role === "headlab" || (user.role === "classrep" && ownSections.has(row.section)))),
         disposals: ["headlab", "physics-staff", "circuits-staff"].includes(user.role) ? structuredClone(state.disposals.filter(canSee)) : [],
-        tasks: user.role === "headlab" ? structuredClone(state.tasks) : [],
     };
 }
 export function mutateOperation(user: DemoUser, input: unknown) {
@@ -175,23 +170,6 @@ export function mutateOperation(user: DemoUser, input: unknown) {
             adjustStock(item.id, -count);
         state.disposals.unshift({ id: id("DSP"), laboratory, inventoryId: item.id, item: item.name, quantity: count, slipId: sourceSlip?.id ?? null, reason, hazardous: body.hazardous, at: now(), by: user.displayName });
         return "Disposal recorded. Hazardous items are flagged for separate collection.";
-    }
-    if (body.action === "task" || body.action === "task-status") {
-        if (user.role !== "headlab")
-            throw new Error("Only Head Laboratory can manage daily tasks.");
-        if (body.action === "task-status") {
-            const task = state.tasks.find(row => row.id === body.id);
-            if (!task || !["Pending", "Completed"].includes(body.status as string))
-                throw new Error("Task not found.");
-            task.status = body.status as "Pending" | "Completed";
-        }
-        else {
-            const laboratory = accessLab(user, body.laboratory), date = text(body.date, 10);
-            if (!parseDate(date))
-                throw new Error("Enter a valid task date.");
-            state.tasks.unshift({ id: id("TSK"), laboratory, activity: text(body.activity, 300), date, status: "Pending", by: user.displayName });
-        }
-        return "Daily task saved.";
     }
     throw new Error("Unknown laboratory action.");
 }

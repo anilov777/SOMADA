@@ -22,7 +22,6 @@ export default async function AdminSection({ params }: { params: Promise<{ secti
   if (section === "overview") return <OperationsPage role="headlab" view="overview" />;
   if (section === "borrowing-returns") return <OperationsPage role="headlab" view="borrowing" />;
   if (section === "clearance-management") return <OperationsPage role="headlab" view="clearance" />;
-  if (section === "daily-tasks") return <OperationsPage role="headlab" view="tasks" />;
   if (section === "physics-logs" || section === "circuits-logs") return <OperationsPage role="headlab" view="logs" laboratory={section === "physics-logs" ? "physics" : "circuits"} />;
   if (section === "waste-disposal") return <OperationsPage role="headlab" view="disposal" />;
   if (section === "notifications") return <OperationsPage role="headlab" view="notifications" />;

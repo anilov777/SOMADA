@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 const assets: Record<string, string> = {
-  "": "home", overview: "home", "inventory-overview": "inventory", "manage-inventory": "inventory", "service-request": "request", "request-review": "records", "reservation-requests": "records", "reservation-status": "records", "my-reservations": "records", "borrowing-returns": "records", "borrowing-slip-records": "records", "borrowing-slips": "records", "clearance-management": "clearance", "clearance-status": "clearance", "physics-logs": "physics", "circuits-logs": "circuits", "laboratory-records": "outcomes", "schedule-management": "schedule", schedule: "schedule", "waste-disposal": "disposal", "daily-tasks": "tasks",
+  "": "home", overview: "home", "inventory-overview": "inventory", "manage-inventory": "inventory", "service-request": "request", "request-review": "records", "reservation-requests": "records", "reservation-status": "records", "my-reservations": "records", "borrowing-returns": "records", "borrowing-slip-records": "records", "borrowing-slips": "records", "clearance-management": "clearance", "clearance-status": "clearance", "physics-logs": "physics", "circuits-logs": "circuits", "laboratory-records": "outcomes", "schedule-management": "schedule", schedule: "schedule", "waste-disposal": "disposal",
 };
 
 export default function NavigationIcon({ slug, fallback }: { slug: string; fallback: ReactNode }) {

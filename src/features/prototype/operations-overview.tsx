@@ -33,7 +33,7 @@ export default function OperationsOverview({ data, loading, base, head, laborato
     { slug: borrowingPath, title: "Borrowing & Returns", copy: "Issue items and process returns", icon: "report" as const },
     { slug: logPath, title: "Laboratory Logs", copy: "Review usage and item outcomes", icon: "logs" as const },
     { slug: "waste-disposal", title: "Waste Disposal", copy: "Track disposal records", icon: "inventory" as const },
-    ...(head ? [{ slug: "schedule-management", title: "Lab Schedule", copy: "View bookings and room availability", icon: "calendar" as const }, { slug: "daily-tasks", title: "Daily Tasks", copy: "Laboratory work tracker", icon: "tasks" as const }] : []),
+    ...(head ? [{ slug: "schedule-management", title: "Lab Schedule", copy: "View bookings and room availability", icon: "calendar" as const }] : []),
   ];
   return <>
     <section className="proto-cards">{[{ label: "Total Inventory Items", value: inventory.length, icon: "inventory" as const }, { label: "Low Stock Alert", value: inventory.filter(item => item.stock <= 5).length, icon: "tasks" as const }, { label: "Requests in Progress", value: requests.filter(row => !["Cancelled", "Rejected", "Completed"].includes(row.status)).length, icon: "calendar" as const }, { label: "Items Consumed", value: consumed, icon: "report" as const }].map(item => <article className="proto-stat" key={item.label}><span className="proto-stat-icon"><AdminIcon name={item.icon} /></span><div><p>{item.label}</p><strong>{loading ? "…" : item.value}</strong></div></article>)}</section>
