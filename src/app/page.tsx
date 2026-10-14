@@ -120,7 +120,6 @@ export default function Home() {
         <div className="login-crest"><img src="/design/login-logo.png" alt="National University crest" width="107" height="126" /></div>
         <h2>Physics and Circuits <br />Laboratory <br />Management System</h2>
         <p>NU Fairview · Laboratory Services Portal</p>
-        <div className="login-access"><Icon name="lock" /><div><strong>Secure Access</strong><span>Authorized personnel only</span></div></div>
       </aside>
       <section className="login-card" aria-labelledby="welcome-title">
         <div key={selectedRole ?? "roles"} className={`login-step${roleDetails ? " is-sign-in" : ""}${transition === "out" ? " is-leaving" : transition === "in" ? " is-entering" : ""}`} inert={transition !== "idle"} onAnimationEnd={event => {

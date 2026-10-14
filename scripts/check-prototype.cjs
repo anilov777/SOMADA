@@ -95,7 +95,7 @@ fs.mkdirSync(out,{recursive:true});
     const names={headlab:'head-laboratory',faculty:'faculty',classrep:'classrep',dean:'dean',physics:'physics-laboratory',circuits:'circuits-laboratory'};
     for(const [role,sections]of Object.entries(routes)){
       const page=await contexts[role].newPage();page.on('pageerror',error=>errors.push(`${role}: ${error.message}`));
-      for(const section of sections){const response=await page.goto(`${base}/dashboard/${names[role]}${section?'/'+section:''}`);assert.equal(response.status(),200,`${role}/${section}`);await page.locator('main h1').first().waitFor();await page.waitForTimeout(100);assert.ok((await page.locator('main').innerText()).length>60,`${role}/${section} content`);if(role==='faculty'&&section==='schedule')assert.equal(await page.getByRole('button',{name:'Add Official Time'}).count(),0);}
+      for(const section of sections){const response=await page.goto(`${base}/dashboard/${names[role]}${section?'/'+section:''}`);assert.equal(response.status(),200,`${role}/${section}`);await page.locator('main h1, main h2, main .account-panel').first().waitFor();await page.waitForTimeout(100);assert.ok((await page.locator('main').innerText()).length>60,`${role}/${section} content`);if(role==='faculty'&&section==='schedule')assert.equal(await page.getByRole('button',{name:'Add Official Time'}).count(),0);}
       await page.close();
     }
     for(const [role,route,file]of [['headlab','head-laboratory/overview','head-dashboard'],['headlab','head-laboratory/circuits-logs','usage-log'],['headlab','head-laboratory/waste-disposal','disposal'],['classrep','classrep/clearance-status','student-clearance'],['classrep','classrep/my-reservations','reservations']]){

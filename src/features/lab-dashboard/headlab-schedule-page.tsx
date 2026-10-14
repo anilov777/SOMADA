@@ -66,8 +66,8 @@ export default function HeadlabSchedulePage({ readOnly = false }: { readOnly?: b
   const slots = Array.from({ length: (OFFICE_END - OFFICE_START) / SLOT_MINUTES }, (_, index) => OFFICE_START + index * SLOT_MINUTES);
   const roomOfficial = official.filter((block) => block.roomId === roomId);
   const roomReservations = reservations.filter((block) => block.roomId === roomId && dates.includes(block.date));
-  return <main className="admin-content headlab-schedule" aria-labelledby="headlab-schedule-title">
-    <header className="account-page-heading"><div><h1 id="headlab-schedule-title">{readOnly ? "Laboratory Schedule & Availability" : "Schedule Management"}</h1><p>{readOnly ? "Choose Physics or Circuits to view official schedules and reserved time slots." : "Maintain official schedules and reservation blocks for Physics and Circuits."}</p></div></header>
+  return <main className="admin-content headlab-schedule" aria-label={readOnly ? "Laboratory Schedule & Availability" : "Schedule Management"}>
+    {readOnly && <header className="account-page-heading"><div><h1>Laboratory Schedule & Availability</h1><p>Choose Physics or Circuits to view official schedules and reserved time slots.</p></div></header>}
     <section className="account-panel"><header className="account-panel-heading"><div><h2>{room.label}</h2><p>Official time: 7:00 AM–9:00 PM, Monday–Saturday.</p></div><div className="headlab-schedule-actions"><button className="admin-secondary-button" disabled={loading} onClick={load}>{loading ? "Loading…" : "Refresh"}</button>{!readOnly && <button className="admin-primary-button" disabled={loading || Boolean(error)} onClick={() => setEditing("new")}>Add Official Time</button>}</div></header>
       <div className="headlab-room-tabs" role="group" aria-label="Choose laboratory schedule">{laboratoryRooms.map((item) => <button type="button" key={item.id} className={roomId === item.id ? "is-active" : ""} aria-pressed={roomId === item.id} onClick={() => { setRoomId(item.id); setSelected(null); }}>{item.label}</button>)}</div>
       {error && <p className="account-form-error" role="alert">{error}</p>}

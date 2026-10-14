@@ -19,7 +19,7 @@ const base = process.env.RESPONSIVE_URL || `http://localhost:${port}`;
 const viewports = [320, 390, 600, 768, 800, 801, 860, 861, 1024, 1101, 1440].map(width => ({ width, height: 1000 }));
 viewports.push({ width: 768, height: 390 }, { width: 1024, height: 600 });
 const accounts = {
-  headlab: [...demoCheckAccounts.headlab, 'head-laboratory', ['overview', 'account-management', 'schedule-management', 'inventory-overview', 'profile']],
+  headlab: [...demoCheckAccounts.headlab, 'head-laboratory', ['overview', 'account-management', 'schedule-management', 'inventory-overview', 'daily-tasks', 'waste-disposal', 'notifications', 'reservation-requests', 'borrowing-returns', 'clearance-management', 'physics-logs', 'circuits-logs', 'profile']],
   faculty: [...demoCheckAccounts.faculty, 'faculty', ['', 'service-request', 'request-review', 'schedule', 'profile']],
   classrep: [...demoCheckAccounts.classrep, 'classrep', ['', 'service-request', 'my-reservations', 'schedule', 'profile']],
   dean: [...demoCheckAccounts.dean, 'dean', ['', 'request-review', 'decision-history', 'profile']],
@@ -91,7 +91,7 @@ async function inspectLayout(page) {
     const header = document.querySelector('.admin-topbar, .lab-topbar');
     const heading = document.querySelector('.account-page-heading, .lab-page-heading');
     const main = document.querySelector('main');
-    const title = main?.querySelector('h1');
+    const title = main?.querySelector('h1, h2');
     return {
       viewportWidth,
       documentWidth: document.documentElement.scrollWidth,
@@ -102,7 +102,14 @@ async function inspectLayout(page) {
       headerBottom: header?.getBoundingClientRect().bottom ?? null,
       headingTop: (heading || title)?.getBoundingClientRect().top ?? null,
       titleSize: title ? parseFloat(getComputedStyle(title).fontSize) : null,
+      titleTag: title?.tagName ?? null,
       contentWidth: main?.getBoundingClientRect().width ?? null,
+      mainLabel: main?.getAttribute('aria-label') ?? null,
+      refreshActions: [...(main?.querySelectorAll('button') ?? [])].filter(button => /^Refresh(?: Data| Requests| blocks)?$/.test(button.textContent.trim())).map(button => {
+        const panel = button.closest('.account-panel, .lab-panel, .request-availability-panel');
+        const action = button.getBoundingClientRect(), bounds = panel?.getBoundingClientRect();
+        return { label: button.textContent.trim(), visible: visible(button), insidePanel: !!panel, visibleContainer: !!panel && parseFloat(getComputedStyle(panel).borderTopWidth) > 0, fits: !!bounds && action.left >= bounds.left && action.right <= bounds.right && action.top >= bounds.top && action.bottom <= bounds.bottom };
+      }),
       menuVisible: (() => {
         const button = document.querySelector('button[aria-label="Open navigation"]');
         return button ? visible(button) : false;
@@ -112,7 +119,7 @@ async function inspectLayout(page) {
 }
 
 async function waitForPage(page) {
-  await page.locator('main h1').first().waitFor();
+  await page.locator('main h1, main h2, main .account-panel').first().waitFor();
   await page.evaluate(async () => { await document.fonts.ready; });
   await page.waitForTimeout(150);
 }
@@ -130,7 +137,9 @@ async function captureScreen(page, role, section, viewport) {
   if (layout.headerBottom !== null && layout.headingTop !== null) {
     check(layout.headingTop >= layout.headerBottom - 1, `${label}: page heading starts below navigation`, { headerBottom: layout.headerBottom, headingTop: layout.headingTop });
   }
-  check(layout.titleSize >= 22 && layout.titleSize <= 44, `${label}: heading stays readable`, { titleSize: layout.titleSize });
+  if (layout.titleSize !== null) check(layout.titleSize >= (layout.titleTag === 'H1' ? 22 : 14) && layout.titleSize <= 44, `${label}: heading stays readable`, { titleSize: layout.titleSize });
+  else check(Boolean(layout.mainLabel), `${label}: content without a heading has an accessible name`);
+  for (const action of layout.refreshActions) check(action.visible && action.insidePanel && action.visibleContainer && action.fits, `${label}: ${action.label} is visible inside its container`, action);
   const isHome = section === '' || section === 'overview';
   if ((isHome && [320, 390, 768, 1101, 1440].includes(viewport.width) && viewport.height === 1000) || (section === 'account-management' && [320, 768].includes(viewport.width) && viewport.height === 1000) || (section === 'service-request' && viewport.width === 390) || (section === 'login' && [320, 390, 768, 1440].includes(viewport.width)) || viewport.height === 390 && isHome) {
     await page.screenshot({ path: path.join(out, `${role}-${section || 'home'}-${viewport.width}x${viewport.height}.png`), fullPage: true });

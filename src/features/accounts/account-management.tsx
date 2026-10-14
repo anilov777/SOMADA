@@ -60,8 +60,7 @@ export default function AccountManagement() {
     setAccounts(previous=>previous.filter(member=>member.id!==id));setMessage("Account removed.");setDialog(null);
   }
 
-  return <main className="admin-content">
-    <div className="account-page-heading"><div><h1>Account Management</h1><p>Manage system accounts for faculty and class representatives.</p></div><span className="account-preview-badge" title="Prototype records persist until server restart.">Preview</span></div>
+  return <main className="admin-content" aria-label="Account Management">
     {credential && <AccountCredentials key={credential.accountId} credential={credential} onDismiss={() => setCredential(null)} />}
     <div className="account-tabs" role="tablist" aria-label="Account type">
       <button id="tab-faculty" role="tab" type="button" aria-selected={isFaculty} aria-controls="accounts-panel" tabIndex={isFaculty ? 0 : -1} className={isFaculty ? "is-selected" : ""} onClick={() => selectRole("faculty")} onKeyDown={tabKey}><AdminIcon name="users" /><span>Faculty Accounts</span></button>

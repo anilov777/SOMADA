@@ -70,10 +70,6 @@ body { color: var(--somada-text); }
 .login-crest img { position: absolute; width: 160.08%; height: 153.19%; max-width: none; left: -30.66%; top: -26.06%; object-fit: cover; }
 .login-introduction h2 { margin: 0; font-size: clamp(26px, 2.7vw, 40px); line-height: 1.3; font-weight: 800; letter-spacing: -.7px; }
 .login-introduction > p { margin: 14px 0 0; font-size: 16px; color: #c9d6e8; line-height: 1.5; }
-.login-access { display: flex; align-items: flex-start; gap: 14px; margin-top: 42px; padding: 22px; border-radius: 10px; background: #ffffff20; }
-.login-access svg { width: 26px; height: 26px; color: var(--somada-gold); flex-shrink: 0; }
-.login-access strong, .login-access span { display: block; font-size: 14px; }
-.login-access span { color: #c9d6e8; margin-top: 8px; }
 .login-layout .login-card { width: 100%; max-width: none; padding: 44px; border: 0; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; justify-content: center; }
 .login-layout .welcome { margin: 0 0 36px; text-align: left; }
 .login-layout .welcome h1 { color: var(--somada-text); font-size: 40px; font-weight: 800; }
@@ -134,10 +130,9 @@ body { color: var(--somada-text); }
 .records-as-tiles .proto-record-table td:nth-child(2) { padding: 16px; background: #f4f1f4; border: 1px solid #e8e0e8; border-radius: 10px; }
 .records-as-tiles .proto-record-table td:last-child { margin-top: auto; }
 .records-as-tiles .proto-link-button { width: 100%; margin-top: 10px; background: var(--somada-navy); color: white; }
-.admin-shell .proto-page[data-view="requests"] > .account-panel, .admin-shell .proto-page[data-view="borrowing"] > .account-panel, .admin-shell .proto-page[data-view="clearance"] > .account-panel, .lab-dashboard-shell .proto-page[data-view="borrowing"] > .account-panel, .lab-dashboard-shell .proto-page[data-view="clearance"] > .account-panel { padding: 0; border: 0; box-shadow: none; background: transparent; }
-.proto-page[data-view="requests"] .account-panel-heading, .proto-page[data-view="borrowing"] .account-panel-heading { display: none; }
-.proto-page[data-view="clearance"] .account-panel-heading > div { display: none; }
-.proto-page[data-view="clearance"] .account-panel-heading { padding: 0 0 18px; justify-content: flex-end; }
+.admin-shell .proto-page[data-view="requests"] > .account-panel, .admin-shell .proto-page[data-view="borrowing"] > .account-panel, .admin-shell .proto-page[data-view="clearance"] > .account-panel, .lab-dashboard-shell .proto-page[data-view="requests"] > .account-panel, .lab-dashboard-shell .proto-page[data-view="borrowing"] > .account-panel, .lab-dashboard-shell .proto-page[data-view="clearance"] > .account-panel { padding: 22px; border: 1px solid var(--somada-border); box-shadow: var(--somada-shadow); background: white; }
+.proto-page[data-view="requests"] .account-panel-heading > div:first-child, .proto-page[data-view="borrowing"] .account-panel-heading > div:first-child, .proto-page[data-view="clearance"] .account-panel-heading > div:first-child { display: none; }
+.proto-page[data-view="requests"] .account-panel-heading, .proto-page[data-view="borrowing"] .account-panel-heading, .proto-page[data-view="clearance"] .account-panel-heading { padding: 0 0 22px; justify-content: flex-end; }
 .proto-page[data-view="requests"] .proto-toolbar, .proto-page[data-view="borrowing"] .proto-toolbar, .proto-page[data-view="clearance"] .proto-toolbar { margin-inline: 0; }
 .record-workflow-tabs { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 26px; }
 .record-workflow-tabs a { border: 1px solid var(--somada-border); border-radius: 9px; padding: 11px 18px; background: #fef3f3; color: var(--somada-navy); text-decoration: none; font-size: 12px; }
@@ -168,7 +163,12 @@ body { color: var(--somada-text); }
 .overview-quick-arrow { position: absolute; top: 12px; right: 14px; color: var(--somada-muted); font-size: 24px; }
 .overview-quick-grid strong { display: block; font-size: 13px; }
 .proto-page .overview-quick-grid p { margin: 4px 0 0; font-size: 11px; }
-.staff-content.staff-content .account-panel { background: none; border: 0; padding: 0; box-shadow: none; }
+.staff-content.staff-content .account-panel { background: white; border: 1px solid var(--somada-border); padding: 22px; box-shadow: var(--somada-shadow); }
+.workspace-panel-toolbar { display: flex; justify-content: flex-end; margin-bottom: 22px; }
+.workspace-panel-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; max-width: 100%; }
+.account-panel-heading > .workspace-panel-actions { flex: 0 1 auto; }
+.workspace-panel-actions button { max-width: 100%; }
+.proto-page .account-panel.overview-workspace { min-width: 0; padding: 22px; }
 .staff-content .account-toolbar { max-width: none; padding: 24px; border: 1px solid var(--somada-border); background: var(--somada-canvas); border-radius: 12px; box-shadow: var(--somada-shadow); margin-bottom: 28px; }
 .inventory-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .inventory-card { min-width: 0; background: var(--somada-canvas); border: 1px solid var(--somada-border); border-radius: 12px; padding: 18px; box-shadow: var(--somada-shadow); }
@@ -208,7 +208,6 @@ body { color: var(--somada-text); }
   .login-introduction h2 br::after { content: ' '; }
   .login-crest { width: 54px; height: 64px; margin-bottom: 16px; }
   .login-introduction > p { font-size: 13px; }
-  .login-access { display: none; }
   .login-layout .login-card { padding: 28px 24px; }
   .login-layout .welcome { margin-bottom: 24px; }
   .login-layout .welcome h1 { font-size: 30px; }
@@ -223,6 +222,8 @@ body { color: var(--somada-text); }
   .login-change-role { margin-bottom: 18px; }
 }
 @media (max-width: 600px) {
+  .admin-shell .proto-page[data-view="requests"] > .account-panel, .admin-shell .proto-page[data-view="borrowing"] > .account-panel, .admin-shell .proto-page[data-view="clearance"] > .account-panel, .lab-dashboard-shell .proto-page[data-view="requests"] > .account-panel, .lab-dashboard-shell .proto-page[data-view="borrowing"] > .account-panel, .lab-dashboard-shell .proto-page[data-view="clearance"] > .account-panel { padding: 16px; }
+  .proto-page .account-panel.overview-workspace, .staff-content.staff-content .account-panel { padding: 16px; }
   .login-page.login-page { padding: 20px 16px; }
   .admin-shell .admin-content, .admin-shell .proto-page, .lab-dashboard-shell .proto-page, .lab-dashboard-shell .lab-dashboard-content { padding: 24px 16px 32px; }
   .admin-nav-link.admin-nav-link, .lab-nav-link.lab-nav-link { min-height: 44px; font-size: 13px; }

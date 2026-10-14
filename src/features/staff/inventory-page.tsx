@@ -42,9 +42,9 @@ export default function StaffInventoryPage({ laboratory }: { laboratory: StaffLa
     setMessage(item ? "Inventory item saved." : "Inventory item removed."); setDialog(null);
   }
   return <main className="admin-content staff-content">
-    <div className="account-page-heading"><div><h1>Manage Inventory</h1><p>Maintain equipment and materials assigned to the {lab}.</p></div><div className="staff-panel-actions"><button className="admin-secondary-button" disabled={loading} onClick={load}>{loading ? "Loading..." : "Refresh"}</button><button className="admin-primary-button" disabled={loading || Boolean(error)} onClick={() => setDialog({})}><AdminIcon name="plus" />Add Inventory Item</button></div></div>
-    <section className="account-panel">
-
+    <div className="account-page-heading"><div><h1>Manage Inventory</h1><p>Maintain equipment and materials assigned to the {lab}.</p></div></div>
+    <section className="account-panel" aria-label="Inventory">
+      <div className="workspace-panel-toolbar"><div className="workspace-panel-actions staff-panel-actions"><button className="admin-secondary-button" disabled={loading} onClick={load}>{loading ? "Loading..." : "Refresh"}</button><button className="admin-primary-button" disabled={loading || Boolean(error)} onClick={() => setDialog({})}><AdminIcon name="plus" />Add Inventory Item</button></div></div>
       <div className="account-toolbar"><label className="account-search"><span className="sr-only">Search inventory</span><AdminIcon name="search" /><input ref={searchField} type="search" value={search} onChange={event => { setSearch(event.target.value); setPage(1); }} placeholder="Search item name, category, or type..." /></label><select className="account-status-filter" aria-label="Filter by status" value={status} onChange={event => { setStatus(event.target.value); setPage(1); }}><option>All</option>{["In Stock", "Low Stock", "Out of Stock", "Maintenance"].map(option => <option key={option}>{option}</option>)}</select></div>
       <div className="inventory-filter-tabs" role="group" aria-label="Filter inventory by category">{["All", ...categories].map(value => <button type="button" key={value} aria-pressed={category === value} className={category === value ? "is-active" : ""} onClick={() => { setCategory(value); setPage(1); }}>{value}</button>)}</div>
       {message && <p className="staff-feedback" role="status">{message}</p>}{error && <p className="account-form-error" role="alert">{error}</p>}
