@@ -1,5 +1,7 @@
 # SOMADA alignment review — 15 October 2026
 
+The subsequent [project-wide removal](feature-removal.md) updates both originals and copies. The remaining verification below describes the earlier review baseline, except where its scope was narrowed.
+
 This review starts from the current original Google Doc and draw.io file confirmed by the user, and GitHub main a1b4e47214404fac107f5d9cf0a7168306122de2. Application code is unchanged from the live-test baseline d68e98e263b27e876526236531fe174363130c5f. It supersedes conclusions based on the earlier prototype UI. The paper's embedded diagram images are known to be outdated and are excluded from the wording and flow comparison. The revised figures are now inserted in the document copy.
 
 ## Revised copies and current availability
@@ -28,7 +30,7 @@ All six supplied accounts signed in on the deployed site during this recheck. Th
 
 The source ERD changed twice during review: 6988c65 simplified the schema, then a1b4e47 added SQL types, restored the minimal D11 log table and preserved the user's note removals. Both copies now use the latest 19 tables, 153 individually editable typed fields and 37 relationships. The complete ERD model, including table positions, routes, types and removed notes, is preserved; its copy tab receives a star. The earlier ERD image is replaced in the paper.
 
-D11 maps to the proposed laboratory_usage_logs table, with one log per Completed slip and item details read from the existing borrowing rows. The prototype currently derives usage directly from Completed slips. D7 maps to Daily Task Records. D8/D9 remain planned chatbot stores in the wider DFDs and are intentionally outside this Sprint 1–3 ERD. The physical database is still proposed; current deployment uses server memory.
+D11 maps to the proposed laboratory_usage_logs table, with one log per Completed slip and item details read from the existing borrowing rows. The prototype currently derives usage directly from Completed slips. D7 is retired. D8/D9 remain planned chatbot stores in the wider DFDs and are intentionally outside this Sprint 1–3 ERD. The physical database is still proposed; current deployment uses server memory.
 
 ## Source mismatches flagged before copy edits
 
@@ -39,7 +41,6 @@ D11 maps to the proposed laboratory_usage_logs table, with one log per Completed
 | High | ACT 5 and Updated Sequences 4–5 | Diagrams keep a reservation Ongoing until damage/loss is settled. Current code and paper return event complete a fully accounted return first. | Reject incomplete/invalid return without changing stock. When Returned + Broken + Lost + Consumed equals Issued, save Completed and record usage once. Clearance follows separately. Equipment cannot be consumed. |
 | High | Deployment and sequence record lifelines | Physical database/cloud services are drawn as active. | Show browser HTTPS to one Render Node/Next.js service and its temporary server memory. Name sequence record lifelines System Records with logical D-store references. |
 | High | Paper Table 13 Generate End-Term Report | System steps and exceptions are copied from approval review. | Replace with planned laboratory/term selection, data checks, report sections, export and missing/no-data outcomes. |
-| Medium | Level 1, Level 2 Process 6, ACT 6, Use Case and Context | Head Laboratory daily tasks appear in backlog 15, code and Sequence 5 but are missing from these diagrams. | Add daily-task action, permission/details checks and D7 Daily Task Records; keep tasks separate from completed usage. |
 | Medium | Paper scope/dashboard description | Paper describes time spent in the lab; current Professor / Requester Usage counts completed sessions. | State completed session counts. Current charts also show quantities of consumed materials and latest borrowing records. |
 | Medium | Paper narrative and sequence headings | Six Level 1 processes are described as five, because sequences combine Login and Accounts. | Explain Sequence 1 = DFD 1.0 + 2.0; Sequence 2 = 3.0; Sequence 3 = 4.0; Sequence 4 = 5.0; Sequence 5 = 6.0. |
 | Medium | ACT 5 clearance reference | Clearance is referenced as 5.3. | Use 6.3; 5.3 is item issue. |
@@ -81,7 +82,7 @@ D11 maps to the proposed laboratory_usage_logs table, with one log per Completed
 | 11–12 | Issue / return equipment and materials | Approved/unissued only; real borrowers; stock deduction once; full valid outcomes then Completed | ACT 5 / Sequence 4; fix completion/clearance ordering |
 | 13 | Create / settle student clearance | Head Laboratory selects actual borrower from Completed broken/lost slip; separate Open/Cleared/Replaced | ACT 6 / Sequence 5; keep completion separate |
 | 14 | Waste disposal | Physical stock or recorded broken source; lost items cannot be disposed; excluded from use summaries | ACT 5 / Sequence 4 |
-| 15 | Schedule / usage / daily tasks | Head Laboratory schedule conflict checks; usage derived from Completed slips; separate Head-only tasks | ACT 6 / Sequence 5; add missing D7/task branches |
+| 15 | Schedule / usage | Head Laboratory schedule conflict checks; usage derived from Completed slips | ACT 6 / Sequence 5; retain schedule and completed usage flows |
 | 16 | Operational dashboard | Current inventory/request totals and completed-return charts, refreshed from server records | ACT 6 / Sequence 5; describe counts accurately |
 | 17 | End-Term Report | Planned feature; completed logs are available | ACT 6 / Sequence 5, planned report branch |
 
@@ -110,7 +111,7 @@ The per-cell wording list is kept separately so each changed tab has an exact so
 | Refresh staff dashboard | The completed session appeared once under Professor / Requester Usage as a session count. |
 | Final additional account check | Could not continue: Render returned HTTP 502 twice. |
 
-The labeled test request was `DEMO-C4A30BB4-E0F2-48A1-8942-89FEB13F90AD`, with slip `BS-5F72ED31`. Only this new record was approved and issued during this recheck; other existing requests were not decided. No fresh clearance, disposal, task or account creation was completed during this recheck. Those flows were inspected against current source and the local regression checks, so they are not described as newly passed live end-to-end tests.
+The labeled test request was `DEMO-C4A30BB4-E0F2-48A1-8942-89FEB13F90AD`, with slip `BS-5F72ED31`. Only this new record was approved and issued during this recheck; other existing requests were not decided. No fresh clearance, disposal or account creation was completed during this recheck. Those flows were inspected against current source and the local regression checks, so they are not described as newly passed live end-to-end tests.
 
 Records are temporary. A restart or the Render deployment triggered by publication can remove the audit request and reset the stock/usage display.
 
@@ -122,15 +123,15 @@ Records are temporary. A restart or the Render deployment triggered by publicati
 | 2 | ACT 3A–3C; DFD 3.0 | Read-only availability, requester paths, review confirmation, one Faculty **or** Dean decision, cancellation/rescheduling and no-write errors. Fixed reviewer and date-rule gaps are stated. |
 | 3 | ACT 4; DFD 4.0 | Planned laboratory information questions; answer from approved records, or explain unavailable/unsupported information. No reservation or stock changes. |
 | 4 | ACT 5; DFD 5.0 | Inventory, approved issue, complete return accounting, completion before separate clearance, and physical disposal checks. Forecast branch removed. |
-| 5 | ACT 6; DFD 6.0 | Separate clearance/settlement, schedules, completed usage, actual dashboard counts, Head-only daily tasks, and planned end-term report. |
+| 5 | ACT 6; DFD 6.0 | Separate clearance/settlement, schedules, completed usage, actual dashboard counts, and planned end-term report. |
 
-All five retain the source sequence style: Verdana 12 labels, original participant/header and actor sizes, narrow activation bars, solid call arrows, dashed return arrows and interaction frames. The editable tabs keep the complete diagrams; the paper uses 19 sequence continuation parts with repeated participants.
+All five retain the source sequence style: Verdana 12 labels, original participant/header and actor sizes, narrow activation bars, solid call arrows, dashed return arrows and interaction frames. The editable tabs keep the complete diagrams; the paper uses 18 sequence continuation parts with repeated participants.
 
 ## Evidence in current code
 
 - Four sign-in choices and their six-role mapping: [login-roles.ts](../src/features/demo-auth/login-roles.ts). The selected role check occurs before creating the session in [login route](../src/app/api/demo/login/route.ts).
 - Fixed Faculty reviewer and static reference date: [request store](../src/server/requests/store.ts), particularly `reviewerPrincipalId` and `PROTOTYPE_TODAY`. Shared timetable choices and schedule checks: [room availability](../src/features/lab-dashboard/room-availability.ts).
-- Complete return validation, one-time completion, separate clearance, settlement, disposal and tasks: [operations store](../src/server/operations/store.ts).
+- Complete return validation, one-time completion, separate clearance, settlement, disposal: [operations store](../src/server/operations/store.ts).
 - Temporary records: [account store](../src/server/accounts/store.ts), [session store](../src/server/auth/session.ts), and the request/inventory/schedule/operations stores.
 - Requester sample summaries: [dashboard home](../src/features/lab-dashboard/dashboard-home.tsx) reads [dashboard snapshots](../src/features/lab-dashboard/demo-data.ts). Operational views use server records in [operations page](../src/features/prototype/operations-page.tsx).
 - One-time login details and Copy login details: [account credentials](../src/features/accounts/account-credentials.tsx).

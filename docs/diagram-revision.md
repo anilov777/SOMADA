@@ -1,5 +1,7 @@
 # Paper and diagram revision
 
+The latest [project-wide feature removal](feature-removal.md) updates both original links and both revised copies. The current proposed schema has 18 tables, 146 typed fields and 36 relationships. The dated revisions below are historical; their earlier counts and source hashes describe those snapshots.
+
 The [October 15 alignment review](system-alignment-recheck.md) supersedes the earlier files and scope statements below. It starts from the user's latest original 42-tab diagram file and paper, revises only the 20 requested tabs, and removes inventory forecasting from the project scope. The dated material below records earlier work; its planned-forecast statements are obsolete.
 
 Revised October 14, 2026 against the paper and the Sprint 1–3 prototype at commit `6640e14`.
@@ -43,8 +45,7 @@ All existing wording, participant names, guards, reference titles, original cell
 - Keep return completion separate from clearance settlement. Each item's Returned + Broken + Lost + Consumed quantities must equal Issued; reusable equipment cannot be Consumed. Reject an incomplete return before changing records or stock.
 - Require a Completed Borrowing Slip before clearance creation. Head Laboratory checks settlement evidence; Class Representatives view only permitted clearance records.
 - Treat the assigned Faculty or Dean decision as final. Staff issue items against Approved reservations.
-- Use six DFD processes. Account management is Process 2.0, issue is 5.3, completed usage is 6.2, clearance is 6.3, and Daily Tasks are 6.6.
-- Keep Daily Task Records D7 separate from completed Laboratory Usage Logs D11. Reports and forecasts use actual completed usage.
+- Use six DFD processes. Account management is Process 2.0, issue is 5.3, completed usage is 6.2, clearance is 6.3.
 - Identify the chatbot, Inventory Forecast and End-Term Report as planned Sprint 4 features. Keep the paper's two-day advance requirement explicit as a gap in the reviewed prototype.
 
 ## Agile methodology
@@ -75,7 +76,7 @@ Added [MAIN - ERD - Proposed Database](https://app.diagrams.net/#G1gZt00Fr8-utGb
 
 The new proposed database design uses the draft's native draw.io swimlane tables and individually editable field rows. Its 31 tables contain 200 fields and 60 relationships attached to their key rows. Borders, text and connectors are black, with straight horizontal and vertical connector segments and crow's-foot relationship markers. Tables are arranged on a large canvas for editing and zooming.
 
-The model links account roles and profiles to one account identity, records student borrowers without requiring login accounts, and separates official class schedules from reservations. Requested items and students belong to their reservation; actual issued items and borrowers belong to their Borrowing Slip. Clearance identifies the affected item and student from the same Completed Slip. Completed usage is recorded once per slip, Daily Tasks remain separate, and disposal can identify a broken returned item. Approved Laboratory Information and Chat History are marked as planned Sprint 4 records. Reports and forecasts are derived from completed usage and inventory.
+The model links account roles and profiles to one account identity, records student borrowers without requiring login accounts, and separates official class schedules from reservations. Requested items and students belong to their reservation; actual issued items and borrowers belong to their Borrowing Slip. Clearance identifies the affected item and student from the same Completed Slip. Completed usage is recorded once per slip, and disposal can identify a broken returned item. Approved Laboratory Information and Chat History are marked as planned Sprint 4 records. Reports and forecasts are derived from completed usage and inventory.
 
 The diagram includes plain-language key definitions and rules for approval routing, return quantities, clearance, uniqueness and linked records. It is a proposed relational design for the paper and system flows; it does not claim that the prototype's in-memory records are already stored in these database tables. The existing paper and application code were not changed.
 
@@ -107,15 +108,15 @@ Checks verified fitting labels, table spacing, unique IDs, valid references, all
 
 On October 14, copied the same editable proposed ERD into the user's [existing diagrams file](https://drive.google.com/file/d/1_tkk8Hjre-QkEIqz7UFSlidJl18cXNfh/view?usp=drivesdk) as tab 42, `MAIN - ERD - Proposed Database`. All 41 original tabs and the copied ERD page retain their complete page content. Rendering and downloaded readback verified the transfer. The source file is unchanged.
 
-The [data-store correspondence review](erd-dfd-correspondence.md) maps the 31 tables, including linked and lookup tables, to the supplied DFD stores. Every shown store has corresponding ERD tables. The saved DFDs still combine Reservations and Approvals under D2, although those ERD tables are separate. The ERD's Daily Task records have no corresponding D7 store in the supplied DFDs. These findings were recorded without changing the DFD pages, proposed schema, application or paper.
+The [data-store correspondence review](erd-dfd-correspondence.md) maps the 31 tables, including linked and lookup tables, to the supplied DFD stores. Every shown store has corresponding ERD tables. The saved DFDs still combine Reservations and Approvals under D2, although those ERD tables are separate. These findings were recorded without changing the DFD pages, proposed schema, application or paper.
 
-### Simplified Sprint 1-3 ERD (current)
+### Simplified Sprint 1-3 ERD (earlier revision)
 
 On October 15, simplified the proposed ERD in the user's existing 42-tab diagrams file to **18 tables, 150 editable fields and 36 relationships**. Fixed lookups become fields with values/examples shown, subject details move into classes, and faculty/staff/representative profiles move into accounts. Approved Laboratory Information and Chat History are removed as planned Sprint 4 tables. Completed usage becomes a view over slips and issued items instead of two duplicate tables.
 
 The same tab name, ID and position are retained, with all other 41 pages preserved byte for byte. Native rows and direct PK-FK connectors remain. Routes were computed locally and checked for table crossings; official draw.io Desktop renders were reviewed at full-page and detail scales. See [simplification details](erd-simplification.md) and the updated [DFD correspondence](erd-dfd-correspondence.md). Sources, tools, validations and previews remain in ignored `artifacts/erd-simplification-20261015/`. The earlier source file, paper and application code are unchanged. The uploaded file was downloaded again and matched the validated local file byte for byte (SHA-256 `47902f722ad244d3d51802f7fd5436a085f908aad114ccf5108c91c5b60d9819`).
 
-### SQL type notation and direct store correspondence (current)
+### SQL type notation and direct store correspondence (earlier revision)
 
 The user's October 15 clarification replaces example/choice values with parenthesized SQL types and displays only PK/FK key markers. The ERD now contains **19 tables, 153 typed fields and 37 relationships**. Every in-scope numbered DFD store has a matching main table identified in its header. Reservations and Approvals remain separate; no new DFD store number is invented. D11 Laboratory Usage Logs is restored as a minimal log containing its PK, a completed-slip FK and completion timestamp; item details reuse the existing borrowing rows. Sprint 4 tables remain excluded.
 
@@ -123,7 +124,7 @@ The latest source includes the user's removal of several notes; those edits rema
 
 The uploaded file was downloaded again and matched the validated local file byte for byte (SHA-256 `cc9dbf23c0582e4a5c94f8da9c3e6dffd3f197ef3cb441d7fd4bc4080f5ef708`).
 
-### ERD readability and connector cleanup (current)
+### ERD readability and connector cleanup (earlier revision)
 
 The October 15 follow-up removes data-store subtitles from every table header, increases header/field fonts to 22/18 points, borders all 153 field rows and orders each table as PK, FKs, then other fields. Table gaps are reduced from an average of 218.8 pixels to 74 pixels. Busy primary keys use separate endpoint positions rather than stacked symbols; all 37 relationships retain their endpoints and cardinalities, with enlarged crow's-foot markers and protected approach space. Connector routes have no shared segments and maintain at least 10 pixels between parallel lines.
 
