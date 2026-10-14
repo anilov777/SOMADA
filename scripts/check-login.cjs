@@ -185,7 +185,7 @@ async function checkErrorPlacement(page) {
       await login.getByLabel('Password', { exact: true }).fill(password);
       await login.getByRole('button', { name: 'Sign In', exact: true }).click();
       await login.waitForURL(base + '/dashboard/' + destination);
-      await login.locator('main h1').waitFor();
+      await login.locator('main h1, main h2').first().waitFor();
       const user = (await (await context.request.get(base + '/api/demo/session')).json()).user;
       assert.equal(user.role, sessionRoles[key] || key, 'Server uses the authenticated role');
       const prefix = '/dashboard/' + destination.split('/')[0];

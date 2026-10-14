@@ -147,10 +147,10 @@ export default function Home() {
           </fieldset>
         </form>
         </> : <>
-          <div className="welcome"><h1 id="welcome-title">Welcome</h1></div>
+          <div className="welcome login-role-welcome"><h1 id="welcome-title">Welcome!<span>Are you a…</span></h1></div>
           <div className="login-role-grid" role="group" aria-label="Choose your role">
-            {loginRoles.map(role => <button key={role.id} ref={button => { if (button) roleButtons.current[role.id] = button; else delete roleButtons.current[role.id]; }} className="login-role-option" type="button" aria-label={role.label} onClick={() => changeRole(role.id)}>
-              <Icon name={role.icon} /><strong>{role.label}</strong><span>{role.description}</span>
+            {loginRoles.map(role => <button key={role.id} ref={button => { if (button) roleButtons.current[role.id] = button; else delete roleButtons.current[role.id]; }} className={`login-role-option role-${role.id}`} type="button" aria-label={role.label} onClick={() => changeRole(role.id)}>
+              <span className="login-role-arrow" aria-hidden="true">↗</span><span className="login-role-icon"><Icon name={role.icon} /></span><strong>{role.label}</strong><span className="login-role-description">{role.description}</span>
             </button>)}
           </div>
         </>}

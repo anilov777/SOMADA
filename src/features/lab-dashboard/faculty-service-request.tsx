@@ -115,9 +115,9 @@ export default function FacultyServiceRequest() {
         </li>)}
       </ol>
     </nav>
-    <header className="request-page-heading"><h1 id="request-page-title">Create a Laboratory Service Request</h1><p>Request laboratory services, equipment, and materials for your faculty activities.</p></header>
     <section className={`request-laboratory-panel ${step !== "laboratory" ? "request-type-panel" : ""}`} aria-labelledby="request-step-title">
-      <header className="request-laboratory-heading"><h2 ref={heading} id="request-step-title" tabIndex={-1}>{headings[step].title}</h2><p>{headings[step].description}</p></header>
+      <header className="request-page-heading workspace-section-heading"><h1 id="request-page-title">Create a Laboratory Service Request</h1></header>
+      <header className="request-laboratory-heading"><h2 ref={heading} id="request-step-title" tabIndex={-1}>{headings[step].title}</h2></header>
       {step === "laboratory" ? <RequestLaboratoryChoices laboratory={laboratory} onChange={(value) => {
         if (value === laboratory) return;
         setLaboratory(value); setSchedule(createScheduleDraft(value, scheduleType, schedule.date, undefined, scheduleData.classes)); setItems((previous) => itemsForLaboratory(previous, value)); setConfirmed(false);
@@ -142,17 +142,17 @@ export default function FacultyServiceRequest() {
         onChange={(rowId, patch) => { setItems((previous) => previous.map((item) => item.rowId === rowId ? { ...item, ...patch, rowId } : item)); setConfirmed(false); }}
         onRemove={(rowId) => { setItems((previous) => previous.filter((item) => item.rowId !== rowId)); setConfirmed(false); }}
         onNotesChange={(value) => { setNotes(value); setConfirmed(false); }} /> : <>
-          {receipt && <section className="request-demo-receipt" role="status" aria-labelledby="faculty-receipt-title"><h3 ref={receiptHeading} id="faculty-receipt-title" tabIndex={-1}>Demo Request Submitted</h3><p>Reference: <strong>{receipt.reference}</strong></p><p>Demo status: <strong>{receipt.snapshot.status}</strong></p>{receipt.snapshot.recipient && <p>For approval by: <strong>Dean</strong></p>}<p>The requested room time is blocked in the demo calendar while this request is pending. No notification was sent.</p><Link href="/dashboard/faculty/reservation-status">View Request Status</Link></section>}
+          {receipt && <section className="request-demo-receipt" role="status" aria-labelledby="faculty-receipt-title"><h3 ref={receiptHeading} id="faculty-receipt-title" tabIndex={-1}>Demo Request Submitted</h3><p>Reference: <strong>{receipt.reference}</strong></p><p>Demo status: <strong>{receipt.snapshot.status}</strong></p>{receipt.snapshot.recipient && <p>For approval by: <strong>Dean</strong></p>}<Link href="/dashboard/faculty/reservation-status">View Request Status</Link></section>}
           <FacultyRequestReview draft={receipt?.snapshot ?? draft} classes={scheduleData.classes} confirmed={confirmed} locked={Boolean(receipt)} onConfirmedChange={setConfirmed} onEdit={editStep} />
           {!receipt && error && <p className="request-review-error" role="status">{error}</p>}
         </>}
       {submitError && <p className="request-review-error" role="alert">{submitError}</p>}
-      <footer className="request-laboratory-actions" inert={submitting}>
+      <div className="request-laboratory-actions" inert={submitting}>
         {receipt ? <><Link href="/dashboard/faculty" className="request-cancel-button">Back to Dashboard</Link><button type="button" className="request-next-button" onClick={startNew}>Create Another Request</button></> : <>
           {index === 0 ? <Link href="/dashboard/faculty" className="request-cancel-button">Cancel</Link> : <button type="button" className="request-back-button" onClick={() => editStep(steps[index - 1])}><LabIcon name="arrow" />Back</button>}
           {step === "review" ? <button type="button" className="request-next-button" disabled={!confirmed || Boolean(error)} title={error ?? (!confirmed ? "Confirm that you have reviewed the request details." : undefined)} onClick={submit}>{submitting ? "Submitting…" : "Submit Demo Request"} <LabIcon name="arrow" /></button> : <button type="button" className="request-next-button" disabled={Boolean(error)} title={error ?? undefined} onClick={() => { if (!error && nextStep) editStep(nextStep); }}>Next: {nextStep && headings[nextStep].progress} <LabIcon name="arrow" /></button>}
         </>}
-      </footer>
+      </div>
     </section>
   </main>;
 }

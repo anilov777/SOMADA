@@ -117,7 +117,7 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
       await login.getByLabel('Password', { exact: true }).fill(password);
       await login.getByRole('button', { name: 'Sign In', exact: true }).click();
       await login.waitForURL(base + '/dashboard/' + role);
-      await login.locator('main h1').waitFor();
+      await login.locator('main h1, main h2').first().waitFor();
       const session = await (await user.request.get(base + '/api/demo/session')).json();
       assert.equal(session.user.role, role);
       assert.equal(session.user.principalId, created.account.id);

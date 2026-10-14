@@ -92,7 +92,6 @@ export default function LaboratoryServiceRequest() {
   const reviewError = scheduleData.loading ? "Loading official schedule…" : scheduleData.error || serviceRequestError(draft, scheduleData.blocksFor(scheduleDraft), scheduleData.classes);
   const canSubmit = confirmed && !reviewError && !receipt;
   const stepTitles = ["Choose Laboratory", "Select Request Type", "Select Schedule Type", "Schedule & Room Availability", "Equipment & Materials", "Review Information"];
-  const stepDescriptions = ["Select the laboratory where you want to make a service request.", "Choose the type of reservation you want to make.", "Choose when you want to schedule your laboratory session.", "Check the room's regular schedules and existing requests, then choose your session block.", "Add any equipment, materials, or special setup needed for your laboratory session.", "Review your request details and approval recipient before submitting."];
 
   function editStep(target: 1 | 2 | 3 | 4 | 5) {
     if (receipt) return;
@@ -166,15 +165,10 @@ export default function LaboratoryServiceRequest() {
       </ol>
     </nav>
 
-    <header className="request-page-heading">
-      <h1 id="request-page-title">Create a Laboratory Service Request</h1>
-      <p>Submit a request for laboratory equipment, materials, or special setup for your laboratory sessions.</p>
-    </header>
-
     <section className={`request-laboratory-panel ${step > 1 ? "request-type-panel" : ""}`} aria-labelledby="request-step-title">
+      <header className="request-page-heading workspace-section-heading"><h1 id="request-page-title">Create a Laboratory Service Request</h1></header>
       <header className="request-laboratory-heading">
         <h2 ref={heading} id="request-step-title" tabIndex={-1}>{stepTitles[step - 1]}</h2>
-        <p>{stepDescriptions[step - 1]}</p>
       </header>
 
       {step === 1 ? <RequestLaboratoryChoices laboratory={laboratory} onChange={(id) => { if (id !== laboratory) { setLaboratory(id); setScheduleDraft(createScheduleDraft(id, scheduleType, scheduleDraft.date, undefined, scheduleData.classes)); setItems((previous) => itemsForLaboratory(previous, id)); setApprover(null); setConfirmed(false); } }} /> : step === 2 ? <><fieldset className="request-type-options">
@@ -216,7 +210,7 @@ export default function LaboratoryServiceRequest() {
             <h3 ref={receiptHeading} id="request-receipt-title" tabIndex={-1}>Demo Request Submitted</h3>
             <p>Reference: <strong>{receipt.reference}</strong></p>
             <p>Selected approver: <strong>{receipt.snapshot.recipient.name}{receipt.snapshot.recipient.role === "FACULTY" ? " (Faculty)" : ""}</strong></p>
-            <p>The requested room time is blocked in the demo calendar while this request is pending. No notification was sent.</p><Link href="/dashboard/classrep/my-reservations">View Request Status</Link>
+            <Link href="/dashboard/classrep/my-reservations">View Request Status</Link>
           </section>}
           <RequestInformationReview draft={receipt?.snapshot ?? draft} classes={scheduleData.classes} confirmed={confirmed} locked={Boolean(receipt)}
             onApproverChange={(recipient) => { setApprover(recipient); setConfirmed(false); }} onConfirmedChange={setConfirmed} onEdit={editStep} />
@@ -224,7 +218,7 @@ export default function LaboratoryServiceRequest() {
         </>}
 
       {submitError && <p className="request-review-error" role="alert">{submitError}</p>}
-      <footer className="request-laboratory-actions" inert={submitting}>
+      <div className="request-laboratory-actions" inert={submitting}>
         {receipt ? <>
           <Link href="/dashboard/classrep" className="request-cancel-button">Back to Dashboard</Link>
           <button type="button" className="request-next-button" onClick={startNewRequest}>Create Another Request</button>
@@ -247,7 +241,7 @@ export default function LaboratoryServiceRequest() {
           <button type="button" className="request-back-button" onClick={() => editStep(5)}><LabIcon name="arrow" />Back</button>
           <button type="button" className="request-next-button" disabled={!canSubmit} title={reviewError ?? (!confirmed ? "Confirm that you have reviewed the request details." : undefined)} onClick={submitDemoRequest}>{submitting ? "Submitting…" : "Submit Demo Request"} <LabIcon name="arrow" /></button>
         </>}
-      </footer>
+      </div>
     </section>
   </main>;
 }

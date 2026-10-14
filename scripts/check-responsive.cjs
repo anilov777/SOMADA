@@ -20,8 +20,8 @@ const viewports = [320, 390, 600, 768, 800, 801, 860, 861, 1024, 1101, 1440].map
 viewports.push({ width: 768, height: 390 }, { width: 1024, height: 600 });
 const accounts = {
   headlab: [...demoCheckAccounts.headlab, 'head-laboratory', ['overview', 'account-management', 'schedule-management', 'inventory-overview', 'daily-tasks', 'waste-disposal', 'notifications', 'reservation-requests', 'borrowing-returns', 'clearance-management', 'physics-logs', 'circuits-logs', 'profile']],
-  faculty: [...demoCheckAccounts.faculty, 'faculty', ['', 'service-request', 'request-review', 'schedule', 'profile']],
-  classrep: [...demoCheckAccounts.classrep, 'classrep', ['', 'service-request', 'my-reservations', 'schedule', 'profile']],
+  faculty: [...demoCheckAccounts.faculty, 'faculty', ['', 'service-request', 'request-review', 'schedule', 'borrowing-slips', 'profile']],
+  classrep: [...demoCheckAccounts.classrep, 'classrep', ['', 'service-request', 'my-reservations', 'schedule', 'borrowing-slips', 'profile']],
   dean: [...demoCheckAccounts.dean, 'dean', ['', 'request-review', 'decision-history', 'profile']],
   physics: [...demoCheckAccounts.physics, 'physics-laboratory', ['', 'manage-inventory', 'borrowing-slip-records', 'laboratory-records', 'profile']],
   circuits: [...demoCheckAccounts.circuits, 'circuits-laboratory', ['', 'manage-inventory', 'reservation-requests', 'waste-disposal', 'profile']],
@@ -105,6 +105,9 @@ async function inspectLayout(page) {
       titleTag: title?.tagName ?? null,
       contentWidth: main?.getBoundingClientRect().width ?? null,
       mainLabel: main?.getAttribute('aria-label') ?? null,
+      outerIntroductions: main?.querySelectorAll(':scope > .proto-heading, :scope > .account-page-heading, :scope > .lab-page-heading, :scope > .request-page-heading').length ?? 0,
+      footerCount: main?.querySelectorAll('footer').length ?? 0,
+      outsideTitles: main?.classList.contains('login-page') ? [] : [...(main?.querySelectorAll('h1') ?? [])].filter(element => !element.closest('.account-panel, .lab-panel, .request-laboratory-panel')).map(element => element.textContent.trim()),
       refreshActions: [...(main?.querySelectorAll('button') ?? [])].filter(button => /^Refresh(?: Data| Requests| blocks)?$/.test(button.textContent.trim())).map(button => {
         const panel = button.closest('.account-panel, .lab-panel, .request-availability-panel');
         const action = button.getBoundingClientRect(), bounds = panel?.getBoundingClientRect();
@@ -134,6 +137,8 @@ async function captureScreen(page, role, section, viewport) {
   check(layout.documentWidth <= layout.viewportWidth + 1 && layout.bodyWidth <= layout.viewportWidth + 1, `${label}: no horizontal page scrolling`, layout.offenders.slice(0, 12));
   check(layout.offenders.length === 0, `${label}: content remains inside the viewport`, layout.offenders.slice(0, 12));
   check(layout.clippedText.length === 0, `${label}: text does not spill out of its layout box`, layout.clippedText.slice(0, 12));
+  check(layout.outerIntroductions === 0 && layout.footerCount === 0, `${label}: no duplicate outer introductions or footers`);
+  check(layout.outsideTitles.length === 0, `${label}: section titles are inside their content panels`, layout.outsideTitles);
   if (layout.headerBottom !== null && layout.headingTop !== null) {
     check(layout.headingTop >= layout.headerBottom - 1, `${label}: page heading starts below navigation`, { headerBottom: layout.headerBottom, headingTop: layout.headingTop });
   }
@@ -141,7 +146,7 @@ async function captureScreen(page, role, section, viewport) {
   else check(Boolean(layout.mainLabel), `${label}: content without a heading has an accessible name`);
   for (const action of layout.refreshActions) check(action.visible && action.insidePanel && action.visibleContainer && action.fits, `${label}: ${action.label} is visible inside its container`, action);
   const isHome = section === '' || section === 'overview';
-  if ((isHome && [320, 390, 768, 1101, 1440].includes(viewport.width) && viewport.height === 1000) || (section === 'account-management' && [320, 768].includes(viewport.width) && viewport.height === 1000) || (section === 'service-request' && viewport.width === 390) || (section === 'login' && [320, 390, 768, 1440].includes(viewport.width)) || viewport.height === 390 && isHome) {
+  if ((isHome && [320, 390, 768, 1101, 1440].includes(viewport.width) && viewport.height === 1000) || (section === 'account-management' && [320, 768].includes(viewport.width) && viewport.height === 1000) || (section === 'borrowing-slips' && [390, 1440].includes(viewport.width)) || (section === 'service-request' && viewport.width === 390) || (section === 'login' && [320, 390, 768, 1440].includes(viewport.width)) || viewport.height === 390 && isHome) {
     await page.screenshot({ path: path.join(out, `${role}-${section || 'home'}-${viewport.width}x${viewport.height}.png`), fullPage: true });
   }
 }

@@ -21,8 +21,9 @@ export default function RequestStudentFields({ section, requestType, groupStuden
 
   return <section className="request-students-panel" aria-labelledby="request-students-title">
     <header className="request-students-heading">
-      <div><h2 id="request-students-title">{isGroup ? "Group Students" : "Student Information"}</h2><p>{isGroup ? "Enter the name and NU Student ID for each participating student." : "Enter the name and NU Student ID of the student using the laboratory."} Section is fixed to your assigned class.</p></div>
+      <div><h2 id="request-students-title">{isGroup ? "Group Students" : "Student Information"}</h2><p role="status">{completedCount} {completedCount === 1 ? "student" : "students"} entered</p></div>
       <span className="request-class-badge">Section: {assignedSection}</span>
+      {isGroup && <button type="button" className="request-add-student" onClick={onAddStudent}><LabIcon name="plus" />Add Student</button>}
     </header>
 
     <div className="request-student-rows">
@@ -43,9 +44,5 @@ export default function RequestStudentFields({ section, requestType, groupStuden
       })}
     </div>
 
-    <footer className="request-students-footer">
-      {isGroup && <button type="button" className="request-add-student" onClick={onAddStudent}><LabIcon name="plus" />Add Student</button>}
-      <p role="status">{completedCount} {completedCount === 1 ? "student" : "students"} entered{isGroup ? ` · ${assignedSection}` : " · Student Only"}</p>
-    </footer>
   </section>;
 }

@@ -99,7 +99,6 @@ export default function RequestRoomAvailability({ laboratory, scheduleType, draf
       </div>
       <div className={`availability-selection-status ${hasSelection ? "is-valid" : draft.startTime && draft.endTime ? "is-error" : ""}`} role="status"><LabIcon name={hasSelection ? "check-circle" : "clock"} /><p>{hasSelection ? `${displayDate(draft.date, { weekday: "short", month: "short", day: "numeric", year: "numeric" })} · ${selectedRoom?.label} · ${displayTime(start)}–${displayTime(end)}` : error}</p></div>
       {inspectedBlock && <aside className="availability-block-details"><div><strong>{inspectedBlock.title} · {inspectedBlock.section}</strong><p>{displayDate(inspectedBlock.date, { weekday: "long", month: "short", day: "numeric" })} · {displayTime(inspectedBlock.start)}–{displayTime(inspectedBlock.end)} · {selectedRoom?.label}</p><p>{inspectedBlock.reference ? `${inspectedBlock.reference} · Out-of-Schedule · ${inspectedBlock.kind === "pending" ? "Pending approval" : "Approved"}` : `${inspectedBlock.kind === "lecture" ? "Regular lecture" : "Regular laboratory session"} · ${inspectedBlock.faculty}`}</p></div><button type="button" className="lab-icon-button" aria-label="Close block details" onClick={() => setInspectedBlock(null)}><LabIcon name="close" /></button></aside>}
-      <p className="availability-draft-note">Your selection is a draft and does not reserve the room.</p>
     </section>
   </div>;
 }

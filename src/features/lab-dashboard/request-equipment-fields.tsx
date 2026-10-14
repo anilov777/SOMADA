@@ -56,7 +56,6 @@ export default function RequestEquipmentFields({ laboratory, items, notes, onAdd
           })}
         </div>
         {!filtered.length && <div className="equipment-empty"><LabIcon name="search" /><strong>No matching items</strong><p>Try another search or category.</p><button type="button" onClick={() => { setSearch(""); setCategory("ALL"); }}>Clear filters</button></div>}
-        <p className="equipment-sample-note">Current prototype stock on hand. Availability for the selected session is checked on submission and issue.</p>
       </section>
       <aside className="equipment-request-list" aria-labelledby="equipment-list-title">
         <header><h3 id="equipment-list-title"><LabIcon name="report" />Request List</h3><span className="equipment-list-count" aria-label={`${items.length} item types selected`}>{items.length}</span></header>
@@ -72,13 +71,12 @@ export default function RequestEquipmentFields({ laboratory, items, notes, onAdd
           </li>;
         })}</ul> : <div className="equipment-empty equipment-list-empty"><LabIcon name="inventory" /><strong>{additional.length ? "No catalogue items selected" : "Your list is empty"}</strong><p>Add items from the catalogue, or continue without equipment.</p></div>}
         {additional.length > 0 && <p className="equipment-additional-count">{additional.length} additional {additional.length === 1 ? "item" : "items"} listed below.</p>}
-        <p className="equipment-list-notice" role="status">{items.length ? `${items.length} item ${items.length === 1 ? "type" : "types"} selected. Adjust quantities before continuing.` : "Equipment and materials are optional."}</p>
       </aside>
     </div>
     {loadError && <p className="request-review-error" role="alert">{loadError} <button type="button" onClick={() => setRetry(value => value + 1)}>Retry</button></p>}
     {!liveCatalog && !loadError && <p role="status">Loading current equipment stock...</p>}
     <section className="equipment-additional" aria-labelledby="equipment-additional-title">
-      <header><div><h3 id="equipment-additional-title">Additional Items</h3><p>Need something outside the catalogue? Describe it for the laboratory staff.</p></div><button type="button" className="request-add-student" onClick={() => onAdd()}>+ Add Equipment / Material</button></header>
+      <header><h3 id="equipment-additional-title">Additional Items</h3><button type="button" className="request-add-student" onClick={() => onAdd()}>+ Add Equipment / Material</button></header>
       <div className="request-item-rows">
       {additional.map((item, index) => <fieldset key={item.rowId} className="request-item-row">
         <legend>Item {index + 1}</legend>
