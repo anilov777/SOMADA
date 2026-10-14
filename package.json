@@ -24,6 +24,7 @@
     "check:source": "node scripts/check-source.cjs",
     "check:security": "node scripts/check-security.cjs",
     "check:accounts": "node scripts/check-accounts.cjs",
+    "check:login": "node scripts/check-login.cjs",
     "check:hosting": "node scripts/check-hosting.cjs",
     "check:prototype": "node scripts/check-prototype.cjs",
     "check:responsive": "node scripts/check-responsive.cjs"

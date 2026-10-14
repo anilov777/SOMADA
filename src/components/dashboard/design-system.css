@@ -86,6 +86,25 @@ body { color: var(--somada-text); }
 .login-layout input::placeholder { color: var(--somada-muted); }
 .login-access-help { align-self: flex-end; display: block; margin: 20px 0 0 auto; background: none; border: 0; padding: 8px 0; color: var(--somada-navy); font-size: 14px; font-weight: 600; }
 .login-layout .sign-in { margin-top: 30px; height: 56px; background: var(--somada-navy); border-radius: 10px; }
+.login-step { min-width: 0; min-height: 560px; display: flex; flex-direction: column; justify-content: center; animation: login-fade-in 220ms ease-out both; }
+.login-step.is-leaving { animation: login-fade-out 160ms ease-in both; pointer-events: none; }
+.login-role-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.login-role-option { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-width: 0; min-height: 150px; padding: 20px 10px; border: 1px solid transparent; border-radius: 12px; background: var(--somada-canvas); text-align: center; transition: background 150ms, border-color 150ms; }
+.login-role-option:hover { background: #edf3ff; border-color: #bfd0ec; }
+.login-role-option svg, .login-selected-role svg { width: 24px; height: 24px; color: #2263eb; flex-shrink: 0; }
+.login-role-option strong { font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--somada-text); }
+.login-role-option span { font-size: 11px; line-height: 1.6; color: var(--somada-muted); }
+.login-change-role { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px; padding: 6px 0; border: 0; background: transparent; color: var(--somada-navy); font-size: 13px; font-weight: 600; }
+.login-change-role svg { width: 18px; height: 18px; }
+.login-change-role:disabled { opacity: .6; cursor: wait; }
+.login-selected-role { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 15px; font-weight: 600; }
+.login-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
+@keyframes login-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes login-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .login-step, .login-step.is-leaving { animation: none; }
+  .login-role-option { transition: none; }
+}
 .records-as-cards, .records-as-tiles { overflow: visible; margin: 0; }
 .records-as-cards .proto-record-table, .records-as-tiles .proto-record-table { display: block; width: 100%; }
 .records-as-cards .proto-record-table thead, .records-as-tiles .proto-record-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -192,6 +211,10 @@ body { color: var(--somada-text); }
   .login-layout .input-wrap, .login-layout .sign-in { height: 48px; }
   .login-layout .field-group + .field-group { margin-top: 18px; }
   .login-layout .sign-in { margin-top: 18px; }
+  .login-role-grid { gap: 10px; }
+  .login-step { min-height: 510px; }
+  .login-role-option { min-height: 140px; padding: 16px 8px; gap: 10px; }
+  .login-change-role { margin-bottom: 18px; }
 }
 @media (max-width: 600px) {
   .login-page.login-page { padding: 20px 16px; }

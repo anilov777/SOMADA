@@ -6,7 +6,7 @@ The laboratory reference uses Inter, navy `#06235e`, gold `#f5be2b`, warm border
 
 | Reference screen | Figma node | Implementation |
 | --- | --- | --- |
-| Login | `1:2139` | Two-column campus/brand panel and sign-in form; Account ID accepts NU email or Student ID. Password help directs users to Head Laboratory. |
+| Login | `1:2139` | Two-column campus/brand panel with the user's four role choices before sign-in. Account ID accepts the role's NU email or Student ID. Password help directs users to Head Laboratory. |
 | Main Dashboard | `142:2442` | Inventory and request counters, charts from completed returns, latest borrowing record, working quick-access links. |
 | Inventory | `142:2872` | Responsive item tiles, category buttons, laboratory/status/search filters, editing, deletion and pagination. |
 | Service Request Records | `142:430` | Request cards, subject/section/session metadata, laboratory labels, live decisions and issue actions. |
@@ -20,6 +20,8 @@ The laboratory reference uses Inter, navy `#06235e`, gold `#f5be2b`, warm border
 The implementation uses live prototype records instead of Figma's sample names, quantities, charts, and timetable screenshots. It retains the existing data fields and approval rules. Reference-only daily review columns, external reports, and maintenance workflows are not introduced as non-working controls. End-term reporting remains outside the current Sprint 1–3 scope.
 
 Branding, campus imagery, navigation icons, and record metadata icons are downloaded locally in `public/design`. Inter is served locally from `public/fonts` with its license. Temporary Figma URLs and reference screenshots are not runtime assets. Page and tab transitions use a short fade/slide and honor reduced-motion preferences. Page-bottom prototype notes, the login footer, and the sidebar motto are removed; functional form actions and pagination remain available.
+
+The login role chooser follows the supplied four-option screenshot: Class Representative, Faculty, Dean, and Laboratory Personnel, with blue cap/book/shield/flask icons and the supplied access descriptions. The chooser fades out in 160ms and the selected sign-in screen fades in in 220ms. Change role reverses the flow and discards credentials; keyboard focus moves to Account ID and returns to the previous choice. Reduced motion removes both fades. Laboratory Personnel groups the three laboratory roles, while authentication still verifies the account's actual role and rejects a mismatched selection before creating a session. Existing API clients may omit the selection and continue to authenticate by credentials.
 
 Account passwords are generated on the server and retained as salted hashes. Head Laboratory receives a one-time credential card with selectable fields and a copy button. The account regression checks create two Faculty and two Class Representative accounts through the browser, log in with each generated password, and verify role-only navigation plus direct URL/API restrictions. Local screenshots and verification reports are ignored by Git; test passwords are kept in private environment configuration.
 

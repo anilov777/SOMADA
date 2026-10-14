@@ -34,6 +34,8 @@ npm start -- --port 3213
 
 Head Laboratory can create Faculty and Class Representative accounts from the two tabs inside Account Management. New passwords are generated on the server, displayed once in a credential card with a copy button for manual handover, and retained as salted password hashes. Account changes and sessions persist until the server restarts.
 
+Choose Class Representative, Faculty, Dean, or Laboratory Personnel before entering credentials. Laboratory Personnel includes Head Laboratory, Physics Staff, and Circuits Staff. The choices and sign-in form fade between screens; Change role returns to the choices and clears the form. The selected category must match the authenticated account, whose saved role determines its dashboard and permissions. Reduced-motion preferences disable the fades.
+
 ## Deploy and share
 
 The [Render Blueprint](render.yaml) runs the full application from this private repository and supplies a public HTTPS link for reviewers. Follow the [deployment guide](docs/deployment.md) to connect the repository, set passwords privately, and share the link. The current prototype's data and sessions reset on server restart, including when a Free service sleeps.
@@ -105,6 +107,7 @@ npx playwright install chromium
 npm run check:prototype
 npm run check:security
 npm run check:accounts
+npm run check:login
 npm run check:responsive
 ```
 
@@ -113,3 +116,5 @@ npm run check:responsive
 Reports and screenshots are generated under ignored `artifacts/` directories. The local cleanup archive is in ignored `.archive/`: original sources, retired scripts/screens/documents, and earlier captures remain available there. Neither folder is part of a GitHub export.
 
 The account check starts an isolated production server on port 3219 by default. It signs in through the Head Laboratory interface, creates two Faculty and two Class Representative accounts, copies each generated credential, and signs in through the login form. It verifies role-specific navigation, direct URL and API restrictions, password preservation after edits, session revocation for inactive accounts, legacy account URL redirects, responsive credential cards, and reduced-motion transitions. It clears the test clipboard and removes created accounts. Set `ACCOUNTS_URL` to verify an authorized deployed instance instead; this creates uniquely named test accounts there and cleans up only those accounts, including on failure.
+
+The login check starts an isolated production server on port 3220. It checks all four role choices, both fade directions, keyboard focus, cleared credentials on role changes, reduced motion, phone/tablet/desktop layouts, all six supplied role logins, invalid categories, incorrect passwords, mismatched-role rejection, session preservation, and logout. Set `LOGIN_URL` to verify a deployed instance; this check creates sessions but no accounts or transaction records.
