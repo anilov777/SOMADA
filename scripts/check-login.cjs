@@ -20,6 +20,14 @@ const roles = [
 ];
 const sessionRoles = { physics: 'physics-staff', circuits: 'circuits-staff' };
 
+async function waitForChoices(page) {
+  await page.getByRole('group', { name: 'Choose your role' }).waitFor();
+  await page.waitForFunction(() => {
+    const step = document.querySelector('.login-step');
+    return step && !step.inert && getComputedStyle(step).animationName === 'none';
+  });
+}
+
 async function checkErrorPlacement(page) {
   const alert = page.locator('.login-card').getByRole('alert');
   assert.equal(await alert.evaluate(element => getComputedStyle(element).color), 'rgb(180, 35, 24)', 'Sign-in error is red');
@@ -50,7 +58,7 @@ async function checkErrorPlacement(page) {
     const page = await visitor.newPage();
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base);
-    await page.getByRole('group', { name: 'Choose your role' }).waitFor();
+    await waitForChoices(page);
     assert.equal(await page.locator('form, input').count(), 0, 'Sign-in fields appear only after selection');
     assert.equal(await page.locator('.login-role-option').count(), 4);
     assert.equal(await page.locator('.welcome p').count(), 0, 'Role chooser has no instructional caption');
@@ -86,7 +94,7 @@ async function checkErrorPlacement(page) {
       await page.getByRole('button', { name: 'Show password', exact: true }).click();
       await page.getByRole('button', { name: 'Forgot password?', exact: true }).click();
       await page.getByRole('button', { name: 'Change role', exact: true }).click();
-      await page.getByRole('group', { name: 'Choose your role' }).waitFor();
+      await waitForChoices(page);
       assert.equal(await page.locator('input').count(), 0, 'Returning to choices unmounts credentials');
       await page.waitForFunction(expected => document.activeElement?.getAttribute('aria-label') === expected, label);
     }
@@ -111,7 +119,7 @@ async function checkErrorPlacement(page) {
     await page.getByText('Please enter your password.', { exact: true }).waitFor();
     await checkErrorPlacement(page);
     await page.getByRole('button', { name: 'Change role', exact: true }).click();
-    await page.getByRole('group', { name: 'Choose your role' }).waitFor();
+    await waitForChoices(page);
 
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
@@ -128,16 +136,18 @@ async function checkErrorPlacement(page) {
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${label} form fits ${width}px`);
         if (label === 'Faculty') await page.screenshot({ path: path.join(out, `sign-in-${width}.png`), fullPage: true, animations: 'disabled' });
         await page.getByRole('button', { name: 'Change role', exact: true }).click();
-        await page.getByRole('group', { name: 'Choose your role' }).waitFor();
+        await waitForChoices(page);
       }
     }
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.getByRole('button', { name: 'Faculty', exact: true }).focus();
     await page.keyboard.press('Enter');
     await page.getByLabel('Account ID', { exact: true }).waitFor();
+    await page.waitForFunction(() => document.activeElement?.id === 'account-id');
+    assert.equal(await page.locator('.login-selected-role').innerText(), 'Faculty', 'Keyboard selection chooses the focused role');
     assert.equal(await page.locator('.login-step').evaluate(element => getComputedStyle(element).animationName), 'none');
     await page.getByRole('button', { name: 'Change role', exact: true }).click();
-    await page.getByRole('group', { name: 'Choose your role' }).waitFor();
+    await waitForChoices(page);
     assert.equal(await page.locator('.login-step').evaluate(element => getComputedStyle(element).animationName), 'none');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     // Changing the accessibility setting during a fade must not leave the UI inert.
@@ -145,7 +155,7 @@ async function checkErrorPlacement(page) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForFunction(() => document.activeElement?.id === 'account-id');
     await page.getByRole('button', { name: 'Change role', exact: true }).click();
-    await page.getByRole('group', { name: 'Choose your role' }).waitFor();
+    await waitForChoices(page);
     await visitor.close();
     console.log('PASS: painted intermediate opacity frames in both fade directions, animation completion, red errors above Account ID, no instruction captions, keyboard focus, changing reduced-motion preferences, and 320–1440px layouts.');
 
