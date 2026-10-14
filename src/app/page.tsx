@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { loginRoles, type LoginRole } from "@/features/demo-auth/login-roles";
 
+type LoginTransition = "idle" | "out" | "in";
+
 function Icon({ name }: { name: "user" | "lock" | "eye" | "hidden" | "back" | "cap" | "book" | "shield" | "flask" }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {name === "user" && <><circle cx="12" cy="7" r="4" /><path d="M3 21v-2a7 5 0 0 1 18 0v2Z" /></>}
@@ -18,50 +20,85 @@ function Icon({ name }: { name: "user" | "lock" | "eye" | "hidden" | "back" | "c
 
 export default function Home() {
   const [selectedRole, setSelectedRole] = useState<LoginRole | null>(null);
-  const [leaving, setLeaving] = useState(false);
+  const [transition, setTransition] = useState<LoginTransition>("idle");
   const [showPassword, setShowPassword] = useState(false);
   const [notice, setNotice] = useState("");
+  const [noticeKind, setNoticeKind] = useState<"error" | "help">("error");
   const [signingIn, setSigningIn] = useState(false);
-  const transitionTimer = useRef<number | null>(null);
+  const transitionPhase = useRef<LoginTransition>("idle");
+  const pendingRole = useRef<LoginRole | null>(null);
   const accountInput = useRef<HTMLInputElement>(null);
   const lastRole = useRef<LoginRole>("classrep");
   const roleButtons = useRef<Partial<Record<LoginRole, HTMLButtonElement>>>({});
   const focusAfterChange = useRef(false);
   const roleDetails = loginRoles.find(role => role.id === selectedRole);
 
-  useEffect(() => () => {
-    if (transitionTimer.current !== null) window.clearTimeout(transitionTimer.current);
-  }, []);
+  function showRole(role: LoginRole | null) {
+    focusAfterChange.current = true;
+    setSelectedRole(role);
+    setShowPassword(false);
+    setNotice("");
+    setNoticeKind("error");
+  }
+
+  function finishTransition(phase: Exclude<LoginTransition, "idle">) {
+    if (transitionPhase.current !== phase) return;
+    if (phase === "out") {
+      transitionPhase.current = "in";
+      showRole(pendingRole.current);
+      setTransition("in");
+    } else {
+      transitionPhase.current = "idle";
+      setTransition("idle");
+    }
+  }
 
   useEffect(() => {
-    if (!focusAfterChange.current) return;
+    if (transition === "idle") return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finish = () => finishTransition(transition);
+    // Recovery if animation events are suppressed or the motion setting changes.
+    const timer = window.setTimeout(finish, motion.matches ? 0 : 1000);
+    const onMotionChange = () => { if (motion.matches) finish(); };
+    motion.addEventListener("change", onMotionChange);
+    return () => {
+      window.clearTimeout(timer);
+      motion.removeEventListener("change", onMotionChange);
+    };
+  }, [transition]);
+
+  useEffect(() => {
+    if (!focusAfterChange.current || transition !== "idle") return;
     focusAfterChange.current = false;
     if (selectedRole) accountInput.current?.focus();
     else roleButtons.current[lastRole.current]?.focus();
-  }, [selectedRole]);
+  }, [selectedRole, transition]);
 
   function changeRole(role: LoginRole | null) {
-    if (transitionTimer.current !== null || signingIn) return;
+    if (transitionPhase.current !== "idle" || signingIn) return;
     if (role) lastRole.current = role;
-    setLeaving(true);
-    const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 160;
-    transitionTimer.current = window.setTimeout(() => {
-      transitionTimer.current = null;
-      focusAfterChange.current = true;
-      setSelectedRole(role);
-      setShowPassword(false);
-      setNotice("");
-      setLeaving(false);
-    }, duration);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      showRole(role);
+      return;
+    }
+    pendingRole.current = role;
+    transitionPhase.current = "out";
+    setTransition("out");
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!selectedRole || leaving || signingIn) return;
+    if (!selectedRole || transitionPhase.current !== "idle" || signingIn) return;
     const data = new FormData(event.currentTarget);
+    setNoticeKind("error");
     if (!String(data.get("accountId") ?? "").trim()) {
       setNotice("Please enter your Account ID.");
       event.currentTarget.querySelector<HTMLInputElement>("#account-id")?.focus();
+      return;
+    }
+    if (!String(data.get("password") ?? "")) {
+      setNotice("Please enter your password.");
+      event.currentTarget.querySelector<HTMLInputElement>("#password")?.focus();
       return;
     }
     setNotice("");
@@ -86,28 +123,32 @@ export default function Home() {
         <div className="login-access"><Icon name="lock" /><div><strong>Secure Access</strong><span>Authorized personnel only</span></div></div>
       </aside>
       <section className="login-card" aria-labelledby="welcome-title">
-        <div key={selectedRole ?? "roles"} className={`login-step${leaving ? " is-leaving" : ""}`} inert={leaving}>
+        <div key={selectedRole ?? "roles"} className={`login-step${roleDetails ? " is-sign-in" : ""}${transition === "out" ? " is-leaving" : transition === "in" ? " is-entering" : ""}`} inert={transition !== "idle"} onAnimationEnd={event => {
+          if (event.target !== event.currentTarget) return;
+          if (event.animationName === "login-fade-out") finishTransition("out");
+          if (event.animationName === "login-fade-in") finishTransition("in");
+        }}>
         {roleDetails ? <>
         <button className="login-change-role" type="button" onClick={() => changeRole(null)} disabled={signingIn}><Icon name="back" />Change role</button>
-        <div className="welcome"><h1 id="welcome-title">Sign in</h1><div className="login-selected-role"><Icon name={roleDetails.icon} /><span>{roleDetails.label}</span></div><p>{selectedRole === "classrep" ? "Use your NU Student ID and password to continue." : "Use your NU Fairview email and password to continue."}</p></div>
-        <form onSubmit={handleSubmit} onChange={() => notice && setNotice("")}>
+        <div className="welcome"><h1 id="welcome-title">Sign in</h1><div className="login-selected-role"><Icon name={roleDetails.icon} /><span>{roleDetails.label}</span></div></div>
+        <form noValidate onSubmit={handleSubmit} onChange={() => notice && setNotice("")}>
+          <div className="login-feedback"><p id="login-notice" className="form-notice" data-kind={noticeKind} role={noticeKind === "error" ? "alert" : "status"}>{notice}</p></div>
           <fieldset className="login-fields" disabled={signingIn}>
           <div className="field-group">
             <label htmlFor="account-id">Account ID</label>
-            <div className="input-wrap"><span className="field-icon"><Icon name="user" /></span><input ref={accountInput} id="account-id" name="accountId" type="text" placeholder={selectedRole === "classrep" ? "Enter your NU Student ID" : "Enter your NU Fairview email"} autoComplete="username" autoCapitalize="none" spellCheck={false} required aria-describedby="account-hint" /></div>
+            <div className="input-wrap"><span className="field-icon"><Icon name="user" /></span><input ref={accountInput} id="account-id" name="accountId" type="text" placeholder={selectedRole === "classrep" ? "Enter your NU Student ID" : "Enter your NU Fairview email"} autoComplete="username" autoCapitalize="none" spellCheck={false} required aria-describedby="account-hint login-notice" /></div>
             <span id="account-hint" className="sr-only">{selectedRole === "classrep" ? "Use your NU Student ID." : "Use your NU Fairview email address."}</span>
           </div>
           <div className="field-group">
             <label htmlFor="password">Password</label>
-            <div className="input-wrap"><span className="field-icon"><Icon name="lock" /></span><input id="password" name="password" type={showPassword ? "text" : "password"} placeholder="Password" autoComplete="current-password" required /><button className="password-toggle" type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}><Icon name={showPassword ? "hidden" : "eye"} /></button></div>
+            <div className="input-wrap"><span className="field-icon"><Icon name="lock" /></span><input id="password" name="password" type={showPassword ? "text" : "password"} placeholder="Password" autoComplete="current-password" required aria-describedby="login-notice" /><button className="password-toggle" type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}><Icon name={showPassword ? "hidden" : "eye"} /></button></div>
           </div>
-          <button className="login-access-help" type="button" onClick={() => setNotice("Contact Head Laboratory for help with your account or password.")}>Forgot password?</button>
+          <button className="login-access-help" type="button" onClick={() => { setNoticeKind("help"); setNotice("Contact Head Laboratory for help with your account or password."); }}>Forgot password?</button>
           <button className="sign-in" type="submit" disabled={signingIn} aria-busy={signingIn}><span>{signingIn ? "Signing In..." : "Sign In"}</span></button>
           </fieldset>
-          <p className="form-notice" role="status">{notice}</p>
         </form>
         </> : <>
-          <div className="welcome"><h1 id="welcome-title">Welcome</h1><p>Select your role to sign in to the Laboratory Management System.</p></div>
+          <div className="welcome"><h1 id="welcome-title">Welcome</h1></div>
           <div className="login-role-grid" role="group" aria-label="Choose your role">
             {loginRoles.map(role => <button key={role.id} ref={button => { if (button) roleButtons.current[role.id] = button; else delete roleButtons.current[role.id]; }} className="login-role-option" type="button" aria-label={role.label} onClick={() => changeRole(role.id)}>
               <Icon name={role.icon} /><strong>{role.label}</strong><span>{role.description}</span>

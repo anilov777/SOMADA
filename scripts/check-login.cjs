@@ -20,6 +20,15 @@ const roles = [
 ];
 const sessionRoles = { physics: 'physics-staff', circuits: 'circuits-staff' };
 
+async function checkErrorPlacement(page) {
+  const alert = page.locator('.login-card').getByRole('alert');
+  assert.equal(await alert.evaluate(element => getComputedStyle(element).color), 'rgb(180, 35, 24)', 'Sign-in error is red');
+  const errorBounds = await alert.boundingBox();
+  const fieldBounds = await page.locator('label[for="account-id"]').boundingBox();
+  assert.ok(errorBounds.y + errorBounds.height <= fieldBounds.y, 'Sign-in error sits above Account ID');
+  assert.equal(await page.locator('.welcome p, form > .form-notice').count(), 0, 'Instruction captions and bottom notices are removed');
+}
+
 (async () => {
   let server, browser;
   const errors = [];
@@ -37,18 +46,32 @@ const sessionRoles = { physics: 'physics-staff', circuits: 'circuits-staff' };
     }
     fs.mkdirSync(out, { recursive: true });
     browser = await chromium.launch(browserLaunchOptions);
-    const visitor = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const visitor = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'no-preference' });
     const page = await visitor.newPage();
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base);
     await page.getByRole('group', { name: 'Choose your role' }).waitFor();
     assert.equal(await page.locator('form, input').count(), 0, 'Sign-in fields appear only after selection');
     assert.equal(await page.locator('.login-role-option').count(), 4);
+    assert.equal(await page.locator('.welcome p').count(), 0, 'Role chooser has no instructional caption');
     const initialLayout = await page.locator('.login-layout').boundingBox();
     await page.evaluate(() => {
       window.loginAnimations = [];
+      const active = new WeakMap();
       document.addEventListener('animationstart', event => {
-        if (event.target.classList.contains('login-step')) window.loginAnimations.push(event.animationName);
+        if (!event.target.classList.contains('login-step')) return;
+        const trace = { name: event.animationName, start: performance.now(), hasForm: !!event.target.querySelector('form'), samples: [] };
+        window.loginAnimations.push(trace);
+        active.set(event.target, trace);
+        const sample = () => {
+          trace.samples.push(Number(getComputedStyle(event.target).opacity));
+          if (!trace.end && event.target.isConnected) requestAnimationFrame(sample);
+        };
+        requestAnimationFrame(sample);
+      });
+      document.addEventListener('animationend', event => {
+        const trace = active.get(event.target);
+        if (trace) { trace.end = performance.now(); trace.duration = trace.end - trace.start; }
       });
     });
     for (const label of ['Class Representative', 'Faculty', 'Dean', 'Laboratory Personnel']) {
@@ -57,7 +80,7 @@ const sessionRoles = { physics: 'physics-staff', circuits: 'circuits-staff' };
       await page.waitForFunction(() => document.activeElement?.id === 'account-id');
       assert.equal(await page.locator('.login-selected-role').innerText(), label);
       const selectedLayout = await page.locator('.login-layout').boundingBox();
-      assert.ok(Math.abs(initialLayout.height - selectedLayout.height) <= 1, 'Desktop panel stays stable during role selection');
+      assert.ok(Math.abs(initialLayout.height - selectedLayout.height) <= 1, `Desktop panel stays stable during role selection (${initialLayout.height}px / ${selectedLayout.height}px)`);
       await page.getByLabel('Account ID', { exact: true }).fill('discarded-account');
       await page.getByLabel('Password', { exact: true }).fill('discarded-password');
       await page.getByRole('button', { name: 'Show password', exact: true }).click();
@@ -68,7 +91,27 @@ const sessionRoles = { physics: 'physics-staff', circuits: 'circuits-staff' };
       await page.waitForFunction(expected => document.activeElement?.getAttribute('aria-label') === expected, label);
     }
     const animations = await page.evaluate(() => window.loginAnimations);
-    assert.ok(animations.includes('login-fade-out') && animations.includes('login-fade-in'), 'Selection and back both fade');
+    assert.equal(animations.length, 16, 'Every role selection and return completes both fades');
+    for (const trace of animations) {
+      const outgoing = trace.name === 'login-fade-out';
+      assert.ok(trace.duration >= (outgoing ? 300 : 360), 'Fade is visible long enough to be smooth');
+      assert.ok(trace.duration < 1000, 'Fade finishes without relying on recovery');
+      assert.ok(trace.samples.filter(opacity => opacity > 0.1 && opacity < 0.9).length >= 5, 'Fade paints multiple intermediate opacity frames');
+      assert.ok(outgoing ? trace.samples[0] > trace.samples.at(-1) : trace.samples[0] < trace.samples.at(-1), 'Opacity moves in the correct direction');
+    }
+    fs.writeFileSync(path.join(out, 'fade-report.json'), JSON.stringify(animations, null, 2));
+
+    await page.getByRole('button', { name: 'Faculty', exact: true }).click();
+    await page.waitForFunction(() => document.activeElement?.id === 'account-id');
+    await page.getByRole('button', { name: 'Sign In', exact: true }).click();
+    await page.getByText('Please enter your Account ID.', { exact: true }).waitFor();
+    await checkErrorPlacement(page);
+    await page.getByLabel('Account ID', { exact: true }).fill('unfilled-password');
+    await page.getByRole('button', { name: 'Sign In', exact: true }).click();
+    await page.getByText('Please enter your password.', { exact: true }).waitFor();
+    await checkErrorPlacement(page);
+    await page.getByRole('button', { name: 'Change role', exact: true }).click();
+    await page.getByRole('group', { name: 'Choose your role' }).waitFor();
 
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
@@ -77,6 +120,7 @@ const sessionRoles = { physics: 'physics-staff', circuits: 'circuits-staff' };
       for (const label of ['Class Representative', 'Faculty', 'Dean', 'Laboratory Personnel']) {
         await page.getByRole('button', { name: label, exact: true }).click();
         await page.getByLabel('Account ID', { exact: true }).waitFor();
+        await page.waitForFunction(() => document.activeElement?.id === 'account-id');
         assert.equal(await page.getByLabel('Account ID', { exact: true }).inputValue(), '', 'Role change clears previous ID');
         assert.equal(await page.getByLabel('Password', { exact: true }).inputValue(), '', 'Role change clears previous password');
         assert.equal(await page.getByLabel('Password', { exact: true }).getAttribute('type'), 'password');
@@ -95,8 +139,15 @@ const sessionRoles = { physics: 'physics-staff', circuits: 'circuits-staff' };
     await page.getByRole('button', { name: 'Change role', exact: true }).click();
     await page.getByRole('group', { name: 'Choose your role' }).waitFor();
     assert.equal(await page.locator('.login-step').evaluate(element => getComputedStyle(element).animationName), 'none');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    // Changing the accessibility setting during a fade must not leave the UI inert.
+    await page.getByRole('button', { name: 'Faculty', exact: true }).click();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForFunction(() => document.activeElement?.id === 'account-id');
+    await page.getByRole('button', { name: 'Change role', exact: true }).click();
+    await page.getByRole('group', { name: 'Choose your role' }).waitFor();
     await visitor.close();
-    console.log('PASS: four role choices, fade in/out, back navigation, cleared credentials, keyboard focus, reduced motion, and 320–1440px layouts.');
+    console.log('PASS: painted intermediate opacity frames in both fade directions, animation completion, red errors above Account ID, no instruction captions, keyboard focus, changing reduced-motion preferences, and 320–1440px layouts.');
 
     for (const [key, label, loginRole, destination] of roles) {
       const [accountId, password] = demoCheckAccounts[key];
@@ -115,10 +166,12 @@ const sessionRoles = { physics: 'physics-staff', circuits: 'circuits-staff' };
       assert.equal((await context.request.get(base + '/api/demo/session')).status(), 401);
       await login.goto(base);
       await login.getByRole('button', { name: label, exact: true }).click();
+      await login.waitForFunction(() => document.activeElement?.id === 'account-id');
       await login.getByLabel('Account ID', { exact: true }).fill(accountId);
       await login.getByLabel('Password', { exact: true }).fill(password + 'incorrect');
       await login.getByRole('button', { name: 'Sign In', exact: true }).click();
       await login.getByText('Incorrect Account ID or password.', { exact: true }).waitFor();
+      await checkErrorPlacement(login);
       await login.getByLabel('Password', { exact: true }).fill(password);
       await login.getByRole('button', { name: 'Sign In', exact: true }).click();
       await login.waitForURL(base + '/dashboard/' + destination);
@@ -145,10 +198,18 @@ const sessionRoles = { physics: 'physics-staff', circuits: 'circuits-staff' };
     const login = await wrong.newPage();
     await login.goto(base);
     await login.getByRole('button', { name: 'Faculty', exact: true }).click();
+    await login.waitForFunction(() => document.activeElement?.id === 'account-id');
     await login.getByLabel('Account ID', { exact: true }).fill(demoCheckAccounts.dean[0]);
     await login.getByLabel('Password', { exact: true }).fill(demoCheckAccounts.dean[1]);
     await login.getByRole('button', { name: 'Sign In', exact: true }).click();
     await login.getByText('This account does not match the selected role. Choose the correct role and try again.', { exact: true }).waitFor();
+    await checkErrorPlacement(login);
+    for (const width of [320, 390, 1440]) {
+      await login.setViewportSize({ width, height: 1000 });
+      await checkErrorPlacement(login);
+      assert.equal(await login.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'Error text fits the viewport');
+      await login.screenshot({ path: path.join(out, `sign-in-error-${width}.png`), fullPage: true, mask: [login.locator('input')], maskColor: '#e7edf5' });
+    }
     assert.equal(new URL(login.url()).pathname, '/');
     assert.equal((await wrong.request.get(base + '/api/demo/session')).status(), 401);
     await wrong.close();
