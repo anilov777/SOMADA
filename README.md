@@ -32,7 +32,7 @@ npm start -- --port 3213
 | Physics Staff | physics@nu-fairview.edu.ph | DEMO_PHYSICS_STAFF_PASSWORD |
 | Circuits Staff | circuits@nu-fairview.edu.ph | DEMO_CIRCUITS_STAFF_PASSWORD |
 
-Head Laboratory can create Faculty and Class Representative accounts. New passwords are generated on the server, displayed once for manual handover, and retained as salted password hashes. Account changes and sessions persist until the server restarts.
+Head Laboratory can create Faculty and Class Representative accounts from the two tabs inside Account Management. New passwords are generated on the server, displayed once in a credential card with a copy button for manual handover, and retained as salted password hashes. Account changes and sessions persist until the server restarts.
 
 ## Deploy and share
 
@@ -51,6 +51,8 @@ The [Render Blueprint](render.yaml) runs the full application from this private 
 | `public` | Public branding assets |
 
 API routes authenticate sessions, validate roles and laboratory ownership, reject cross-origin browser mutations, and return private responses with `Cache-Control: no-store`. Shared account and dialog styles load once from the dashboard layout. Transaction editors load when opened.
+
+The [Figma UI implementation](docs/ui-implementation.md) records the shared design system, local assets, card layouts, live dashboard summaries, and reduced-motion transitions.
 
 Server source belongs in version control so the application can build. API URLs remain visible to the browser; secrets live in server environment variables. See [security configuration](docs/security.md).
 
@@ -102,9 +104,12 @@ npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 npm run check:prototype
 npm run check:security
+npm run check:accounts
 npm run check:responsive
 ```
 
 `PLAYWRIGHT_MODULE` may point to another Playwright installation; `BROWSER_EXECUTABLE` may point to an installed browser. On Windows, an installed Brave browser is used when available; otherwise Playwright's Chromium is used. Checks read passwords from `.env.local` and launch isolated built servers on ports 3214, 3217, and 3216 respectively. `RESPONSIVE_URL` optionally checks an existing server's layouts.
 
 Reports and screenshots are generated under ignored `artifacts/` directories. The local cleanup archive is in ignored `.archive/`: original sources, retired scripts/screens/documents, and earlier captures remain available there. Neither folder is part of a GitHub export.
+
+The account check starts an isolated production server on port 3219. It signs in through the Head Laboratory interface, creates two Faculty and two Class Representative accounts, copies each generated credential, and signs in through the login form. It verifies role-specific navigation, direct URL and API restrictions, password preservation after edits, session revocation for inactive accounts, legacy account URL redirects, responsive credential cards, and reduced-motion transitions. It clears the test clipboard and removes created accounts; it does not modify deployed records.

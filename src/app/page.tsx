@@ -37,12 +37,15 @@ export default function Home() {
   }
   return (
     <main className="login-page">
+      <div className="login-layout">
+      <aside className="login-introduction" aria-label="NU Fairview Laboratory Services">
+        <div className="login-crest"><img src="/design/login-logo.png" alt="National University crest" width="107" height="126" /></div>
+        <h2>Physics and Circuits <br />Laboratory <br />Management System</h2>
+        <p>NU Fairview · Laboratory Services Portal</p>
+        <div className="login-access"><Icon name="lock" /><div><strong>Secure Access</strong><span>Authorized personnel only</span></div></div>
+      </aside>
       <section className="login-card" aria-labelledby="welcome-title">
-        <header className="brand">
-          <span className="brand-crest" role="img" aria-label="National University crest" />
-          <div><p className="brand-name">NU Fairview</p><p className="brand-service">Laboratory Services</p></div>
-        </header>
-        <div className="welcome"><h1 id="welcome-title">Welcome Back</h1><p>Sign in to continue to your account.</p></div>
+        <div className="welcome"><h1 id="welcome-title">Welcome</h1><p>Sign in to access the Laboratory Management Dashboard.</p></div>
         <form onSubmit={handleSubmit} onChange={() => notice && setNotice("")}>
           <div className="field-group">
             <label htmlFor="account-id">Account ID</label>
@@ -53,11 +56,12 @@ export default function Home() {
             <label htmlFor="password">Password</label>
             <div className="input-wrap"><span className="field-icon"><Icon name="lock" /></span><input id="password" name="password" type={showPassword ? "text" : "password"} placeholder="Password" autoComplete="current-password" required /><button className="password-toggle" type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}><Icon name={showPassword ? "hidden" : "eye"} /></button></div>
           </div>
-          <button className="sign-in" type="submit" disabled={signingIn} aria-busy={signingIn}><Icon name="login" /><span>{signingIn ? "Signing In..." : "Sign In"}</span></button>
+          <button className="login-access-help" type="button" onClick={() => setNotice("Contact Head Laboratory for help with your account or password.")}>Forgot password?</button>
+          <button className="sign-in" type="submit" disabled={signingIn} aria-busy={signingIn}><span>{signingIn ? "Signing In..." : "Sign In"}</span></button>
           <p className="form-notice" role="status">{notice}</p>
         </form>
-        <footer className="login-footer"><div className="footer-divider"><span>NU Fairview</span></div><p>Physics and Circuits Laboratory Service</p></footer>
       </section>
+      </div>
     </main>
   );
 }

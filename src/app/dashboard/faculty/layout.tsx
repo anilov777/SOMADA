@@ -3,6 +3,6 @@ import "@/features/lab-dashboard/dashboard.css";
 import { requireDemoRole } from "@/server/auth/session";
 
 export default async function FacultyLayout({ children }: { children: React.ReactNode }) {
-  await requireDemoRole("faculty");
-  return <LabDashboardShell role="faculty">{children}</LabDashboardShell>;
+  const user = await requireDemoRole("faculty");
+  return <LabDashboardShell user={user} role="faculty">{children}</LabDashboardShell>;
 }

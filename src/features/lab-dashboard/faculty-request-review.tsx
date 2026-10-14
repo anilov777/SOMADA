@@ -35,6 +35,5 @@ export default function FacultyRequestReview({ draft, classes = demoAssignedClas
       {recipient && <p className="request-review-recipient">For approval by: <strong>Dean</strong></p>}
     </section>
     <label className="request-review-confirm"><input type="checkbox" checked={confirmed} disabled={locked} onChange={(event) => onConfirmedChange(event.target.checked)} /><span>I have reviewed the request details and confirm that they are correct.</span></label>
-    <p className="request-review-note">Demo only: submitted requests block the selected room time while pending or approved. Requests routed to the Dean appear in the Dean review queue. No notification is sent; data resets on server restart.</p>
   </div>;
 }

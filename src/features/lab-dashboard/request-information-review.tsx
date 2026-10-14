@@ -52,6 +52,5 @@ export default function RequestInformationReview({ draft, classes = demoAssigned
       <p className="request-review-recipient" role="status">{recipient ? <>For approval by: <strong>{recipient.role === "FACULTY" ? `${recipient.name} (Faculty)` : "Dean"}</strong></> : "Select Faculty or Dean before submitting."}</p>
     </section>
     <label className="request-review-confirm"><input type="checkbox" checked={confirmed} disabled={locked} onChange={(event) => onConfirmedChange(event.target.checked)} /><span>{draft.scheduleType === "OUT_OF_SCHEDULE" && draft.approver === "DEAN" ? "I confirm the assigned Faculty is unavailable, and I have reviewed the request details." : "I have reviewed the request details and confirm that they are correct."}</span></label>
-    <p className="request-review-note">Demo only: submitted requests block the selected room time while pending or approved. Requests routed to the Dean appear in the Dean review queue. No notification is sent; data resets on server restart.</p>
   </div>;
 }

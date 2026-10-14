@@ -1,0 +1,202 @@
+/* Shared visual language from SOMADA's Figma laboratory prototype. */
+:root { --somada-navy: #06235e; --somada-text: #1e1e1e; --somada-muted: #846363; --somada-border: #dabfbf; --somada-canvas: #f9fbff; --somada-gold: #f5be2b; --somada-shadow: 0 3px 5px #32242112; }
+body { color: var(--somada-text); }
+.admin-shell.admin-shell, .lab-dashboard-shell.lab-dashboard-shell { --admin-ink: var(--somada-text); --admin-muted: var(--somada-muted); --admin-border: var(--somada-border); --admin-surface: var(--somada-canvas); --dash-ink: var(--somada-text); --dash-muted: var(--somada-muted); --dash-border: var(--somada-border); --dash-warm-border: var(--somada-border); --dash-blue: var(--somada-navy); color: var(--somada-text); background: var(--somada-canvas); }
+.admin-sidebar.admin-sidebar, .lab-sidebar.lab-sidebar { border-right: 1px solid #e6b9b9; box-shadow: 2px 0 4px #32242108; }
+.admin-brand.admin-brand, .lab-brand.lab-brand { display: flex; flex-direction: row; align-items: center; gap: 10px; min-height: 100px; padding: 14px; border-bottom: 1px solid #e4d7d7; }
+.admin-brand.admin-brand img, .lab-brand.lab-brand img { width: 61px; height: 69px; object-fit: contain; flex-shrink: 0; }
+.workspace-brand-copy { min-width: 0; display: grid; gap: 4px; }
+.workspace-brand-copy strong { color: var(--somada-navy); font-size: 16px; font-weight: 700; line-height: 1.2; letter-spacing: -.3px; }
+.admin-brand .workspace-brand-copy strong, .lab-brand .workspace-brand-copy strong { margin: 0; font-size: 16px; }
+.workspace-brand-copy span { font-size: 11px; color: var(--somada-muted); line-height: 1.4; }
+.admin-nav.admin-nav, .lab-nav.lab-nav { gap: 3px; padding: 18px 12px; }
+.admin-nav-link.admin-nav-link, .lab-nav-link.lab-nav-link { min-height: 36px; padding: 8px 10px; font-size: 12px; font-weight: 600; gap: 10px; color: var(--somada-navy); border-radius: 8px; }
+.admin-nav-link.admin-nav-link.is-active, .lab-nav-link.lab-nav-link.is-active { background: var(--somada-gold); color: var(--somada-navy); }
+.admin-nav-link.admin-nav-link:hover, .lab-nav-link.lab-nav-link:hover { background: #fef3cf; }
+.workspace-nav-icon { width: 26px; height: 23px; display: inline-flex; justify-content: center; align-items: center; flex: 0 0 26px; }
+.workspace-nav-icon img { width: 23px; height: 22px; object-fit: contain; }
+.workspace-nav-icon svg { width: 21px !important; height: 21px !important; }
+.workspace-sidebar-actions { margin-top: auto; padding: 22px 12px; }
+.workspace-sidebar-actions svg { width: 22px; height: 22px; }
+.admin-topbar.admin-topbar, .lab-topbar.lab-topbar { border-bottom: 1px solid #d3caca; background: white; }
+.admin-topbar.admin-topbar > p, .lab-topbar.lab-topbar > p { color: var(--somada-muted); font-size: 12px; }
+.dashboard-profile-avatar.dashboard-profile-avatar { background: var(--somada-gold); color: var(--somada-navy); font-size: 12px; font-weight: 700; }
+.admin-shell .admin-content, .admin-shell .proto-page, .lab-dashboard-shell .proto-page, .lab-dashboard-shell .lab-dashboard-content { max-width: 1600px; padding: 32px clamp(24px, 4vw, 60px) 40px; color: var(--somada-text); }
+.admin-shell h1, .lab-dashboard-shell h1 { color: var(--somada-text); font-size: clamp(25px, 2.3vw, 32px); font-weight: 800; letter-spacing: -.8px; }
+.admin-shell .proto-page h1, .admin-shell .account-page-heading h1, .lab-dashboard-shell .lab-page-heading h1 { color: var(--somada-text); font-size: clamp(25px, 2.3vw, 32px); }
+.admin-shell .account-panel-heading h2, .lab-dashboard-shell .lab-panel-heading h2 { color: var(--somada-text); }
+.admin-shell h2, .lab-dashboard-shell h2 { color: var(--somada-text); }
+.admin-shell .account-page-heading p, .admin-shell .account-panel-heading p, .admin-shell .proto-heading p, .lab-dashboard-shell .lab-page-heading p, .lab-dashboard-shell .lab-panel p, .admin-shell .proto-page p, .lab-dashboard-shell .proto-page p { color: var(--somada-muted); font-size: 13px; }
+.admin-shell .proto-eyebrow { display: none; }
+.admin-shell .account-panel, .lab-dashboard-shell .account-panel, .lab-dashboard-shell .lab-panel, .lab-dashboard-shell .lab-stat-card, .admin-shell .proto-stat { border-color: var(--somada-border); box-shadow: var(--somada-shadow); border-radius: 12px; }
+.admin-shell .admin-primary-button, .lab-dashboard-shell .admin-primary-button, .lab-dashboard-shell .lab-primary-button, .lab-dashboard-shell .request-next-button { background: var(--somada-navy); border-color: var(--somada-navy); border-radius: 10px; }
+.admin-shell .admin-primary-button:hover, .lab-dashboard-shell .admin-primary-button:hover, .lab-dashboard-shell .request-next-button:hover { background: #0d357d; }
+.admin-shell .admin-secondary-button, .lab-dashboard-shell .admin-secondary-button { color: var(--somada-navy); border-color: var(--somada-border); }
+.admin-shell .account-search input, .admin-shell .account-status-filter, .admin-shell .account-form input, .admin-shell .account-form select, .admin-shell .account-form textarea, .admin-shell .proto-toolbar input, .admin-shell .proto-toolbar select, .lab-dashboard-shell .proto-toolbar input, .lab-dashboard-shell .proto-toolbar select { border-color: var(--somada-border); color: var(--somada-text); border-radius: 10px; }
+.admin-shell input::placeholder, .lab-dashboard-shell input::placeholder { color: var(--somada-muted); }
+.admin-shell .account-table th, .admin-shell .proto-table th, .lab-dashboard-shell .proto-table th { background: #fff6f5; color: var(--somada-muted); }
+.admin-shell .account-table td, .admin-shell .proto-table td, .lab-dashboard-shell .proto-table td { border-color: #e5d7d7; }
+.admin-shell .proto-table small, .lab-dashboard-shell .proto-table small { color: var(--somada-muted); }
+.admin-shell .account-tabs { border-color: var(--somada-border); background: #fef3f3; }
+.admin-shell .account-tabs button.is-selected { background: var(--somada-navy); }
+.admin-shell .proto-tabs, .lab-dashboard-shell .proto-tabs { border: 0; }
+.admin-shell .proto-tabs button, .lab-dashboard-shell .proto-tabs button { background: #fef3f3; border-color: var(--somada-border); color: var(--somada-navy); }
+.admin-shell .proto-tabs button.is-active, .lab-dashboard-shell .proto-tabs button.is-active { background: var(--somada-navy); color: white; border-color: var(--somada-navy); }
+.admin-shell .proto-toolbar, .lab-dashboard-shell .proto-toolbar { background: white; padding: 18px; border: 1px solid var(--somada-border); border-radius: 12px; box-shadow: var(--somada-shadow); }
+.admin-shell .proto-toolbar label, .lab-dashboard-shell .proto-toolbar label { color: var(--somada-text); }
+.admin-shell .proto-badge, .lab-dashboard-shell .proto-badge { border-radius: 5px; font-size: 11px; }
+.admin-shell .proto-link-button, .lab-dashboard-shell .proto-link-button { background: white; color: var(--somada-navy); border-color: #dacdcd; border-radius: 7px; }
+.admin-shell .proto-link-button:hover, .lab-dashboard-shell .proto-link-button:hover { background: #fef3f3; }
+.admin-shell .proto-stat { flex-direction: row-reverse; justify-content: space-between; background: var(--somada-canvas); }
+.admin-shell .proto-stat p { font-size: 11px; text-transform: uppercase; }
+.admin-shell .proto-stat strong { font-size: 30px; color: var(--somada-text); }
+.admin-shell .proto-stat-icon { width: 48px; height: 48px; }
+.admin-shell .proto-stat-icon svg { width: 25px; height: 25px; }
+.account-dialog.account-dialog { color: var(--somada-text); border-color: var(--somada-border); background: var(--somada-canvas); }
+.account-dialog .account-dialog-heading h2, .account-dialog label { color: var(--somada-text); }
+.account-dialog .account-dialog-heading p, .account-dialog .proto-dialog-body p { color: var(--somada-muted); }
+.account-dialog .admin-primary-button { background: var(--somada-navy); border-color: var(--somada-navy); }
+.account-dialog::backdrop { background: #2a202075; }
+.lab-dashboard-shell .request-laboratory-panel, .lab-dashboard-shell .request-type-option, .lab-dashboard-shell .request-laboratory-option { border-color: var(--somada-border); box-shadow: var(--somada-shadow); }
+.lab-dashboard-shell .request-laboratory-heading h1, .lab-dashboard-shell .request-laboratory-heading h2, .lab-dashboard-shell .request-type-option > strong { color: var(--somada-text); }
+.lab-dashboard-shell .request-laboratory-heading p, .lab-dashboard-shell .request-type-description, .lab-dashboard-shell .request-type-guidance { color: var(--somada-muted); }
+.admin-shell .headlab-room-tabs button { border-color: var(--somada-border); background: #fef3f3; color: var(--somada-navy); }
+.admin-shell .headlab-room-tabs button.is-active { color: white; background: var(--somada-navy); }
+.login-page.login-page { background: var(--somada-navy); color: var(--somada-text); padding: 40px 24px; }
+.login-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(1190px, 100%); border-radius: 30px; overflow: hidden; box-shadow: 0 24px 70px #0002; }
+.login-introduction { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; padding: 38px 42px; background: var(--somada-navy); color: white; }
+.login-introduction::before { content: ''; position: absolute; inset: 0; background: url('/design/login-campus.png') center / cover; opacity: .2; z-index: -1; }
+.login-crest { position: relative; width: 107px; height: 126px; overflow: hidden; border-radius: 13px; background: white; margin-bottom: 20px; }
+.login-crest img { position: absolute; width: 160.08%; height: 153.19%; max-width: none; left: -30.66%; top: -26.06%; object-fit: cover; }
+.login-introduction h2 { margin: 0; font-size: clamp(26px, 2.7vw, 40px); line-height: 1.3; font-weight: 800; letter-spacing: -.7px; }
+.login-introduction > p { margin: 14px 0 0; font-size: 16px; color: #c9d6e8; line-height: 1.5; }
+.login-access { display: flex; align-items: flex-start; gap: 14px; margin-top: 42px; padding: 22px; border-radius: 10px; background: #ffffff20; }
+.login-access svg { width: 26px; height: 26px; color: var(--somada-gold); flex-shrink: 0; }
+.login-access strong, .login-access span { display: block; font-size: 14px; }
+.login-access span { color: #c9d6e8; margin-top: 8px; }
+.login-layout .login-card { width: 100%; max-width: none; padding: 44px; border: 0; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; justify-content: center; }
+.login-layout .welcome { margin: 0 0 36px; text-align: left; }
+.login-layout .welcome h1 { color: var(--somada-text); font-size: 40px; font-weight: 800; }
+.login-layout .welcome p { color: var(--somada-muted); margin-top: 12px; font-size: 15px; }
+.login-layout .field-group + .field-group { margin-top: 24px; }
+.login-layout .input-wrap { border: 1px solid #d8d5d5; height: 56px; }
+.login-layout .login-card label { font-size: 15px; margin-bottom: 10px; color: var(--somada-text); }
+.login-layout .input-wrap input { color: var(--somada-text); }
+.login-layout .field-icon, .login-layout .password-toggle { color: #747582; }
+.login-layout input::placeholder { color: var(--somada-muted); }
+.login-access-help { align-self: flex-end; display: block; margin: 20px 0 0 auto; background: none; border: 0; padding: 8px 0; color: var(--somada-navy); font-size: 14px; font-weight: 600; }
+.login-layout .sign-in { margin-top: 30px; height: 56px; background: var(--somada-navy); border-radius: 10px; }
+.records-as-cards, .records-as-tiles { overflow: visible; margin: 0; }
+.records-as-cards .proto-record-table, .records-as-tiles .proto-record-table { display: block; width: 100%; }
+.records-as-cards .proto-record-table thead, .records-as-tiles .proto-record-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.records-as-cards .proto-record-table tbody, .records-as-tiles .proto-record-table tbody { display: grid; gap: 18px; }
+.records-as-cards .proto-record-table tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; padding: 18px; background: white; border: 1px solid var(--somada-border); border-radius: 12px; box-shadow: 0 3px 3px #32242125; }
+.records-as-cards .proto-record-table td, .records-as-tiles .proto-record-table td { display: block; padding: 0; border: 0; min-width: 0; max-width: none; overflow-wrap: anywhere; font-size: 13px; }
+.records-as-cards .proto-record-table td::before, .records-as-tiles .proto-record-table td::before { content: attr(data-label); display: block; margin-bottom: 10px; font-size: 10px; font-weight: 500; text-transform: uppercase; color: #ac6767; }
+.records-as-cards .proto-record-table td:first-child { grid-column: 1 / 4; grid-row: 1; }
+.records-as-cards .proto-record-table td:nth-child(4) { grid-column: 4; grid-row: 1; text-align: right; }
+.records-as-cards .proto-record-table td:nth-child(2) { grid-column: 1 / 3; }
+.records-as-cards .proto-record-table td:nth-child(3) { grid-column: 3 / 5; }
+.records-as-cards .proto-record-table td:last-child { grid-column: 1 / -1; border-top: 1px solid #e5d7d7; padding-top: 12px; }
+.records-as-cards .proto-record-table td:first-child::before, .records-as-cards .proto-record-table td:nth-child(4)::before, .records-as-cards .proto-record-table td:last-child::before { display: none; }
+.records-as-cards .proto-record-table td:first-child strong { display: inline-block; padding: 5px 10px; border: 1px solid #e4cadc; border-radius: 5px; background: #f8e9f3; color: var(--somada-muted); font-size: 11px; }
+.records-as-cards .proto-record-table td:first-child small { margin-top: 12px; color: var(--somada-text); font-size: 13px; }
+.records-as-cards .proto-row-actions { justify-content: flex-end; }
+.records-as-tiles .proto-record-table tbody { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.records-as-tiles .proto-record-table tr { display: flex; flex-direction: column; gap: 16px; padding: 18px; background: var(--somada-canvas); border: 1px solid var(--somada-border); border-radius: 12px; box-shadow: var(--somada-shadow); position: relative; }
+.records-as-tiles .proto-record-table td:first-child { padding-top: 30px; }
+.records-as-tiles .proto-record-table td:nth-child(4) { position: absolute; right: 16px; top: 16px; }
+.records-as-tiles .proto-record-table td:nth-child(4)::before { display: none; }
+.records-as-tiles .proto-record-table td:nth-child(2) { padding: 16px; background: #f4f1f4; border: 1px solid #e8e0e8; border-radius: 10px; }
+.records-as-tiles .proto-record-table td:last-child { margin-top: auto; }
+.records-as-tiles .proto-link-button { width: 100%; margin-top: 10px; background: var(--somada-navy); color: white; }
+.admin-shell .proto-page[data-view="requests"] > .account-panel, .admin-shell .proto-page[data-view="borrowing"] > .account-panel, .admin-shell .proto-page[data-view="clearance"] > .account-panel, .lab-dashboard-shell .proto-page[data-view="borrowing"] > .account-panel, .lab-dashboard-shell .proto-page[data-view="clearance"] > .account-panel { padding: 0; border: 0; box-shadow: none; background: transparent; }
+.proto-page[data-view="requests"] .account-panel-heading, .proto-page[data-view="borrowing"] .account-panel-heading { display: none; }
+.proto-page[data-view="clearance"] .account-panel-heading > div { display: none; }
+.proto-page[data-view="clearance"] .account-panel-heading { padding: 0 0 18px; justify-content: flex-end; }
+.proto-page[data-view="requests"] .proto-toolbar, .proto-page[data-view="borrowing"] .proto-toolbar, .proto-page[data-view="clearance"] .proto-toolbar { margin-inline: 0; }
+.record-workflow-tabs { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 26px; }
+.record-workflow-tabs a { border: 1px solid var(--somada-border); border-radius: 9px; padding: 11px 18px; background: #fef3f3; color: var(--somada-navy); text-decoration: none; font-size: 12px; }
+.record-workflow-tabs a.is-active { background: var(--somada-navy); color: white; }
+.outcome-cards.outcome-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.overview-chart-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; margin-bottom: 24px; }
+.overview-chart { min-width: 0; padding: 26px; border: 1px solid var(--somada-border); border-radius: 12px; box-shadow: var(--somada-shadow); background: var(--somada-canvas); }
+.proto-page .overview-chart h2, .proto-page .overview-quick h2 { font-size: 16px; font-weight: 600; margin-bottom: 24px; }
+.overview-chart-empty { display: grid; place-items: center; min-height: 210px; text-align: center; font-size: 13px; }
+.consumable-chart { display: flex; align-items: flex-end; justify-content: space-around; gap: 16px; min-height: 215px; padding: 20px 0 0; }
+.consumable-bar { flex: 1; min-width: 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.consumable-bar > div { width: 100%; max-width: 55px; background: var(--somada-navy); border-radius: 4px 4px 0 0; }
+.consumable-bar > span { font-size: 11px; color: var(--somada-muted); }
+.consumable-bar small { font-size: 10px; min-height: 28px; overflow-wrap: anywhere; }
+.requester-chart { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.usage-donut { flex: 0 0 175px; height: 175px; border-radius: 50%; display: grid; place-items: center; }
+.usage-donut > span { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 105px; height: 105px; border-radius: 50%; background: var(--somada-canvas); font-size: 26px; font-weight: 700; }
+.usage-donut small { font-size: 11px; font-weight: 400; color: var(--somada-muted); }
+.requester-chart ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; flex: 1; min-width: 130px; }
+.requester-chart li { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.requester-chart li span { min-width: 0; overflow-wrap: anywhere; flex: 1; }
+.requester-chart li i { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.overview-recent { margin-bottom: 24px; }
+.overview-quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.overview-quick-grid a { position: relative; min-width: 0; padding: 18px; border: 1px solid var(--somada-border); border-radius: 12px; background: var(--somada-canvas); color: var(--somada-text); box-shadow: var(--somada-shadow); transition: background 160ms ease; }
+.overview-quick-grid a:hover { background: #fff7e2; }
+.overview-quick-icon { display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 14px; background: #ffedbe; margin-bottom: 12px; }
+.overview-quick-arrow { position: absolute; top: 12px; right: 14px; color: var(--somada-muted); font-size: 24px; }
+.overview-quick-grid strong { display: block; font-size: 13px; }
+.proto-page .overview-quick-grid p { margin: 4px 0 0; font-size: 11px; }
+.staff-content.staff-content .account-panel { background: none; border: 0; padding: 0; box-shadow: none; }
+.staff-content .account-toolbar { max-width: none; padding: 24px; border: 1px solid var(--somada-border); background: var(--somada-canvas); border-radius: 12px; box-shadow: var(--somada-shadow); margin-bottom: 28px; }
+.inventory-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.inventory-card { min-width: 0; background: var(--somada-canvas); border: 1px solid var(--somada-border); border-radius: 12px; padding: 18px; box-shadow: var(--somada-shadow); }
+.inventory-card header { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.inventory-card h3 { margin: 0; min-width: 0; font-size: 14px; line-height: 1.5; font-weight: 600; overflow-wrap: anywhere; }
+.inventory-category { max-width: 45%; flex-shrink: 0; border: 1px solid #ce9ed8; padding: 3px 7px; border-radius: 8px; background: #f8e9f3; color: #9d4da4; font-size: 9px; line-height: 1.5; }
+.inventory-category.circuits { background: #eef1fb; border-color: #7683a7; color: var(--somada-navy); }
+.inventory-card > p { color: var(--somada-muted); font-size: 11px; margin: 8px 0 16px; }
+.inventory-card-details { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.inventory-card-details .inventory-thumbnail { width: 104px; height: 70px; flex-basis: 104px; border-radius: 5px; background: white; }
+.inventory-stock-label { font-size: 11px; color: var(--somada-muted); }
+.inventory-stock-label.needs-attention { color: #a83135; font-weight: 600; }
+.inventory-card-details p { margin: 5px 0 0; font-size: 12px; color: var(--somada-muted); }
+.inventory-card-details strong { font-size: 22px; color: var(--somada-text); }
+.inventory-card-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.inventory-card-actions .admin-primary-button { min-height: 36px; padding: 7px 16px; font-size: 12px; }
+.inventory-card-actions svg { width: 17px; height: 17px; }
+.inventory-card-actions .staff-delete-button { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #f0c9cd; border-radius: 8px; }
+.inventory-filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 26px; }
+.inventory-filter-tabs button { border: 1px solid var(--somada-border); border-radius: 9px; background: #fef3f3; color: var(--somada-navy); padding: 10px 14px; font-size: 12px; }
+.inventory-filter-tabs button.is-active { background: var(--somada-navy); color: white; border-color: var(--somada-navy); }
+.record-lab-badge { display: inline-block; margin-left: 8px; padding: 5px 9px; border-radius: 6px; background: #f1c5ff; color: var(--somada-navy); font-size: 10px; }
+.record-lab-badge.circuits { background: #d9f6e9; }
+.record-stamp { display: flex !important; align-items: center; gap: 8px; }
+.record-stamp img { object-fit: contain; flex-shrink: 0; }
+.records-as-cards .proto-link-button { display: inline-flex; align-items: center; gap: 8px; }
+.overview-quick-icon > img { object-fit: contain; }
+@media (prefers-reduced-motion: reduce) { .overview-quick-grid a { transition: none; } }
+@media (max-width: 1100px) { .overview-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .inventory-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .records-as-tiles .proto-record-table tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .overview-chart-grid { grid-template-columns: minmax(0, 1fr); } .inventory-card-grid { grid-template-columns: minmax(0, 1fr); } .records-as-tiles .proto-record-table tbody { grid-template-columns: minmax(0, 1fr); } .outcome-cards.outcome-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .records-as-cards .proto-record-table tr { padding: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } .records-as-cards .proto-record-table td:first-child { grid-column: 1 / -1; grid-row: 1; } .records-as-cards .proto-record-table td:nth-child(4) { grid-column: 1 / -1; grid-row: 2; text-align: left; } .records-as-cards .proto-record-table td:nth-child(2) { grid-column: 1; } .records-as-cards .proto-record-table td:nth-child(3) { grid-column: 2; } .overview-chart { padding: 18px; } .overview-quick-grid { grid-template-columns: minmax(0, 1fr); } .inventory-card-actions button { min-height: 44px !important; } .record-workflow-tabs a { flex: 1 1 100%; text-align: center; } .consumable-chart { gap: 8px; } }
+@media (max-width: 860px) {
+  .login-layout { max-width: 540px; grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+  .login-introduction { padding: 24px; }
+  .login-introduction h2 { font-size: 23px; }
+  .login-introduction h2 br { display: none; }
+  .login-introduction h2 br::after { content: ' '; }
+  .login-crest { width: 54px; height: 64px; margin-bottom: 16px; }
+  .login-introduction > p { font-size: 13px; }
+  .login-access { display: none; }
+  .login-layout .login-card { padding: 28px 24px; }
+  .login-layout .welcome { margin-bottom: 24px; }
+  .login-layout .welcome h1 { font-size: 30px; }
+  .login-layout .welcome p { font-size: 13px; }
+  .login-layout .input-wrap, .login-layout .sign-in { height: 48px; }
+  .login-layout .field-group + .field-group { margin-top: 18px; }
+  .login-layout .sign-in { margin-top: 18px; }
+}
+@media (max-width: 600px) {
+  .login-page.login-page { padding: 20px 16px; }
+  .admin-shell .admin-content, .admin-shell .proto-page, .lab-dashboard-shell .proto-page, .lab-dashboard-shell .lab-dashboard-content { padding: 24px 16px 32px; }
+  .admin-nav-link.admin-nav-link, .lab-nav-link.lab-nav-link { min-height: 44px; font-size: 13px; }
+  .admin-shell .proto-stat { flex-direction: column-reverse; align-items: flex-start; }
+  .admin-topbar.admin-topbar > p, .lab-topbar.lab-topbar > p { font-size: 13px; }
+}

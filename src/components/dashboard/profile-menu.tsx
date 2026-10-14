@@ -61,7 +61,7 @@ export default function ProfileMenu({ profileHref, displayName }: { profileHref:
   }, [open]);
 
   return <div className="dashboard-profile-menu">
-    <button ref={trigger} type="button" className="dashboard-profile-trigger" popoverTarget={id} aria-haspopup="menu" aria-controls={id} aria-expanded={open} aria-label="Open account menu" title={displayName ?? "Account menu"} onClick={() => { requestedFocus.current = "first"; positionMenu(); }} onKeyDown={triggerKey}><span className="dashboard-profile-avatar"><AdminIcon name="user" /></span><AdminIcon name="chevron" className="dashboard-profile-chevron" /></button>
+    <button ref={trigger} type="button" className="dashboard-profile-trigger" popoverTarget={id} aria-haspopup="menu" aria-controls={id} aria-expanded={open} aria-label="Open account menu" title={displayName ?? "Account menu"} onClick={() => { requestedFocus.current = "first"; positionMenu(); }} onKeyDown={triggerKey}><span className="dashboard-profile-avatar">{displayName ? displayName.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase() : <AdminIcon name="user" />}</span><AdminIcon name="chevron" className="dashboard-profile-chevron" /></button>
     <div ref={menu} id={id} popover="auto" role="menu" className="dashboard-profile-dropdown" aria-label="Account options" onKeyDown={menuKey} onToggle={(event) => {
       const visible = (event.nativeEvent as ToggleEvent).newState === "open";
       setOpen(visible);

@@ -58,6 +58,7 @@ export function saveAccountRecord(input: unknown) {
     if (hash)
         credentials.set(account.id, hash);
     const credential = password ? {
+        role: account.role,
         accountId: account.role === "faculty" ? account.email : account.accountId,
         password,
         deliverTo: account.role === "classrep" ? accounts.find(row => row.id === account.facultyId)?.fullName ?? "Assigned Faculty" : "Faculty account holder",

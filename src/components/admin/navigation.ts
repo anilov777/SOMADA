@@ -4,8 +4,6 @@ export const adminBasePath = "/dashboard/head-laboratory";
 export const adminNavigation: { slug: string; label: string; icon: AdminIconName }[] = [
   { slug: "overview", label: "Dashboard", icon: "home" },
   { slug: "account-management", label: "Account Management", icon: "users" },
-  { slug: "faculty-management", label: "Faculty Management", icon: "faculty" },
-  { slug: "classrep-management", label: "Class Representative Management", icon: "users" },
   { slug: "schedule-management", label: "Schedule Management", icon: "calendar" },
   { slug: "daily-tasks", label: "Daily Tasks", icon: "tasks" },
   { slug: "inventory-overview", label: "Inventory Overview", icon: "inventory" },

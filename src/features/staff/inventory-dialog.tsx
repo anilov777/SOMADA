@@ -84,7 +84,7 @@ export default function InventoryDialog({ item, remove = false, scope = "staff",
         </div></div>
       </div></fieldset>
       {error && <p className="account-form-error" role="alert">{error}</p>}
-      <footer className="account-form-footer"><p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 10v7M12 6v2" /></svg><span>Item details and images are saved temporarily until the demo server restarts.</span></p><div className="account-dialog-actions"><button type="button" className="admin-secondary-button" disabled={disabled} onClick={() => dialog.current?.close()}>Cancel</button><button type="submit" className="admin-primary-button" disabled={disabled}>{busy ? "Saving…" : readingImage ? "Preparing Image…" : item ? "Save Changes" : "Add Item"}</button></div></footer>
+      <div className="account-form-actions"><div className="account-dialog-actions"><button type="button" className="admin-secondary-button" disabled={disabled} onClick={() => dialog.current?.close()}>Cancel</button><button type="submit" className="admin-primary-button" disabled={disabled}>{busy ? "Saving…" : readingImage ? "Preparing Image…" : item ? "Save Changes" : "Add Item"}</button></div></div>
     </form>}
   </dialog>;
 }

@@ -1,11 +1,10 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { adminSections } from "@/components/admin/navigation";
 import { requireDemoRole } from "@/server/auth/session";
 import HeadlabInventoryPage from "@/features/staff/headlab-inventory-page";
 import HeadlabSchedulePage from "@/features/lab-dashboard/headlab-schedule-page";
 import OperationsPage from "@/features/prototype/operations-page";
 import ProfilePage from "@/features/prototype/profile-page";
-import AccountManagement from "@/features/accounts/account-management";
 
 export function generateStaticParams() {
   return adminSections.filter(({ slug }) => slug !== "account-management").map(({ slug }) => ({ section: slug }));
@@ -14,6 +13,7 @@ export function generateStaticParams() {
 export default async function AdminSection({ params }: { params: Promise<{ section: string }> }) {
   const user = await requireDemoRole("headlab");
   const { section } = await params;
+  if (section === "faculty-management" || section === "classrep-management") redirect("/dashboard/head-laboratory/account-management");
   const item = adminSections.find(({ slug }) => slug === section && slug !== "account-management");
   if (!item) notFound();
   if (section === "inventory-overview") return <HeadlabInventoryPage />;
@@ -27,6 +27,5 @@ export default async function AdminSection({ params }: { params: Promise<{ secti
   if (section === "waste-disposal") return <OperationsPage role="headlab" view="disposal" />;
   if (section === "notifications") return <OperationsPage role="headlab" view="notifications" />;
   if (section === "profile") return <ProfilePage user={user} />;
-  if (section === "faculty-management" || section === "classrep-management") return <AccountManagement initialRole={section === "faculty-management" ? "faculty" : "classrep"} />;
   return <main className="admin-blank-page" aria-label={item.label} />;
 }

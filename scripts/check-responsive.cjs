@@ -19,7 +19,7 @@ const base = process.env.RESPONSIVE_URL || `http://localhost:${port}`;
 const viewports = [320, 390, 600, 768, 800, 801, 860, 861, 1024, 1101, 1440].map(width => ({ width, height: 1000 }));
 viewports.push({ width: 768, height: 390 }, { width: 1024, height: 600 });
 const accounts = {
-  headlab: [...demoCheckAccounts.headlab, 'head-laboratory', ['overview', 'account-management', 'classrep-management', 'schedule-management', 'inventory-overview', 'profile']],
+  headlab: [...demoCheckAccounts.headlab, 'head-laboratory', ['overview', 'account-management', 'schedule-management', 'inventory-overview', 'profile']],
   faculty: [...demoCheckAccounts.faculty, 'faculty', ['', 'service-request', 'request-review', 'schedule', 'profile']],
   classrep: [...demoCheckAccounts.classrep, 'classrep', ['', 'service-request', 'my-reservations', 'schedule', 'profile']],
   dean: [...demoCheckAccounts.dean, 'dean', ['', 'request-review', 'decision-history', 'profile']],
