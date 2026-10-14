@@ -122,3 +122,11 @@ The user's October 15 clarification replaces example/choice values with parenthe
 The latest source includes the user's removal of several notes; those edits remain preserved. Existing table positions/cardinalities and all 41 other pages are retained. Field types, PK/FK-only labels, main-store mappings, references, label fit and local routes passed validation, and official draw.io Desktop renders were visually reviewed. See [current design](erd-simplification.md) and [store mapping](erd-dfd-correspondence.md). Local evidence remains in ignored `artifacts/erd-types-20261015/`.
 
 The uploaded file was downloaded again and matched the validated local file byte for byte (SHA-256 `cc9dbf23c0582e4a5c94f8da9c3e6dffd3f197ef3cb441d7fd4bc4080f5ef708`).
+
+### ERD readability and connector cleanup (current)
+
+The October 15 follow-up removes data-store subtitles from every table header, increases header/field fonts to 22/18 points, borders all 153 field rows and orders each table as PK, FKs, then other fields. Table gaps are reduced from an average of 218.8 pixels to 74 pixels. Busy primary keys use separate endpoint positions rather than stacked symbols; all 37 relationships retain their endpoints and cardinalities, with enlarged crow's-foot markers and protected approach space. Connector routes have no shared segments and maintain at least 10 pixels between parallel lines.
+
+Checks cover all 19 tables and 153 typed rows, references, order, borders, fonts, label fit, table spacing, endpoint clearance, all 37 connector routes and the actual exported SVG paths. Full-page and detailed draw.io renders were visually reviewed. The same tab ID/name/order and all other 41 pages are preserved. The [current design](erd-simplification.md) and [DFD correspondence](erd-dfd-correspondence.md) retain the data-store mapping without adding it beneath the table names. Local sources, routing tools, previews and validations remain in ignored `artifacts/erd-readability-20261015/`.
+
+The uploaded file was downloaded again and matched the validated local file byte for byte (SHA-256 `33b20da7a6c5ce672133b4d455d85ef7d2ef3bd6c19388823872241269dcf0b4`).

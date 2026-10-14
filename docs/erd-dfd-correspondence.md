@@ -16,7 +16,7 @@ Updated October 15, 2026 for the [proposed ERD](https://app.diagrams.net/#G1_tkk
 | D11 Laboratory Usage Logs | `laboratory_usage_logs` | One completed-slip reference and completion timestamp; item details reuse borrowing rows |
 | No D7/Daily Task store appears | `daily_task_records` retained in Sprint 1-3 scope | No D7 number is invented |
 
-D1, D2, D3, D4, D5, D6, D10 and D11 appear directly in their matching main table headers. The `approvals` table remains independent of `reservations` and links by FK; it is not assigned an invented D12 number. The supplied DFDs still combine these records under D2, which is the deliberate exception to direct main-table correspondence.
+D1, D2, D3, D4, D5, D6, D10 and D11 correspond to the main tables listed above. The diagram shows table names only; data-store subtitles are removed for readability. The `approvals` table remains independent of `reservations` and links by FK; it is not assigned an invented D12 number. The supplied DFDs still combine these records under D2, which is the deliberate exception to direct main-table correspondence.
 
 ## Remaining DFD scope differences
 
@@ -28,6 +28,6 @@ The separate [October 15 review copies](system-alignment-recheck.md) now add D7 
 
 The original 31-table page was transferred on October 14 as tab 42. The first October 15 simplification reduced it to 18 tables and treated D11 as a view. The user's clarification replaces sample values with SQL types, limits key labels to PK/FK and requests a matching main table for each store. Restoring the minimal D11 log yields the current 19-table model without restoring duplicate usage-item records.
 
-The same tab name, ID and position are retained. All 41 other pages match the latest downloaded source byte for byte. Recent user note removals, table positions and existing relationship cardinalities are preserved. Type labels, FK type consistency, main-table mappings, editable rows, references, spacing and connector routes are validated; official draw.io Desktop renders were visually reviewed. Evidence remains in ignored `artifacts/erd-types-20261015/`.
+The same tab name, ID and position are retained. All 41 other pages match the latest downloaded source byte for byte. Recent user note removals and all field labels/types and relationship cardinalities are preserved. The readability revision uses compact table placement, larger fonts, bordered rows, PK/FK ordering, separate endpoint positions and routes with no shared segments. Model checks and exported SVG checks verify labels, types, references, spacing, marker clearance and routes; official draw.io Desktop renders were visually reviewed. Current evidence remains in ignored `artifacts/erd-readability-20261015/`.
 
 This is a proposed relational design. No application migration, paper edit or other diagram-page update is included.

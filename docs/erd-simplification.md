@@ -31,7 +31,7 @@ Every foreign key uses the same type as its referenced primary key. Parenthesize
 | D10 Disposal Records | `disposal_records` | References inventory and an optional broken-return item |
 | D11 Laboratory Usage Logs | `laboratory_usage_logs` | References one completed borrowing slip and reuses its existing item rows |
 
-The eight in-scope numbered stores are identified directly in their main table headers. Reservations and Approvals deliberately remain separate. `daily_task_records` remains an additional Sprint 1-3 table; the supplied DFDs have no D7/Daily Tasks store, so the ERD does not invent a D7 label. D8 Knowledge Base and D9 Chat Interaction History remain excluded as Sprint 4.
+The eight in-scope numbered stores correspond to the main tables in the mapping above. Visible diagram headers contain table names only. Reservations and Approvals deliberately remain separate. `daily_task_records` remains an additional Sprint 1-3 table; the supplied DFDs have no D7/Daily Tasks store, so the ERD does not invent a D7 label. D8 Knowledge Base and D9 Chat Interaction History remain excluded as Sprint 4.
 
 ## Consolidation retained
 
@@ -55,12 +55,18 @@ The existing slip/reservation/room/class/term relationships supply date, booked 
 - Clearance links an item and student from the same completed slip, within its remaining broken/lost quantity. Derive the slip through those links and enforce agreement.
 - Disposal's optional broken-return item must match its inventory reference. Physical/broken stock cannot be disposed twice; lost stock is not disposable.
 
+## Layout and notation
+
+The October 15 readability revision removes all D1/D2/etc. data-store subtitles from the diagram headers; the mapping remains documented here. Each table shows only its table name. Native headers use 22-point Arial, and all fields use 18-point Arial with a black border on every row. Rows follow PK, then all FKs, then ordinary attributes, preserving their labels, types and relationships.
+
+Tables are stacked with 74-pixel gaps, reduced from an average of 218.8 pixels in the previous layout (66.2% less). Busy primary keys have separate attachment points distributed along their row, with at least 24 pixels between markers on the same side. All 37 relationships retain their original endpoints and cardinalities. Crow's-foot symbols are enlarged to size 18 and given 70 pixels of protected connector length. Routes have no shared segments, keep parallel lines at least 10 pixels apart, and use small gaps at crossings away from the markers.
+
 ## Verification and scope
 
-The same 42 page IDs, names and order are retained; the other 41 pages match the latest downloaded source byte for byte. The user's removed notes remain removed, and existing table positions and relationship cardinalities are preserved. The obsolete usage-view note is removed when restoring the D11 table.
+The same 42 page IDs, names and order are retained; the other 41 pages match the latest downloaded source byte for byte. The 19 tables, 153 field labels/data types, 37 logical relationships and all cardinalities remain unchanged. Notes previously removed by the user remain absent. The layout and row order are revised for readability.
 
-Validation confirms 19 native tables, 153 individually editable typed rows, 37 valid PK-FK connectors, matching key types, correct store headers, fitting labels, no table overlaps and locally routed orthogonal connectors avoiding table interiors. Official draw.io Desktop renders were inspected at full-page and detail scales. Snapshots, generators, routing and validation evidence remain in ignored `artifacts/erd-types-20261015/`.
+Validation checks every bordered field, PK/FK order, font size, fitting label, table separation, distinct endpoint marker, protected marker area and non-overlapping connector segment. The actual draw.io SVG was also checked: all 382 rendered connector segments follow the intended routes without reversing at crossing gaps. Official draw.io Desktop rendering was visually reviewed at full-page and close-up scales, including the account key's 11 connections and the clearance FK rows.
 
-Only the linked proposed ERD and repository documentation are updated. Application behavior, the paper and other diagram pages retain their contents. See [DFD correspondence](erd-dfd-correspondence.md) for remaining DFD scope differences.
+Sources, layout/router tools, rendered previews and validation evidence remain in ignored `artifacts/erd-readability-20261015/`. Only the linked ERD tab and repository documentation are updated. Application behavior, the paper and other diagram pages retain their contents. See [DFD correspondence](erd-dfd-correspondence.md) for remaining scope differences.
 
-The uploaded file was downloaded again and matched the validated local file byte for byte (SHA-256 `cc9dbf23c0582e4a5c94f8da9c3e6dffd3f197ef3cb441d7fd4bc4080f5ef708`).
+The uploaded file was downloaded again and matched the validated local file byte for byte (SHA-256 `33b20da7a6c5ce672133b4d455d85ef7d2ef3bd6c19388823872241269dcf0b4`).
