@@ -4,6 +4,8 @@ Reviewed the latest [original diagrams](https://drive.google.com/file/d/1_tkk8Hj
 
 Applied the requested Level 2 Reservation/Approval split and added a separate Level 1 layout experiment. Other wording and feature changes below are flagged for review, not silently applied. The Google Doc, application code and all other existing diagram tabs were preserved.
 
+The Level 1 experiment was corrected after the user clarified the reference: actors and stores must each appear once, with long connections routed around the outside. The current layout described below replaces the first experiment in the same tab. The wider audit findings reflect the earlier review; the user's subsequent ACT 4 and other diagram edits were preserved during this layout correction, not independently re-audited.
+
 ## Applied: Level 2 data stores
 
 Level 2 now follows the store numbers in the user's new Level 1:
@@ -25,15 +27,17 @@ In Process 3, the decision saved by **3.3 — Send for Review and Save Decision*
 
 Process 5 has its own repeated Approval Records symbol and reads the Approval Decision separately from Reservation Details. This matches the user's Level 1, which shows both reads before laboratory borrowing. Process 6's repeated D2 now refers only to Reservation Records; its completed-reservation data was not moved into Approval Records. Other repeated store numbers were aligned to the table above to prevent D3 from meaning both approvals and schedules.
 
-The user's new Chat Support process uses D5 already. All **101 native cells** belonging to that new process were preserved exactly, including its messages, staff roles, handling flows and store.
+The user's new Chat Support process uses D5 already. During the initial store split, all **101 native cells** belonging to that new process were preserved exactly, including its messages, staff roles, handling flows and store. The later layout correction preserved the entire latest Level 2 page.
 
 ## Applied: new Level 1 layout tab
 
 Added **LEVEL 1 DFD - Reference Layout \*** at the end of the original file. The existing **LEVEL 1 DFD - 6 Major Process \*** remains unchanged for comparison.
 
-The new tab follows the reference's three columns: system users at the left, six processes in the middle and records at the right. Repeated role/store boxes sit beside the process using them, so their connectors stay short and straight. A note identifies them as repeated views of the same roles and records. Each process appears once. Full role names are used in the new boxes.
+The corrected tab follows the reference's three columns: system users at the left, six processes in the middle and records at the right. Each of the **six actors, six processes and ten stores appears once**. Full role names are used in the actor boxes. The repeated actors/stores and the note explaining those repeated boxes have been removed.
 
-The new tab preserves the existing **59 semantic flows and their label wording**. All 59 connectors are horizontal, with labels clear of one another and no connector crossings. Process numbers, rounded process shapes, external-user rectangles, open-sided record symbols and black/white styling follow the supplied diagram conventions. Native objects remain editable.
+The tab preserves the existing **59 semantic flows and their label wording**. Thirty long actor connections use separate lanes outside the left column, and five connections between processes and distant stores use separate lanes outside the right column. Eleven nearby actor connections and thirteen nearby store connections stay local. All segments are horizontal or vertical. Where lines cross, small bridges distinguish the separate arrows. Labels occupy clear horizontal sections beside the processes. No arrow passes through a box, shares an overlapping segment with another arrow, or crosses another flow's label.
+
+Process numbers, rounded process shapes, external-user rectangles, open-sided record symbols and black/white styling follow the supplied diagram conventions. Native objects and their attached connectors remain editable. Top and bottom process connections form spaced groups like those in the reference, keeping the long routes away from the center of the diagram.
 
 The current Level 1's underlying flow identifiers still contain older process/store numbers. Those internal identifiers are not the displayed store codes; visible node names and arrow endpoints were used to construct the comparison layout. The layout does not introduce extra system functions or attempt to repair every existing Level 1 information-flow omission listed below.
 
@@ -143,10 +147,10 @@ The new comparison layout keeps the current flow labels so the layout change can
 
 ## Verification and saved result
 
-The original Drive file now has **51 tabs**. Only the existing Level 2 page changed, and one new Level 1 tab was appended. The other **49 existing pages** are byte-for-byte preserved, including the user's existing Level 1. Inside Level 2, all 101 native cells of the user's new Chat Support flow are unchanged. Native IDs, parent references and attached arrow endpoints passed checks. The Level 1 flow labels match the source label set; all 59 semantic flows are present once in the new tab.
+The initial update split the existing Level 2 stores and appended the Level 1 experiment, bringing the file to **51 tabs**. The correction changes only **LEVEL 1 DFD - Reference Layout \*** in place. All **50 other pages** are byte-for-byte preserved from a fresh download of the latest original file, including concurrent changes to ACT 4 and an arrow attachment within the user's existing Level 1. That attachment still connects Chat History to Answer Laboratory Questions; its semantic endpoints and label have not changed.
 
-The two affected pages were exported to PNG and SVG with the official draw.io renderer and visually inspected. Store-code placement, process outlines and changed-label backgrounds were checked and corrected. The new layout has no crossing connectors or overlapping flow labels. The Level 2 page retains its established arrangement and makes only the store/approval-flow changes described above.
+The corrected page was exported to PNG and SVG with the official draw.io renderer and inspected as a full diagram and at full-size detail. Checks confirm 22 unique semantic nodes, 59 unchanged flows, valid native IDs and attached arrow endpoints, no diagonal segments, no arrow intersections with box interiors, no overlapping parallel segments and no overlapping or crossed flow labels. Perpendicular crossings remain intentionally visible with bridges, following the reference's outside routing.
 
-The saved original was downloaded again and matched the checked local file byte for byte. Modification time: `2026-10-15T21:01:59.581Z` UTC. SHA-256: `fb2412d61a403bd6b0103e3d00fcb1deb01213abf996eecd0d2f44734876dcf9`.
+The saved original was downloaded again and matched the checked local file byte for byte. Modification time: `2026-10-15T21:22:27.561Z` UTC. SHA-256: `e8c0d0d52ce9dd3f59d8e53680588568260ed630e7280933365d5262fda38a58`.
 
 This was a paper/diagram review, not a new deployed prototype test. No claim is made that staff Chat Support is already implemented. Generated diagrams, scripts, snapshots and renders remain outside the repository; only this authored review is committed.
