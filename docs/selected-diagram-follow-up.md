@@ -1,5 +1,7 @@
 # Selected diagram follow-up — 16 October 2026
 
+Later follow-up: the confirmed clearance ordering is now applied, and chatbot/report stage labels have been removed from the included diagrams at the user's request. The reservation/approval store split remains a proposal. See [the newer review](clearance-and-reservation-records-review.md), which also corrects the date recommendation: the paper's two-day advance rule applies to Out-of-Schedule requests.
+
 Updated the [original draw.io file](https://drive.google.com/file/d/1_tkk8Hjre-QkEIqz7UFSlidJl18cXNfh/view) following the user's five responses to the [sequence/activity/prototype review](sequence-alignment-review.md). The user's latest instruction excludes **ACT 3 - Equipment & Borrowing**. That page remains exactly as it was, including its historical forecasting branch.
 
 This update changes diagrams only. The paper, revised copies, source sequence file and application code were not edited. The explanations below use the deployed tests recorded on 15 October and a fresh source-code inspection; no additional live test is claimed for this follow-up.
