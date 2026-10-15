@@ -134,10 +134,18 @@ Checks cover all 19 tables and 153 typed rows, references, order, borders, fonts
 
 The uploaded file was downloaded again and matched the validated local file byte for byte (SHA-256 `33b20da7a6c5ce672133b4d455d85ef7d2ef3bd6c19388823872241269dcf0b4`).
 
-### ERD connector traceability (current)
+### ERD connector traceability (earlier revision)
 
 The latest original ERD retains 18 tables, 146 typed rows and 36 relationships after feature removal. The connector revision moves the account table nearer the records that reference it, gives every wire matching R01-R36 badges at both ends, and uses destination colors for wires and table headings. Hovering over either badge names its exact PK and FK. The [relationship reference](erd-relationships.md) lists all pairs.
 
 Compared with the latest original diagram, crossings decrease from 194 to 66 and connector length from 61,719 to 45,357 pixels. PK/FK ordering, large fonts, row borders, every field/type and every cardinality are retained. Validation checks all 72 native badges, tooltips, spacing, marker clearance and exported routes, with no overlapping badges or shared segments. Official draw.io rendering was reviewed at full-page and detail scales. The same proposed-page identity and all other 42 raw pages, including the approved DFD wording changes and the new swimlane page, are preserved. This update applies to the original linked ERD; the separate revised copy retains its earlier connector layout. Evidence remains in ignored `artifacts/erd-traceability-20261015/`.
 
 The uploaded original was downloaded again and matched the validated local file byte for byte (SHA-256 `2e49f6cce4f0d831405f7a0a8a160437a082d1ad0bacaf5d9a6b51a09dbbfa7c`).
+
+### Monochrome ERD connectors (current)
+
+At the user's request, removed all 72 matching relationship ID badges and all destination colors from the original proposed ERD. Text, row borders, table headings and connectors are black, with white table fills. The revised table layout and all connector routes remain unchanged, along with the 18 tables, 146 typed fields, 36 relationships, SQL type labels, PK/FK ordering, enlarged fonts and crow's-foot cardinalities. The [relationship reference](erd-relationships.md) now lists PK-FK pairs without matching IDs.
+
+Validation compares every retained cell and geometry with the latest source. The same page identity/order and all other 42 raw diagram pages are preserved. Official draw.io PNG/SVG exports were generated and visually reviewed. Sources, validation and renders remain in ignored `artifacts/erd-monochrome-20261015/`.
+
+The uploaded original was downloaded again and matched the validated local file byte for byte (SHA-256 `8a327ec8a9ff0cd436ffa508d568df47c42d4753dc155c49dea5a565e083f0a9`).

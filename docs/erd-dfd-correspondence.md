@@ -21,4 +21,4 @@ The proposed D11 table is distinct from the prototype's current usage view over 
 
 See [schema details](erd-simplification.md) and [the project-wide removal record](feature-removal.md).
 
-The original ERD now uses paired relationship IDs and destination colors to make its connections traceable. See the [relationship reference](erd-relationships.md). Table/store correspondence is retained.
+The original ERD uses black connectors without matching relationship ID badges. See the [PK-FK relationship reference](erd-relationships.md). Table/store correspondence is retained.

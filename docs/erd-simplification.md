@@ -59,16 +59,16 @@ The existing slip/reservation/room/class/term relationships supply date, booked 
 
 The ERD uses table names without data-store subtitles, 22-point headers, 18-point fields and a black border on every row. Each table is ordered PK, then all FKs, then ordinary fields. These remain native editable table and row shapes.
 
-The connector traceability revision moves the account table nearer its referencing records and spreads shorter connections around related tables. All 36 native relationships have matching R01-R36 badges at both ends. Hovering over either badge identifies the exact source PK and destination FK. Colors match the destination table's heading; the relationship IDs provide an explicit match independent of color. See the [relationship reference](erd-relationships.md).
+The account table sits nearer its referencing records, and shorter connections are spread around related tables. All text, borders and connectors are black, with white table fills. Matching relationship ID badges and destination colors have been removed at the user's request. The [PK-FK relationship reference](erd-relationships.md) lists the connections without matching IDs.
 
-The latest source's 194 connector crossings are reduced to 66, and total connector length falls from 61,719 to 45,357 pixels (26.5% shorter). Routes have no shared segments, keep parallel lines at least 10 pixels apart and preserve clear marker/badge areas. Crow's-foot markers remain size 18, and same-side key attachment points are at least 24 pixels apart. Code badges are native edge children that move with their connector endpoints; they are not database fields.
+The layout revision reduced connector crossings from 194 to 66 and total connector length from 61,719 to 45,357 pixels (26.5% shorter). Those routes are retained: there are no shared segments, parallel lines stay at least 10 pixels apart, and crow's-foot markers remain size 18 with clear approach space. Same-side key attachment points remain at least 24 pixels apart.
 
 ## Verification and scope
 
 The prior [feature removal](feature-removal.md) leaves 18 tables, 146 typed fields and 36 relationships in both diagram files. This connector update starts from the latest original file after the approved DFD wording changes and modifies only its proposed ERD tab. Its page ID, name, position and the other 42 raw page blocks are preserved, including the newly added swimlane page. Daily Tasks and previously removed notes remain absent.
 
-Validation preserves every remaining field label/type, PK/FK reference and relationship cardinality. It checks row borders/order, font sizes, fitting labels, table spacing, all 72 matching badges and their source/destination tooltips, marker clearance, no badge overlaps and no shared connector segments. Actual draw.io SVG rendering verifies all 206 rendered connector segments and every badge's position and color. Full-page and close-up render review confirms that the account and clearance links can be identified directly by matching IDs.
+Validation confirms the removal of all 72 matching-ID badges and all colored text/connectors. It preserves every remaining field label/type, PK/FK reference, relationship cardinality and geometry, including table positions, row ordering, font sizes, row borders, attachment points and connector waypoints. Official draw.io PNG and SVG exports were produced, and the monochrome page was visually reviewed.
 
-Sources, layout/router tools, label metadata, comparisons and renders remain in ignored `artifacts/erd-traceability-20261015/`. Repository changes document this revision. Application behavior, papers and other diagram pages are outside this connector-only update.
+Sources, validation and renders remain in ignored `artifacts/erd-monochrome-20261015/`; the earlier routing evidence remains in `artifacts/erd-traceability-20261015/`. Repository changes document this revision. Application behavior, papers and other diagram pages are outside this styling update.
 
-The uploaded original was downloaded again and matched the validated local file byte for byte (SHA-256 `2e49f6cce4f0d831405f7a0a8a160437a082d1ad0bacaf5d9a6b51a09dbbfa7c`).
+The uploaded original was downloaded again and matched the validated local file byte for byte (SHA-256 `8a327ec8a9ff0cd436ffa508d568df47c42d4753dc155c49dea5a565e083f0a9`).
