@@ -1,5 +1,7 @@
 # Paper and diagram revision
 
+The [October 15 original DFD wording update](dfd-wording-update.md) applies 118 approved label changes only to the original Context, Level 1 and Level 2 DFD tabs. The three tab names are marked with `*`; shapes and connector routes are preserved. The revised copy, papers and application are unchanged in that follow-up.
+
 The latest [project-wide feature removal](feature-removal.md) updates both original links and both revised copies. The current proposed schema has 18 tables, 146 typed fields and 36 relationships. The dated revisions below are historical; their earlier counts and source hashes describe those snapshots.
 
 The [October 15 alignment review](system-alignment-recheck.md) supersedes the earlier files and scope statements below. It starts from the user's latest original 42-tab diagram file and paper, revises only the 20 requested tabs, and removes inventory forecasting from the project scope. The dated material below records earlier work; its planned-forecast statements are obsolete.
