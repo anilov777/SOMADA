@@ -4,7 +4,7 @@ Reviewed the latest [original diagrams](https://drive.google.com/file/d/1_tkk8Hj
 
 Applied the requested Level 2 Reservation/Approval split and added a separate Level 1 layout experiment. Other wording and feature changes below are flagged for review, not silently applied. The Google Doc, application code and all other existing diagram tabs were preserved.
 
-The Level 1 experiment was corrected after the user clarified the reference: actors and stores must each appear once, with long connections routed around the outside. The current layout described below replaces the first experiment in the same tab. The wider audit findings reflect the earlier review; the user's subsequent ACT 4 and other diagram edits were preserved during this layout correction, not independently re-audited.
+The current Level 1 layout prioritizes visible, unobstructed connectors and efficient spacing. Each actor and store appears once. Routes use clear gaps between boxes and a few outer paths where those relieve congestion. The wider audit findings reflect the earlier review; later user edits and removal of older tabs were preserved during the layout refinement, not independently re-audited.
 
 ## Applied: Level 2 data stores
 
@@ -31,15 +31,15 @@ The user's new Chat Support process uses D5 already. During the initial store sp
 
 ## Applied: new Level 1 layout tab
 
-Added **LEVEL 1 DFD - Reference Layout \*** at the end of the original file. The existing **LEVEL 1 DFD - 6 Major Process \*** remains unchanged for comparison.
+Refined **LEVEL 1 DFD - Reference Layout \*** in place within the user's current tab order. The existing **LEVEL 1 DFD - 6 Major Process \*** is preserved for comparison.
 
 The corrected tab follows the reference's three columns: system users at the left, six processes in the middle and records at the right. Each of the **six actors, six processes and ten stores appears once**. Full role names are used in the actor boxes. The repeated actors/stores and the note explaining those repeated boxes have been removed.
 
-The tab preserves the existing **59 semantic flows and their label wording**. Thirty long actor connections use fifteen lanes outside the left column, and five connections between processes and distant stores use four lanes outside the right column. A lane is reused only when the vertical portions of its arrows are separated. Eleven nearby actor connections and thirteen nearby store connections stay local. All segments are horizontal or vertical. Where lines cross, small bridges distinguish the separate arrows. Labels occupy clear horizontal sections beside the processes. No arrow passes through a box, shares an overlapping segment with another arrow, or crosses another flow's label.
+The tab preserves the existing **59 semantic flows, labels, arrow directions and native endpoint references**. No native cell, connector, actor or store was added or removed. Ten actor links and eleven store links use short local paths. Twenty-seven actor links and seven store links use gaps between the columns. Four long Head Laboratory links use outer paths to relieve the busiest actor gap. Routes were chosen for visibility rather than forcing every arrow outside or into the same corridor.
 
-Process numbers, rounded process shapes, external-user rectangles, open-sided record symbols and black/white styling follow the supplied diagram conventions. Native objects and their attached connectors remain editable. Top and bottom process connections form spaced groups like those in the reference, keeping the long routes away from the center of the diagram.
+All segments are horizontal or vertical. Small bridges distinguish perpendicular crossings. No arrow passes through a box, shares an overlapping segment with another arrow, or crosses another flow's label. Overlapping extents of parallel arrows remain at least 12 units apart. Labels occupy clear horizontal sections beside the processes or stores they describe.
 
-The first perimeter version left excessive space between process groups and columns. The current version removes unused vertical bands, packs the columns according to the measured label widths and reuses separated routing lanes. The page is now **2180 × 2980**, compared with **3320 × 4096**: **52.2% less area**. All text sizes remain unchanged. Label heights and box heights were preserved; actor, process and store widths were adjusted to fit the tighter columns. This is a native layout change, not a scaled-down image.
+The stores are distributed more evenly down the right side. Login and Manage Accounts are closer together, and subsequent process groups use the space needed by their labels. The page is **2360 × 2070**, with every route inside its printable bounds. Text sizes remain unchanged. The Faculty box is taller to separate its seven existing connection points. Process numbers, rounded process shapes, user rectangles, open-sided store symbols and black/white styling remain consistent, and all native objects are editable.
 
 The current Level 1's underlying flow identifiers still contain older process/store numbers. Those internal identifiers are not the displayed store codes; visible node names and arrow endpoints were used to construct the comparison layout. The layout does not introduce extra system functions or attempt to repair every existing Level 1 information-flow omission listed below.
 
@@ -149,12 +149,10 @@ The new comparison layout keeps the current flow labels so the layout change can
 
 ## Verification and saved result
 
-The initial update split the existing Level 2 stores and appended the Level 1 experiment, bringing the file to **51 tabs**. The correction changes only **LEVEL 1 DFD - Reference Layout \*** in place. All **50 other pages** are byte-for-byte preserved from a fresh download of the latest original file, including concurrent changes to ACT 4 and an arrow attachment within the user's existing Level 1. That attachment still connects Chat History to Answer Laboratory Questions; its semantic endpoints and label have not changed.
+The user reorganized the original file and removed 27 older pages while the refinement was in progress. A fresh download was used to preserve that cleanup. The file now has **24 tabs**. Only **LEVEL 1 DFD - Reference Layout \*** changed; all **23 other current pages** are byte-for-byte preserved, including the newer Diagram Page 2 and ACT 5 edits. The latest Level 1 layout still had the same 59 flows and 22 semantic nodes before the replacement.
 
-The corrected page was exported to PNG and SVG with the official draw.io renderer and inspected as a full diagram and at full-size detail. Checks confirm 22 unique semantic nodes, 59 unchanged flows, valid native IDs and attached arrow endpoints, no diagonal segments, no arrow intersections with box interiors, no overlapping parallel segments and no overlapping or crossed flow labels. Perpendicular crossings remain intentionally visible with bridges, following the reference's outside routing.
+The refined page was exported to PNG and SVG with the official draw.io renderer and inspected as a full diagram and at full-size detail around the Faculty/Dean connections and Reservation/Approval stores. Checks confirm 22 unique semantic nodes, 59 unchanged flows, exactly the same native cell IDs, unchanged text sizes and attached arrow endpoints, no diagonal segments, no arrow intersections with box interiors, no overlapping parallel segments and no overlapping or crossed flow labels. A separate clearance check found no parallel flow segments closer than 12 units where their extents overlap.
 
-The compact page was checked in full and at full-size detail around Reservations and Laboratory Administration. Its text sizes, labels and arrow endpoints match the preceding version. The other 50 pages are unchanged.
-
-The saved original was downloaded again and matched the checked local file byte for byte. Modification time: `2026-10-15T21:47:48.944Z` UTC. SHA-256: `4f7e36e52ae7092fefd112ae2181a682a74d13c34d6d7e9ca1c7fc412f71f7df`.
+The saved original was downloaded again and matched the checked local file byte for byte. Modification time: `2026-10-15T22:07:59.072Z` UTC. SHA-256: `bba931c8685083df8809f54b88cccbd1943d1b10678ae2632763cc6699b818c2`.
 
 This was a paper/diagram review, not a new deployed prototype test. No claim is made that staff Chat Support is already implemented. Generated diagrams, scripts, snapshots and renders remain outside the repository; only this authored review is committed.
