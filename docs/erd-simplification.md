@@ -57,12 +57,18 @@ The existing slip/reservation/room/class/term relationships supply date, booked 
 
 ## Layout and notation
 
-The October 15 readability revision removes all D1/D2/etc. data-store subtitles from the diagram headers; the mapping remains documented here. Each table shows only its table name. Native headers use 22-point Arial, and all fields use 18-point Arial with a black border on every row. Rows follow PK, then all FKs, then ordinary attributes, preserving their labels, types and relationships.
+The ERD uses table names without data-store subtitles, 22-point headers, 18-point fields and a black border on every row. Each table is ordered PK, then all FKs, then ordinary fields. These remain native editable table and row shapes.
 
-Tables are stacked with 74-pixel gaps, reduced from an average of 218.8 pixels in the previous layout (66.2% less). Busy primary keys have separate attachment points distributed along their row, with at least 24 pixels between markers on the same side. The 36 remaining relationships retain their original endpoints and cardinalities. Crow's-foot symbols are enlarged to size 18 and given 70 pixels of protected connector length. Routes have no shared segments, keep parallel lines at least 10 pixels apart, and use small gaps at crossings away from the markers.
+The connector traceability revision moves the account table nearer its referencing records and spreads shorter connections around related tables. All 36 native relationships have matching R01-R36 badges at both ends. Hovering over either badge identifies the exact source PK and destination FK. Colors match the destination table's heading; the relationship IDs provide an explicit match independent of color. See the [relationship reference](erd-relationships.md).
+
+The latest source's 194 connector crossings are reduced to 66, and total connector length falls from 61,719 to 45,357 pixels (26.5% shorter). Routes have no shared segments, keep parallel lines at least 10 pixels apart and preserve clear marker/badge areas. Crow's-foot markers remain size 18, and same-side key attachment points are at least 24 pixels apart. Code badges are native edge children that move with their connector endpoints; they are not database fields.
 
 ## Verification and scope
 
-The October 15 feature removal updates both the original and revised diagram files. Each proposed ERD now has 18 native tables, 146 individually editable typed rows and 36 valid PK-FK relationships. The removed table's dependent fields and relationship are deleted. Remaining SQL types, table positions, key labels and cardinalities are preserved.
+The prior [feature removal](feature-removal.md) leaves 18 tables, 146 typed fields and 36 relationships in both diagram files. This connector update starts from the latest original file after the approved DFD wording changes and modifies only its proposed ERD tab. Its page ID, name, position and the other 42 raw page blocks are preserved, including the newly added swimlane page. Daily Tasks and previously removed notes remain absent.
 
-The original has 10 affected pages and the revised copy has 15 affected pages, including older presentation tabs. Every affected tab ends in an asterisk. The remaining raw page blocks are unchanged. Application, paper and diagram changes are recorded in [the removal record](feature-removal.md).
+Validation preserves every remaining field label/type, PK/FK reference and relationship cardinality. It checks row borders/order, font sizes, fitting labels, table spacing, all 72 matching badges and their source/destination tooltips, marker clearance, no badge overlaps and no shared connector segments. Actual draw.io SVG rendering verifies all 206 rendered connector segments and every badge's position and color. Full-page and close-up render review confirms that the account and clearance links can be identified directly by matching IDs.
+
+Sources, layout/router tools, label metadata, comparisons and renders remain in ignored `artifacts/erd-traceability-20261015/`. Repository changes document this revision. Application behavior, papers and other diagram pages are outside this connector-only update.
+
+The uploaded original was downloaded again and matched the validated local file byte for byte (SHA-256 `2e49f6cce4f0d831405f7a0a8a160437a082d1ad0bacaf5d9a6b51a09dbbfa7c`).

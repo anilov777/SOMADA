@@ -20,3 +20,5 @@ D7 is retired. D8/D9 remain planned chatbot stores outside the Sprint 1–3 ERD.
 The proposed D11 table is distinct from the prototype's current usage view over Completed borrowing slips. Its existing item rows provide quantities and outcomes without duplicate usage-item records. A completed slip may have at most one usage log.
 
 See [schema details](erd-simplification.md) and [the project-wide removal record](feature-removal.md).
+
+The original ERD now uses paired relationship IDs and destination colors to make its connections traceable. See the [relationship reference](erd-relationships.md). Table/store correspondence is retained.

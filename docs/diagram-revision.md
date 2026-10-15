@@ -133,3 +133,11 @@ The October 15 follow-up removes data-store subtitles from every table header, i
 Checks cover all 19 tables and 153 typed rows, references, order, borders, fonts, label fit, table spacing, endpoint clearance, all 37 connector routes and the actual exported SVG paths. Full-page and detailed draw.io renders were visually reviewed. The same tab ID/name/order and all other 41 pages are preserved. The [current design](erd-simplification.md) and [DFD correspondence](erd-dfd-correspondence.md) retain the data-store mapping without adding it beneath the table names. Local sources, routing tools, previews and validations remain in ignored `artifacts/erd-readability-20261015/`.
 
 The uploaded file was downloaded again and matched the validated local file byte for byte (SHA-256 `33b20da7a6c5ce672133b4d455d85ef7d2ef3bd6c19388823872241269dcf0b4`).
+
+### ERD connector traceability (current)
+
+The latest original ERD retains 18 tables, 146 typed rows and 36 relationships after feature removal. The connector revision moves the account table nearer the records that reference it, gives every wire matching R01-R36 badges at both ends, and uses destination colors for wires and table headings. Hovering over either badge names its exact PK and FK. The [relationship reference](erd-relationships.md) lists all pairs.
+
+Compared with the latest original diagram, crossings decrease from 194 to 66 and connector length from 61,719 to 45,357 pixels. PK/FK ordering, large fonts, row borders, every field/type and every cardinality are retained. Validation checks all 72 native badges, tooltips, spacing, marker clearance and exported routes, with no overlapping badges or shared segments. Official draw.io rendering was reviewed at full-page and detail scales. The same proposed-page identity and all other 42 raw pages, including the approved DFD wording changes and the new swimlane page, are preserved. This update applies to the original linked ERD; the separate revised copy retains its earlier connector layout. Evidence remains in ignored `artifacts/erd-traceability-20261015/`.
+
+The uploaded original was downloaded again and matched the validated local file byte for byte (SHA-256 `2e49f6cce4f0d831405f7a0a8a160437a082d1ad0bacaf5d9a6b51a09dbbfa7c`).
