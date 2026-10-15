@@ -1,5 +1,7 @@
 # Clearance rule and reservation/approval records — 16 October 2026
 
+Later update: the user separated stores in Level 1 using D3 for Approval Records, and Level 2 has now been aligned to that numbering. Chat Support replaces the chatbot in the new requirements. See the [newer Chat Support and DFD review](chat-support-and-dfd-review.md) for the applied changes and remaining findings.
+
 Reviewed the latest [original diagrams](https://drive.google.com/file/d/1_tkk8Hjre-QkEIqz7UFSlidJl18cXNfh/view) and [original paper](https://docs.google.com/document/d/1AalYOjsPALT3G3tkfTnSfFPN73blXq5LMducYvncy14/edit). The paper's inserted diagram images remain older references, as the user previously explained; the current draw.io tabs supply the current diagram definitions.
 
 Applied the confirmed clearance rule and removed the feature-stage labels from the included diagrams. The proposed reservation/approval data-store split is **not applied**. No application code or Google Doc content was changed.
