@@ -1,5 +1,7 @@
 # Paper and diagram revision
 
+The [six-sequence alignment review](sequence-alignment-review.md) records fresh deployed browser/API tests and adds corrected `SEQ-01`–`SEQ-06` tabs to the original draw.io file. All 44 existing pages, including the user's newer DFD and ACT 2 edits, are preserved. The original now has 50 tabs. ACT 1/ACT 5 corrections and the remaining prototype/planned-feature gaps are listed in that review.
+
 The [October 15 original DFD wording update](dfd-wording-update.md) applies 118 approved label changes only to the original Context, Level 1 and Level 2 DFD tabs. The three tab names are marked with `*`; shapes and connector routes are preserved. The revised copy, papers and application are unchanged in that follow-up.
 
 The latest [project-wide feature removal](feature-removal.md) updates both original links and both revised copies. The current proposed schema has 18 tables, 146 typed fields and 36 relationships. The dated revisions below are historical; their earlier counts and source hashes describe those snapshots.
