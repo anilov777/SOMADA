@@ -28,6 +28,7 @@
     "check:login": "node scripts/check-login.cjs",
     "check:hosting": "node scripts/check-hosting.cjs",
     "check:prototype": "node scripts/check-prototype.cjs",
+    "check:session-usage": "node scripts/check-session-usage.cjs",
     "check:responsive": "node scripts/check-responsive.cjs"
   }
 }

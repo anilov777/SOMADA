@@ -45,6 +45,10 @@ export function operationsData(user: DemoUser) {
         role: user.role, today: PROTOTYPE_TODAY,
         inventory: ["headlab", "physics-staff", "circuits-staff"].includes(user.role) ? readInventorySummary(laboratory ?? undefined) : [],
         requests,
+        usage: requests.filter(record => record.status === "Completed").map(record => {
+            const slip = state.slips.find(row => row.reservation === record.reference && row.status === "Completed");
+            return { reservation: record.reference, laboratory: record.snapshot.laboratory, section: record.assignedClass?.section ?? "Unassigned", requester: record.requester.displayName, completedAt: record.completedAt ?? slip?.returnedAt ?? record.history?.at(-1)?.at ?? record.createdAt, slipId: slip?.id ?? null, itemCount: slip?.items.length ?? 0, participantCount: slip ? slip.students.length : "students" in record.snapshot ? record.snapshot.students.length : null };
+        }),
         slips: structuredClone(state.slips.filter(row => canSee(row) && (["headlab", "physics-staff", "circuits-staff"].includes(user.role) || row.requesterPrincipalId === user.principalId))),
         clearances: structuredClone(state.clearances.filter(row => user.role === "headlab" || (user.role === "classrep" && ownSections.has(row.section)))),
         disposals: ["headlab", "physics-staff", "circuits-staff"].includes(user.role) ? structuredClone(state.disposals.filter(canSee)) : [],
@@ -52,6 +56,16 @@ export function operationsData(user: DemoUser) {
 }
 export function mutateOperation(user: DemoUser, input: unknown) {
     const body = object(input);
+    if (body.action === "complete-session") {
+        const record = operationRequest(user, text(body.reference, 100));
+        if (record.status !== "Approved" || record.snapshot.items.length || state.slips.some(slip => slip.reservation === record.reference))
+            throw new Error("Only an approved room-only reservation without issued items can be completed here.");
+        record.status = "Completed";
+        record.completedAt = now();
+        record.history ??= [];
+        record.history.push({ at: record.completedAt, by: user.displayName, action: "Room-only session completed; laboratory usage recorded" });
+        return "Session completed and added to the laboratory usage log. No borrowing slip was created.";
+    }
     if (body.action === "issue") {
         const record = operationRequest(user, text(body.reference, 100));
         if (record.status !== "Approved" || state.slips.some(slip => slip.reservation === record.reference))
@@ -71,7 +85,7 @@ export function mutateOperation(user: DemoUser, input: unknown) {
         });
         if (new Set(items.map(item => item.inventoryId)).size !== items.length)
             throw new Error("Use a single row for each issued item.");
-        if (record.snapshot.items.length && !items.length)
+        if (!items.length)
             throw new Error("Record at least one issued item.");
         const participants = "students" in record.snapshot ? students(record.snapshot.students) : students(body.students);
         const slip: Slip = { id: id("BS"), reservation: record.reference, laboratory: record.snapshot.laboratory, section: record.assignedClass?.section ?? "Unassigned", requesterId: record.requester.accountId, requesterPrincipalId: record.requester.principalId, requester: record.requester.displayName, students: participants, issuedAt: now(), returnedAt: null, status: "Ongoing", items };
@@ -112,6 +126,7 @@ export function mutateOperation(user: DemoUser, input: unknown) {
         slip.returnedAt = now();
         const record = operationRequest(user, slip.reservation);
         record.status = "Completed";
+        record.completedAt = slip.returnedAt;
         record.history ??= [];
         record.history.push({ at: now(), by: user.displayName, action: "Return completed; laboratory usage recorded" });
         return "Return saved. Stock, item outcomes, and usage log updated.";

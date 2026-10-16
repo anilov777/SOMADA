@@ -11,6 +11,7 @@ export type DemoRequestRecord = {
   recipient: "DEAN" | "FACULTY" | null;
   status: RequestStatus;
   createdAt: string;
+  completedAt?: string;
   sample: boolean;
   decision: { by: string; at: string; remarks: string } | null;
   reviewerAccountId?: string;

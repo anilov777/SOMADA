@@ -10,10 +10,13 @@ export default function OperationsOverview({ data, loading, base, head, laborato
   const requests = (data?.requests ?? []).filter(row => laboratory === "all" || row.snapshot.laboratory === laboratory);
   const slips = (data?.slips ?? []).filter(row => laboratory === "all" || row.laboratory === laboratory);
   const completed = slips.filter(row => row.status === "Completed");
+  const completedSessions = (data?.usage ?? []).filter(row => laboratory === "all" || row.laboratory === laboratory);
   const usage = new Map<string, number>(), professors = new Map<string, number>();
   for (const slip of completed) {
     for (const item of slip.items) if (item.consumed) usage.set(item.name, (usage.get(item.name) ?? 0) + item.consumed);
-    const name = requests.find(row => row.reference === slip.reservation)?.assignedClass?.faculty ?? slip.requester;
+  }
+  for (const session of completedSessions) {
+    const name = requests.find(row => row.reference === session.reservation)?.assignedClass?.faculty ?? session.requester;
     professors.set(name, (professors.get(name) ?? 0) + 1);
   }
   const topItems = [...usage].sort((a, b) => b[1] - a[1]).slice(0, 6);
