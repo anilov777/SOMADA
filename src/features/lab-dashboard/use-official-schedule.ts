@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { initialOfficialBlocks, type OfficialBlock } from "./official-schedule-data";
-import { classesForOfficialBlocks, roomBlocksForDate, type AvailabilityBlock, type ScheduleDraft } from "./room-availability";
+import { roomBlocksForDate, type AssignedClass, type AvailabilityBlock, type ScheduleDraft } from "./room-availability";
 
 export default function useOfficialSchedule() {
   const [official, setOfficial] = useState<OfficialBlock[]>(initialOfficialBlocks);
   const [reservations, setReservations] = useState<AvailabilityBlock[]>([]);
+  const [classes, setClasses] = useState<AssignedClass[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const refresh = useCallback(async () => {
@@ -17,11 +18,12 @@ export default function useOfficialSchedule() {
       if (!response.ok) throw new Error(data.error ?? "Could not load the official schedule.");
       setOfficial(data.blocks);
       setReservations(data.reservations);
+      setClasses(data.classes);
+      if (!data.classes.length) setError("No assigned class is available. Contact Head Laboratory.");
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not load the official schedule."); }
     finally { setLoading(false); }
   }, []);
   useEffect(() => { void refresh(); }, [refresh]);
-  const classes = classesForOfficialBlocks(official);
   const blocksFor = (draft: ScheduleDraft) => roomBlocksForDate(draft.roomId, draft.date, official, reservations);
   return { official, reservations, classes, blocksFor, loading, error, refresh };
 }

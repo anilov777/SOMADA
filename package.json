@@ -23,6 +23,7 @@
     "typecheck": "tsc --noEmit",
     "check:source": "node scripts/check-source.cjs",
     "check:security": "node scripts/check-security.cjs",
+    "check:assignments": "node scripts/check-assignments.cjs",
     "check:accounts": "node scripts/check-accounts.cjs",
     "check:login": "node scripts/check-login.cjs",
     "check:hosting": "node scripts/check-hosting.cjs",

@@ -75,6 +75,9 @@ async function checkPort() {
       throw new Error('No isolated regression slot available.');
     }
     const facultySnapshot = initial.requests.find(row => row.requester.role === 'faculty').snapshot;
+    const ownedBlock = timetable.find(block => block.assignedClassId === facultySnapshot.schedule.classId);
+    const clock = minutes => `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+    await call(head, 'PATCH', '/api/demo/schedule/' + encodeURIComponent(ownedBlock.id), { ...ownedBlock, startTime: clock(ownedBlock.start), endTime: clock(ownedBlock.end), faculty: created.account.fullName, section: created.account.assignedSections[0] });
     const draft = { ...facultySnapshot, items: [], schedule: { ...facultySnapshot.schedule, ...freeSchedule(facultySnapshot.schedule.roomId) } };
     const submitted = await call(managed, 'POST', '/api/demo/requests', draft, 201);
     assert.equal(submitted.request.requester.principalId, created.account.id);
@@ -94,6 +97,7 @@ async function checkPort() {
     await call(managed, 'POST', '/api/demo/login', { ...created.credential, accountId: renamed.email }, 401);
     await call(head, 'POST', '/api/demo/accounts', { action: 'delete', id: created.account.id });
     await call(head, 'POST', '/api/demo/accounts', { action: 'delete', id: reused.account.id });
+    await call(head, 'PATCH', '/api/demo/schedule/' + encodeURIComponent(ownedBlock.id), { ...ownedBlock, startTime: clock(ownedBlock.start), endTime: clock(ownedBlock.end) });
 
     const operationsBefore = await call(head, 'GET', '/api/demo/operations');
     await call(head, 'POST', '/api/demo/operations', { action: 'task', laboratory: 'circuits', activity: 'Impossible date', date: '2026-02-31' }, 400);

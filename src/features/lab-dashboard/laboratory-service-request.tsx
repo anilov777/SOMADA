@@ -116,13 +116,14 @@ export default function LaboratoryServiceRequest() {
     setReceipt(null);
     setConfirmed(false);
     setApprover(null);
-    setLaboratory("circuits");
+    const nextLaboratory = scheduleData.classes[0]?.laboratory ?? "circuits";
+    setLaboratory(nextLaboratory);
     setRequestType(null);
     setGroupStudents([{ rowId: 1, name: "", studentId: "" }]);
     setIndividualStudent({ name: "", studentId: "" });
     nextStudentRowId.current = 2;
     setScheduleType("ON_SCHEDULE");
-    setScheduleDraft(createScheduleDraft("circuits", "ON_SCHEDULE", undefined, undefined, scheduleData.classes));
+    setScheduleDraft(createScheduleDraft(nextLaboratory, "ON_SCHEDULE", undefined, undefined, scheduleData.classes));
     setItems([]);
     nextItemRowId.current = 1;
     setNotes("");
@@ -152,8 +153,17 @@ export default function LaboratoryServiceRequest() {
   }, [receipt]);
 
   useEffect(() => {
-    if (!scheduleData.loading && scheduleType === "ON_SCHEDULE" && !receipt) setScheduleDraft((current) => createScheduleDraft(laboratory, scheduleType, current.date, current.classId, scheduleData.classes));
-  }, [scheduleData.official]);
+    if (scheduleData.loading || receipt) return;
+    const nextLaboratory = scheduleData.classes.some(subject => subject.laboratory === laboratory) ? laboratory : scheduleData.classes[0]?.laboratory ?? laboratory;
+    if (nextLaboratory !== laboratory) {
+      setLaboratory(nextLaboratory);
+      setItems(previous => itemsForLaboratory(previous, nextLaboratory));
+      setApprover(null);
+      setConfirmed(false);
+    }
+    if (scheduleType === "ON_SCHEDULE" || !scheduleData.classes.some(subject => subject.id === scheduleDraft.classId))
+      setScheduleDraft(current => createScheduleDraft(nextLaboratory, scheduleType, current.date, current.classId, scheduleData.classes));
+  }, [scheduleData.classes]);
 
   return <main className="classrep-request-page" aria-labelledby="request-page-title">
     <nav className="request-progress" aria-label="Laboratory service request progress" tabIndex={0}>
@@ -171,7 +181,7 @@ export default function LaboratoryServiceRequest() {
         <h2 ref={heading} id="request-step-title" tabIndex={-1}>{stepTitles[step - 1]}</h2>
       </header>
 
-      {step === 1 ? <RequestLaboratoryChoices laboratory={laboratory} onChange={(id) => { if (id !== laboratory) { setLaboratory(id); setScheduleDraft(createScheduleDraft(id, scheduleType, scheduleDraft.date, undefined, scheduleData.classes)); setItems((previous) => itemsForLaboratory(previous, id)); setApprover(null); setConfirmed(false); } }} /> : step === 2 ? <><fieldset className="request-type-options">
+      {step === 1 ? <RequestLaboratoryChoices laboratory={laboratory} allowedLaboratories={scheduleData.loading ? undefined : scheduleData.classes.map(subject => subject.laboratory)} onChange={(id) => { if (id !== laboratory) { setLaboratory(id); setScheduleDraft(createScheduleDraft(id, scheduleType, scheduleDraft.date, undefined, scheduleData.classes)); setItems((previous) => itemsForLaboratory(previous, id)); setApprover(null); setConfirmed(false); } }} /> : step === 2 ? <><fieldset className="request-type-options">
         <legend className="sr-only">Select a request type</legend>
         {requestTypes.map(({ id, name, icon, description, guidance }) => <label key={id} className={`request-type-option ${requestType === id ? "is-selected" : ""}`}>
           <input type="radio" name="request-type" value={id} checked={requestType === id} onChange={() => setRequestType(id)} required />

@@ -6,6 +6,7 @@ import { createFacultyDemoSnapshot, type FacultyRequestDraft } from "@/features/
 import type { DemoRequestRecord } from "@/features/demo-requests/types";
 import { staffLaboratory, readInventorySummary } from "@/server/inventory/store";
 import { readOfficialBlocks } from "@/server/schedule/store";
+import { requestClasses, requestReviewer } from "@/server/accounts/assignments";
 import { classesForOfficialBlocks, roomBlocksForDate, timeToMinutes, scheduleDraftError, rangesOverlap, type ScheduleDraft, type AvailabilityBlock } from "@/features/lab-dashboard/room-availability";
 declare global {
     var laboratoryDemoRequests: Map<string, DemoRequestRecord> | undefined;
@@ -54,7 +55,7 @@ export function submitRequest(user: DemoUser, input: unknown): DemoRequestRecord
     };
     let snapshot: DemoRequestRecord["snapshot"], recipient: DemoRequestRecord["recipient"];
     const official = readOfficialBlocks();
-    const classes = classesForOfficialBlocks(official);
+    const classes = requestClasses(user, classesForOfficialBlocks(official));
     const blocks = roomBlocksForDate(common.schedule.roomId, common.schedule.date, official, reservationBlocks());
     if (user.role === "classrep") {
         if (!Array.isArray(body.students) || body.students.length > 100 || (body.requestType !== "GROUP" && body.requestType !== "STUDENT_ONLY") || ![null, "FACULTY", "DEAN"].includes(body.approver as null | string))
@@ -68,14 +69,16 @@ export function submitRequest(user: DemoUser, input: unknown): DemoRequestRecord
         snapshot = createFacultyDemoSnapshot({ ...common, activityType: body.activityType } as FacultyRequestDraft, blocks, classes);
         recipient = snapshot.recipient;
     }
+    const assignedClass = classes.find(item => item.id === snapshot.schedule.classId)!;
+    const reviewer = recipient === "FACULTY" ? requestReviewer(user, assignedClass) : undefined;
     const record: DemoRequestRecord = {
         reference: `DEMO-${randomUUID().toUpperCase()}`,
         requester: { principalId: user.principalId, accountId: user.accountId, displayName: user.displayName, role: user.role }, snapshot, recipient,
-        assignedClass: classes.find((item) => item.id === snapshot.schedule.classId),
+        assignedClass,
         status: recipient === "DEAN" ? "Pending Dean Approval" : recipient === "FACULTY" ? "Pending Faculty Approval" : "Approved",
         createdAt: new Date().toISOString(), sample: false, decision: null,
-        reviewerPrincipalId: recipient === "FACULTY" ? "demo:faculty" : undefined,
-        reviewerAccountId: recipient === "FACULTY" ? "faculty@nu-fairview.edu.ph" : undefined,
+        reviewerPrincipalId: reviewer?.principalId,
+        reviewerAccountId: reviewer?.accountId,
         history: [{ at: new Date().toISOString(), by: user.displayName, action: "Request submitted" }],
     };
     assertResourceAvailability(record);
@@ -153,13 +156,22 @@ export function changeReservation(user: DemoUser, reference: string, input: unkn
         if (schedule.date < PROTOTYPE_TODAY)
             throw new Error("Choose a date after the prototype's March 7 reference date.");
         const official = readOfficialBlocks();
-        const error = scheduleDraftError(record.snapshot.laboratory, record.snapshot.scheduleType, schedule, roomBlocksForDate(schedule.roomId, schedule.date, official, reservationBlocks().filter(block => block.reference !== reference)), classesForOfficialBlocks(official));
+        const classes = requestClasses(user, classesForOfficialBlocks(official));
+        const error = scheduleDraftError(record.snapshot.laboratory, record.snapshot.scheduleType, schedule, roomBlocksForDate(schedule.roomId, schedule.date, official, reservationBlocks().filter(block => block.reference !== reference)), classes);
         if (error)
             throw new Error(error);
         const candidate = structuredClone(record);
         candidate.snapshot.schedule = schedule;
+        candidate.assignedClass = classes.find(subject => subject.id === schedule.classId)!;
+        if (candidate.recipient === "FACULTY") {
+            const reviewer = requestReviewer(user, candidate.assignedClass);
+            candidate.reviewerPrincipalId = reviewer.principalId;
+            candidate.reviewerAccountId = reviewer.accountId;
+            if ("students" in candidate.snapshot)
+                candidate.snapshot.recipient.name = candidate.assignedClass.faculty;
+        }
         assertResourceAvailability(candidate, reference);
-        record.snapshot.schedule = schedule;
+        Object.assign(record, candidate);
         record.status = record.recipient === "FACULTY" ? "Pending Faculty Approval" : record.recipient === "DEAN" ? "Pending Dean Approval" : "Approved";
         record.decision = null;
     }
@@ -195,10 +207,12 @@ function seedPrototypeRequests() {
 // Clearly marked examples are separate from real submissions in the demo.
 if (!requests.size) {
     const schedule = { classId: "circuits-electronics", roomId: "circuits-301", requestFor: "ONE_TIME", date: "2026-03-13", startTime: "11:20", endTime: "12:20" };
-    const sample = submitRequest({ principalId: "sample-classrep", role: "classrep", accountId: "sample-classrep", displayName: "Patricia Lim", initials: "PL", dashboardPath: "" }, { laboratory: "circuits", requestType: "GROUP", students: [{ name: "Patricia Lim", studentId: "2024-1031816" }, { name: "Miguel Santos", studentId: "2024-1031817" }], scheduleType: "OUT_OF_SCHEDULE", schedule, items: [{ rowId: 1, catalogId: "breadboard", kind: "Equipment", name: "Breadboard", quantity: 2 }, { rowId: 2, catalogId: "resistor-kit", kind: "Material", name: "Resistor Kit", quantity: 1 }], notes: "Additional time for our circuit experiment. Assigned Faculty is unavailable.", approver: "DEAN", facultyUnavailable: true });
+    const sample = submitRequest({ principalId: "demo:classrep", role: "classrep", accountId: "2024-1031816", displayName: "Patricia Lim", initials: "PL", dashboardPath: "" }, { laboratory: "circuits", requestType: "GROUP", students: [{ name: "Patricia Lim", studentId: "2024-1031816" }, { name: "Miguel Santos", studentId: "2024-1031817" }], scheduleType: "OUT_OF_SCHEDULE", schedule, items: [{ rowId: 1, catalogId: "breadboard", kind: "Equipment", name: "Breadboard", quantity: 2 }, { rowId: 2, catalogId: "resistor-kit", kind: "Material", name: "Resistor Kit", quantity: 1 }], notes: "Additional time for our circuit experiment. Assigned Faculty is unavailable.", approver: "DEAN", facultyUnavailable: true });
     requests.get(sample.reference)!.sample = true;
-    const faculty = submitRequest({ principalId: "sample-faculty", role: "faculty", accountId: "sample-faculty", displayName: "Dr. Maria Santos", initials: "MS", dashboardPath: "" }, { laboratory: "physics", activityType: "NON_LABORATORY_ACTIVITY", scheduleType: "OUT_OF_SCHEDULE", schedule: { ...schedule, classId: "physics-general", roomId: "physics-201", date: "2026-03-12", startTime: "16:40", endTime: "17:20" }, items: [{ rowId: 1, catalogId: "vernier-caliper", kind: "Equipment", name: "Vernier Caliper", quantity: 1 }, { rowId: 2, kind: "Material", name: "Demonstration worksheet", quantity: 10 }], notes: "Faculty demonstration for an outreach activity." });
+    requests.get(sample.reference)!.requester = { ...sample.requester, principalId: "sample-classrep", accountId: "sample-classrep" };
+    const faculty = submitRequest({ principalId: "demo:faculty", role: "faculty", accountId: "faculty@nu-fairview.edu.ph", displayName: "Dr. Maria Santos", initials: "MS", dashboardPath: "" }, { laboratory: "physics", activityType: "NON_LABORATORY_ACTIVITY", scheduleType: "OUT_OF_SCHEDULE", schedule: { ...schedule, classId: "physics-general", roomId: "physics-201", date: "2026-03-12", startTime: "16:40", endTime: "17:20" }, items: [{ rowId: 1, catalogId: "vernier-caliper", kind: "Equipment", name: "Vernier Caliper", quantity: 1 }, { rowId: 2, kind: "Material", name: "Demonstration worksheet", quantity: 10 }], notes: "Faculty demonstration for an outreach activity." });
     requests.get(faculty.reference)!.sample = true;
+    requests.get(faculty.reference)!.requester = { ...faculty.requester, principalId: "sample-faculty", accountId: "sample-faculty" };
 }
 // Preserve requests across development reloads while keeping untouched sample
 // records aligned with the current demonstration content.

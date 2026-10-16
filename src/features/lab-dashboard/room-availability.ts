@@ -81,7 +81,8 @@ export function calendarBlocks(blocks: readonly AvailabilityBlock[]): CalendarBl
 }
 
 export function createScheduleDraft(laboratory: RequestLaboratory, scheduleType: RequestScheduleType, anchorDate = DEMO_SCHEDULE_DATE, classId?: string, classes: readonly AssignedClass[] = demoAssignedClasses): ScheduleDraft {
-  const subject = classes.find((item) => item.laboratory === laboratory && item.id === classId) ?? classes.find((item) => item.laboratory === laboratory)!;
+  const subject = classes.find((item) => item.laboratory === laboratory && item.id === classId) ?? classes.find((item) => item.laboratory === laboratory);
+  if (!subject) return { classId: "", roomId: laboratoryRooms.find(room => room.laboratory === laboratory)!.id, requestFor: "ONE_TIME", date: parseDate(anchorDate) ? anchorDate : DEMO_SCHEDULE_DATE, startTime: "", endTime: "" };
   const onSchedule = scheduleType === "ON_SCHEDULE";
   return { classId: subject.id, roomId: subject.roomId, requestFor: "ONE_TIME", date: onSchedule ? addDateDays(weekStart(anchorDate), subject.weekday - 1) : parseDate(anchorDate) ? anchorDate : DEMO_SCHEDULE_DATE, startTime: onSchedule ? minutesToTime(subject.start) : "", endTime: onSchedule ? minutesToTime(subject.end) : "" };
 }

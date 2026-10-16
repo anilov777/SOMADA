@@ -4,6 +4,8 @@ import { readOfficialBlocks, saveOfficialBlock } from "@/server/schedule/store";
 import { reservationBlocks } from "@/server/requests/store";
 import { staffLaboratory } from "@/server/inventory/store";
 import { laboratoryRooms } from "@/features/lab-dashboard/room-availability";
+import { classesForOfficialBlocks } from "@/features/lab-dashboard/room-availability";
+import { requestClasses } from "@/server/accounts/assignments";
 export async function GET() {
     const session = await authorizeApi();
     if (session.error)
@@ -11,7 +13,9 @@ export async function GET() {
     const user = session.user;
     const laboratory = staffLaboratory(user);
     const allowed = (roomId: string) => !laboratory || laboratoryRooms.find((room) => room.id === roomId)?.laboratory === laboratory;
-    return jsonResponse({ blocks: readOfficialBlocks().filter((block) => allowed(block.roomId)), reservations: reservationBlocks().filter((block) => allowed(block.roomId)) }, { headers: { "Cache-Control": "no-store" } });
+    const official = readOfficialBlocks();
+    const classes = classesForOfficialBlocks(official);
+    return jsonResponse({ blocks: official.filter((block) => allowed(block.roomId)), reservations: reservationBlocks().filter((block) => allowed(block.roomId)), classes: user.role === "faculty" || user.role === "classrep" ? requestClasses(user, classes) : classes.filter(subject => allowed(subject.roomId)) }, { headers: { "Cache-Control": "no-store" } });
 }
 export async function POST(request: NextRequest) {
     const session = await authorizeApi();

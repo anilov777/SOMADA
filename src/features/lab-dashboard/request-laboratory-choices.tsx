@@ -15,11 +15,11 @@ function LaboratoryIcon({ laboratory }: { laboratory: RequestLaboratory }) {
   </svg>;
 }
 
-export default function RequestLaboratoryChoices({ laboratory, onChange }: { laboratory: RequestLaboratory; onChange: (laboratory: RequestLaboratory) => void }) {
+export default function RequestLaboratoryChoices({ laboratory, onChange, allowedLaboratories }: { laboratory: RequestLaboratory; onChange: (laboratory: RequestLaboratory) => void; allowedLaboratories?: readonly RequestLaboratory[] }) {
   return <fieldset className="request-laboratory-options">
     <legend className="sr-only">Choose a laboratory</legend>
     {laboratories.map(({ id, name, description }) => <label key={id} className={`request-laboratory-option ${laboratory === id ? "is-selected" : ""}`}>
-      <input type="radio" name="laboratory" value={id} checked={laboratory === id} onChange={() => onChange(id)} />
+      <input type="radio" name="laboratory" value={id} checked={laboratory === id} disabled={allowedLaboratories !== undefined && !allowedLaboratories.includes(id)} onChange={() => onChange(id)} />
       <span className="request-laboratory-icon"><LaboratoryIcon laboratory={id} /></span>
       <span className="request-laboratory-copy"><strong>{name}</strong><span>{description}</span></span>
     </label>)}

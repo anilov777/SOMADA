@@ -68,8 +68,16 @@ export default function FacultyServiceRequest() {
   }, [step]);
   useEffect(() => { if (receipt) receiptHeading.current?.focus(); }, [receipt]);
   useEffect(() => {
-    if (!scheduleData.loading && scheduleType === "ON_SCHEDULE" && !receipt) setSchedule((current) => createScheduleDraft(laboratory, scheduleType, current.date, current.classId, scheduleData.classes));
-  }, [scheduleData.official]);
+    if (scheduleData.loading || receipt) return;
+    const nextLaboratory = scheduleData.classes.some(subject => subject.laboratory === laboratory) ? laboratory : scheduleData.classes[0]?.laboratory ?? laboratory;
+    if (nextLaboratory !== laboratory) {
+      setLaboratory(nextLaboratory);
+      setItems(previous => itemsForLaboratory(previous, nextLaboratory));
+      setConfirmed(false);
+    }
+    if (scheduleType === "ON_SCHEDULE" || !scheduleData.classes.some(subject => subject.id === schedule.classId))
+      setSchedule(current => createScheduleDraft(nextLaboratory, scheduleType, current.date, current.classId, scheduleData.classes));
+  }, [scheduleData.classes]);
 
   function editStep(target: FacultyRequestStep) {
     if (receipt || !steps.includes(target)) return;
@@ -102,8 +110,9 @@ export default function FacultyServiceRequest() {
   }
   function startNew() {
     setSubmitError("");
-    setReceipt(null); setConfirmed(false); setLaboratory("circuits"); setActivityType(null); setScheduleType("ON_SCHEDULE");
-    setSchedule(createScheduleDraft("circuits", "ON_SCHEDULE", undefined, undefined, scheduleData.classes)); setItems([]); setNotes(""); nextItemId.current = 1; setStep("laboratory");
+    const nextLaboratory = scheduleData.classes[0]?.laboratory ?? "circuits";
+    setReceipt(null); setConfirmed(false); setLaboratory(nextLaboratory); setActivityType(null); setScheduleType("ON_SCHEDULE");
+    setSchedule(createScheduleDraft(nextLaboratory, "ON_SCHEDULE", undefined, undefined, scheduleData.classes)); setItems([]); setNotes(""); nextItemId.current = 1; setStep("laboratory");
   }
 
   return <main className="classrep-request-page" aria-labelledby="request-page-title">
@@ -118,7 +127,7 @@ export default function FacultyServiceRequest() {
     <section className={`request-laboratory-panel ${step !== "laboratory" ? "request-type-panel" : ""}`} aria-labelledby="request-step-title">
       <header className="request-page-heading workspace-section-heading"><h1 id="request-page-title">Create a Laboratory Service Request</h1></header>
       <header className="request-laboratory-heading"><h2 ref={heading} id="request-step-title" tabIndex={-1}>{headings[step].title}</h2></header>
-      {step === "laboratory" ? <RequestLaboratoryChoices laboratory={laboratory} onChange={(value) => {
+      {step === "laboratory" ? <RequestLaboratoryChoices laboratory={laboratory} allowedLaboratories={scheduleData.loading ? undefined : scheduleData.classes.map(subject => subject.laboratory)} onChange={(value) => {
         if (value === laboratory) return;
         setLaboratory(value); setSchedule(createScheduleDraft(value, scheduleType, schedule.date, undefined, scheduleData.classes)); setItems((previous) => itemsForLaboratory(previous, value)); setConfirmed(false);
       }} /> : step === "activity" ? <fieldset className="request-type-options">
