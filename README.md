@@ -1,6 +1,6 @@
 # SOMADA Laboratory Management
 
-A working Sprint 1–3 prototype for NU Fairview's Physics and Circuits laboratories, using Next.js 16.3.6, React 19.3, TypeScript, and Tailwind CSS v4.
+A working Sprint 1–3 prototype for NU Fairview's Physics and Circuits laboratories, using Next.js 16.3.6, React 19.3, TypeScript, and Tailwind CSS v4. Currently being used and is gathering data, will be updated in 2 weeks.
 
 ## Run locally
 
